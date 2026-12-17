@@ -67,6 +67,36 @@ Dev 90%（485,376 prefill トークン）の **ドメイン均等スコア** の
 
 ---
 
+## 剪定（Pruning）実証検証：Prefill+Decode 合成・層別マップ＆Held-out KL 実測
+
+上記 2 点の知見を受け、完全にリークゼロの検証プロトコル（[`eval_pruning_kl.py`](eval_pruning_kl.py)）で **実物理剪定等価の Held-out KL / Top-1 / Top-5 / Mean NLL 実測** を実施しました。
+
+- **順位付けデータ（Dev のみ）**: `prefill_dev` (`485,376` tok) ＋ 追加バッチ採取した新規 64 プロンプトの `decode_dev` (`16,320` tok, 4 ドメイン均等) を `0.5 : 0.5` で合成。
+- **評価データ（完全未見 Holdout）**:
+  - ルーティングカバー率: `prefill_holdout` (`51,200` tok) および元 32 プロンプトの `decode_holdout` (`8,160` tok)
+  - 厳密 KL / NLL 実測: 全 5 ドメイン未見 9 チャンク（**18,423 位置**、全 262,144 語彙 FP32 ロジット、対 `baseline 512/512` MXFP4 原版）
+- **物理剪定セマンティクス**: 各層で除外されたエキスパートのルータースコアを top-10 選択前に `-inf` マスクし、残存エキスパートのみで top-10 を選んで重みを `routed_scale = 3.16` へ再正規化（チェックポイントから該当エキスパートを物理削除したモデルと bit-exact 等価）。
+
+### 検証結果サマリ（自然 4 ドメイン `ja/code/en_math/zh_multi` 14,329 位置 ＋ 全 5 ドメイン 18,423 位置）
+
+| 構成 (`analysis/hybrid_maps/`) | 削減 VRAM | 層別枠範囲 | Holdout Prefill | **Holdout Decode** | **自然4ドメイン KL** | **自然4ドメイン Top-1** | `ja` KL | `code` KL | `en_math` KL | `zh_multi` KL | 全5ドメイン KL / Top-1 |
+| --- | ---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| `baseline_512`（無剪定原版） | 0.00 GiB | 512 | 100.00% | 100.00% | `0.0000` | `100.00%` | `0.0000` | `0.0000` | `0.0000` | `0.0000` | `0.0000` / 100.0% |
+| **`keep_480_hybrid_layerwise`** | **-2.79 GiB** | `458..511` | **99.47%** | **99.62%** | **`0.0225`** | **`94.96%`** | 0.0196 | 0.0255 | 0.0239 | 0.0195 | `0.1736` / 91.83% |
+| `keep_480_hybrid_uniform` | -2.79 GiB | 480 | 99.29% | 99.49% | `0.0238` | `94.94%` | 0.0217 | 0.0244 | 0.0267 | 0.0207 | `0.1951` / 91.83% |
+| **`keep_448_hybrid_layerwise`** ★ | **-5.58 GiB** | `404..503` | **97.92%** | **98.64%** | **`0.0298`** | **`94.28%`** | 0.0260 | 0.0353 | 0.0276 | 0.0306 | `0.2007` / 91.20% |
+| `keep_448_hybrid_uniform` | -5.58 GiB | 448 | 97.54% | 98.37% | `0.0355` | `93.63%` | 0.0313 | 0.0401 | 0.0339 | 0.0385 | `0.2250` / 90.53% |
+| `keep_448_prefill_only_uniform`（対照） | -5.58 GiB | 448 | 98.31% | *94.10%* | `0.0363` | `93.52%` | 0.0263 | 0.0337 | 0.0334 | 0.0673 | `0.2039` / 90.58% |
+| **`keep_416_hybrid_layerwise`** | **-8.37 GiB** | `365..495` | **95.31%** | **97.14%** | **`0.0481`** | **`92.89%`** | 0.0411 | 0.0529 | 0.0384 | 0.0721 | `0.2198` / 89.73% |
+| `keep_416_hybrid_uniform` | -8.37 GiB | 416 | 94.91% | 96.80% | `0.0497` | `92.24%` | 0.0428 | 0.0600 | 0.0402 | 0.0621 | `0.2512` / 89.01% |
+| **`keep_384_hybrid_layerwise`** | **-11.16 GiB** | `327..481` | **91.69%** | **95.18%** | **`0.0811`** | **`90.84%`** | 0.0675 | 0.0908 | 0.0620 | 0.1269 | `0.2762` / 87.82% |
+| `keep_384_hybrid_uniform` | -11.16 GiB | 384 | 91.36% | 94.80% | `0.0799` | `90.79%` | 0.0659 | 0.0845 | 0.0594 | 0.1402 | `0.3077` / 87.39% |
+
+> **自然 4 ドメインと全 5 ドメインの差についての透明な注記**:
+> `tools_reasoning` チャンクは `glaive-function-calling-v2` へ v15 特殊トークン（`[AVAILABLE_TOOLS]`/`[CALL_ID]`/`[ARGS]`）を簡易連結したテンプレート形式のため、無剪定原版でも `NLL = 4.005`（自然 4 ドメインの `0.844–1.953` に対し高エントロピーな OOD 領域）となり、`tools_reasoning` 単独の KL が `0.70–1.10` と全体平均を強く押し上げています。一方、通常の自然言語・コード・数学・多言語（14,329 位置）では **`keep_448_hybrid_layerwise` (`-5.58 GiB`) で KL `0.0298` / Top-1 `94.28%` / ΔNLL `+0.0024`**、**25% 剪定の `keep_384_hybrid_layerwise` (`-11.16 GiB`) でも KL `0.0811` / Top-1 `90.84%` / Decode カバー `95.18%`** と非常に高い忠実度を維持しています。また `decode_dev` 合成＋層別配分により、同容量の Prefill-only 一律剪定（`keep_448_prefill_only_uniform`）と比較して **未見 Decode カバー率が `+4.54 pt`（`94.10% → 98.64%`）、`zh_multi` KL が半減（`0.0673 → 0.0306`）** しました。詳細は [`analysis/pruning_kl_report.json`](analysis/pruning_kl_report.json) を参照してください。
+
+---
+
 ## 同梱ファイル一覧
 
 ### 実測ルーティング地図データ
@@ -75,13 +105,15 @@ Dev 90%（485,376 prefill トークン）の **ドメイン均等スコア** の
 - [`analysis/expert_counts.txt`](analysis/expert_counts.txt) — `layer_id c0 c1 ... c511` 形式の生ヒット数表（Abyss 等への流用互換）
 - [`analysis/cold_experts_summary.json`](analysis/cold_experts_summary.json) — 0 ヒット・100 ヒット未満一覧、全 28 層 Gini / パーセンタイル統計、Prefill vs Decode 相関
 - [`analysis/holdout_coverage_report.json`](analysis/holdout_coverage_report.json) — Holdout 10% ＆ Decode に対するカバー率曲線・MXFP4 VRAM 削減見積もり・コーパス概要
-- [`analysis/keep_{480,448,416,384,320}_balanced.json`](analysis/) / [`analysis/unused_{32,64,96,128,192}_per_layer.json`](analysis/) — Dev 90% ドメイン均等ランキングに基づく保持／オフロード候補一覧（自動適用は行いません）
+- [`analysis/keep_{480,448,416,384,320}_balanced.json`](analysis/) / [`analysis/unused_{32,64,96,128,192}_per_layer.json`](analysis/) — Dev 90% Prefill ドメイン均等ランキングに基づく候補一覧
+- [`analysis/pruning_kl_report.json`](analysis/pruning_kl_report.json) / [`analysis/hybrid_maps/`](analysis/hybrid_maps/) — Prefill+Decode 合成（一律・層別）マップ 8 種および全 18,423 位置 Held-out KL / Top-1 / Top-5 / NLL 実測レポート
 - [`metadata/layer_id_mapping.json`](metadata/layer_id_mapping.json) — MoE 配列軸 (0–27) ↔ vLLM デコーダブロック番号 (3–37) ↔ チェックポイント副層番号 (5–66) ↔ ミキサ種別 (`full_attention` / `linear_attention`) 対応表
 - [`metadata/corpus_manifest.json`](metadata/corpus_manifest.json) — コーパス出典・トークン数・全 262 チャンクの SHA256 ハッシュ（本文なし）
 
 ### 採取・集計・検証ツール
 - [`route_map.py`](route_map.py) / [`unpack_vllm.py`](unpack_vllm.py) / [`test_route_map.py`](test_route_map.py) — 同梱のルーティング集計キット本体とテスト
 - [`ml5_capture.py`](ml5_capture.py) / [`test_ml5_capture.py`](test_ml5_capture.py) — Mistral 5 Nano MXFP4 忠実 PyTorch/Triton 採取エンジン（GB10 SM121 等で動作）と数学的一致性テスト
+- [`eval_pruning_kl.py`](eval_pruning_kl.py) — バッチ化 `decode_dev` 採取＋Prefill/Decode 合成・層別マップ生成＋物理剪定等価 Held-out KL/NLL 実測ランナー
 - [`analyze_routing_map.py`](analyze_routing_map.py) — `route_map.py` 出力から holdout カバレッジ曲線・VRAM 見積もり・候補 JSON を生成
 - [`build_corpus.py`](build_corpus.py) / [`enrich_tools.py`](enrich_tools.py) — 公開データセットからの 536K トークン多ドメインコーパス構築スクリプト
 - [`CAPTURE_JA.md`](CAPTURE_JA.md) / [`KIT_README.md`](KIT_README.md) — 採取仕様書・キット原仕様
