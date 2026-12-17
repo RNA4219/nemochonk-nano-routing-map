@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.npy
+*.npz
+*.safetensors
+.DS_Store
+run_*/
+corpus/
+.venv/

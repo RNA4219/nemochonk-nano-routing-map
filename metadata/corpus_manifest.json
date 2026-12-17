@@ -1,0 +1,2223 @@
+{
+  "schema": "nemochonk-corpus/v1",
+  "tokenizer": "mistralai/NemoChonk-Nano-95B-A7B-Preview/tekken.json",
+  "tokenizer_sha256": "27aeaa4a09f008272de4fb4636d39e11822ac0fe6b6c7431344a191d8f1bb70c",
+  "chunk_len": 2048,
+  "holdout_ratio": 0.1,
+  "sources": {
+    "ja": [
+      {
+        "dataset": "wikimedia/wikipedia",
+        "config": "20231101.ja",
+        "split": "train",
+        "docs": 38
+      }
+    ],
+    "code": [
+      {
+        "source": "Mistral5-NemoChonk-Preview (Apache-2.0) + llama.cpp (MIT)",
+        "files": 92
+      }
+    ],
+    "en_math": [
+      {
+        "dataset": "wikimedia/wikipedia",
+        "config": "20231101.en",
+        "split": "train",
+        "docs": 10
+      },
+      {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "train",
+        "docs": 400
+      }
+    ],
+    "tools_reasoning": [
+      {
+        "dataset": "glaiveai/glaive-function-calling-v2",
+        "config": "default",
+        "split": "train[:400]",
+        "used_docs": 400
+      },
+      {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "train[400:800]",
+        "docs": 400
+      }
+    ],
+    "zh_multi": [
+      {
+        "dataset": "wikimedia/wikipedia",
+        "config": "20231101.zh",
+        "docs": 9
+      },
+      {
+        "dataset": "wikimedia/wikipedia",
+        "config": "20231101.fr",
+        "docs": 7
+      },
+      {
+        "dataset": "wikimedia/wikipedia",
+        "config": "20231101.de",
+        "docs": 5
+      }
+    ]
+  },
+  "domains": {
+    "ja": {
+      "chunks": 72,
+      "dev_chunks": 65,
+      "holdout_chunks": 7,
+      "tokens": 147456,
+      "dev_tokens": 133120,
+      "holdout_tokens": 14336,
+      "npy": "prefill_ja.npy",
+      "sha256": "de33fb62193b36704fdf68598ab50fa8a0b065ea98087269bb625b75f3719a20"
+    },
+    "code": {
+      "chunks": 82,
+      "dev_chunks": 74,
+      "holdout_chunks": 8,
+      "tokens": 167936,
+      "dev_tokens": 151552,
+      "holdout_tokens": 16384,
+      "npy": "prefill_code.npy",
+      "sha256": "48782710157d9d337afeef7b054626b34a1f7ae581c1b2f07f5bfc37f2468272"
+    },
+    "en_math": {
+      "chunks": 62,
+      "dev_chunks": 56,
+      "holdout_chunks": 6,
+      "tokens": 126976,
+      "dev_tokens": 114688,
+      "holdout_tokens": 12288,
+      "npy": "prefill_en_math.npy",
+      "sha256": "beb22c6ffdb770c7f89a493cbeda74f7e13393613836be9e0aa193a16ae99457"
+    },
+    "tools_reasoning": {
+      "chunks": 34,
+      "dev_chunks": 31,
+      "holdout_chunks": 3,
+      "tokens": 69632,
+      "dev_tokens": 63488,
+      "holdout_tokens": 6144,
+      "npy": "prefill_tools_reasoning.npy",
+      "sha256": "990f3f825b594681462387d095e51fd63ed01e25feb3eb45ccbd9125f51f7a6e"
+    },
+    "zh_multi": {
+      "chunks": 12,
+      "dev_chunks": 11,
+      "holdout_chunks": 1,
+      "tokens": 24576,
+      "dev_tokens": 22528,
+      "holdout_tokens": 2048,
+      "npy": "prefill_zh_multi.npy",
+      "sha256": "987ba4f468b13a6237c9d22782c4544884b47821dcdb6af77a8d749927b54f61"
+    }
+  },
+  "prefill_chunks": [
+    {
+      "chunk_id": "ja-0000",
+      "domain": "ja",
+      "split": "dev",
+      "index": 0,
+      "tokens": 2048,
+      "sha256": "20d1eaad4cc959e4291afab792367d1c20a574d8fcdc19dd68d24a4442725fca"
+    },
+    {
+      "chunk_id": "ja-0001",
+      "domain": "ja",
+      "split": "dev",
+      "index": 1,
+      "tokens": 2048,
+      "sha256": "76d272c2609793002f6d912992b36eb0d192e866773b658746d36a2a4b8cb1b7"
+    },
+    {
+      "chunk_id": "ja-0002",
+      "domain": "ja",
+      "split": "dev",
+      "index": 2,
+      "tokens": 2048,
+      "sha256": "a4307fb0d1fefb1ee74545ee5543d66ee5ed098c3a3bac0c855855bd4f273b3c"
+    },
+    {
+      "chunk_id": "ja-0003",
+      "domain": "ja",
+      "split": "dev",
+      "index": 3,
+      "tokens": 2048,
+      "sha256": "021c7b321dd17999048e237e2e85d3cbe4740c77cba5aa00e96ebb15248c0d80"
+    },
+    {
+      "chunk_id": "ja-0004",
+      "domain": "ja",
+      "split": "dev",
+      "index": 4,
+      "tokens": 2048,
+      "sha256": "138fdcb95c5a050d26202889dd1b2c63cd7d00143e8644b0142ffa1b65631d1b"
+    },
+    {
+      "chunk_id": "ja-0005",
+      "domain": "ja",
+      "split": "dev",
+      "index": 5,
+      "tokens": 2048,
+      "sha256": "04cad582a406255e74181eefc403f909bf55afa66a31a3b0d617873329aa0dad"
+    },
+    {
+      "chunk_id": "ja-0006",
+      "domain": "ja",
+      "split": "dev",
+      "index": 6,
+      "tokens": 2048,
+      "sha256": "d1c533f7e30d441b59bca60ac79255fd0a230b331ecd6182ada2b76550e7e7bc"
+    },
+    {
+      "chunk_id": "ja-0007",
+      "domain": "ja",
+      "split": "dev",
+      "index": 7,
+      "tokens": 2048,
+      "sha256": "06a4fbbe98582e695159ad87eeef5d0a9d65efe42d2698be04438363072d074b"
+    },
+    {
+      "chunk_id": "ja-0008",
+      "domain": "ja",
+      "split": "dev",
+      "index": 8,
+      "tokens": 2048,
+      "sha256": "6cacee3af7103b98230d53fadd7b70d28ba7279754ac3ac93f4c6d86baa1aa28"
+    },
+    {
+      "chunk_id": "ja-0009",
+      "domain": "ja",
+      "split": "dev",
+      "index": 9,
+      "tokens": 2048,
+      "sha256": "26580f306e8687d9dec0cf11c38aa5e6aaff4e688c6df3360920b8af2d163eb0"
+    },
+    {
+      "chunk_id": "ja-0010",
+      "domain": "ja",
+      "split": "dev",
+      "index": 10,
+      "tokens": 2048,
+      "sha256": "7a2ff36b10bb24e08b045a1a01586b6e4b7395a1ed3c348fe1749e3ee0af40a1"
+    },
+    {
+      "chunk_id": "ja-0011",
+      "domain": "ja",
+      "split": "dev",
+      "index": 11,
+      "tokens": 2048,
+      "sha256": "12b0e56a0bd60ddf6018140fcea9c1b1ec0a8363d075633ce0f3012b34203842"
+    },
+    {
+      "chunk_id": "ja-0012",
+      "domain": "ja",
+      "split": "dev",
+      "index": 12,
+      "tokens": 2048,
+      "sha256": "ee0477106ff9ee9fcffe9bd57282e72e4fbcd3486dd97f85664d58bc88525b04"
+    },
+    {
+      "chunk_id": "ja-0013",
+      "domain": "ja",
+      "split": "dev",
+      "index": 13,
+      "tokens": 2048,
+      "sha256": "761d2b49a0eb689750868544cb07c593a440b54164af54c91d385e70b196b105"
+    },
+    {
+      "chunk_id": "ja-0014",
+      "domain": "ja",
+      "split": "dev",
+      "index": 14,
+      "tokens": 2048,
+      "sha256": "9a4398cd3cbec92094cbaed27be2322047c98418e21a854d27fddd9c58a776cf"
+    },
+    {
+      "chunk_id": "ja-0015",
+      "domain": "ja",
+      "split": "dev",
+      "index": 15,
+      "tokens": 2048,
+      "sha256": "71974dbd1c1c41048e9f06282cc7521c789086669720fb87d1b7b1c3357670cc"
+    },
+    {
+      "chunk_id": "ja-0016",
+      "domain": "ja",
+      "split": "dev",
+      "index": 16,
+      "tokens": 2048,
+      "sha256": "4c941cb0556911ed3d00a143944278cd40af814958e967f394839d8264e88db9"
+    },
+    {
+      "chunk_id": "ja-0017",
+      "domain": "ja",
+      "split": "dev",
+      "index": 17,
+      "tokens": 2048,
+      "sha256": "f1edeef214cb899b3a15d53a388115b985b5a95337c52fa55b8636d316195b9c"
+    },
+    {
+      "chunk_id": "ja-0018",
+      "domain": "ja",
+      "split": "dev",
+      "index": 18,
+      "tokens": 2048,
+      "sha256": "c0ced3ad23feb3df762b28063ceab6796346024bcbafbb1c4642a12cc056213c"
+    },
+    {
+      "chunk_id": "ja-0019",
+      "domain": "ja",
+      "split": "dev",
+      "index": 19,
+      "tokens": 2048,
+      "sha256": "26eadb854e125264c01d8aa3d0bd1fa49206171808e11f8a10399b51b992b828"
+    },
+    {
+      "chunk_id": "ja-0020",
+      "domain": "ja",
+      "split": "dev",
+      "index": 20,
+      "tokens": 2048,
+      "sha256": "d2f2a868ff36cdbb9eb19a621ad88093999dfa5e6fe789f34722bfe5b96cd228"
+    },
+    {
+      "chunk_id": "ja-0021",
+      "domain": "ja",
+      "split": "dev",
+      "index": 21,
+      "tokens": 2048,
+      "sha256": "f86dbf6577ad32e9899e098943e46f7deaeb49f90fc7e6fc5dcedd26e37b7e0c"
+    },
+    {
+      "chunk_id": "ja-0022",
+      "domain": "ja",
+      "split": "dev",
+      "index": 22,
+      "tokens": 2048,
+      "sha256": "70fd2baac28e69c3ac52714d2e6f680c0acc83abae96e8e9fc57c53516229a06"
+    },
+    {
+      "chunk_id": "ja-0023",
+      "domain": "ja",
+      "split": "dev",
+      "index": 23,
+      "tokens": 2048,
+      "sha256": "ec4bbd79eae34e5e55db2efe9e83565845e2f41934b34e0698cafd647181e0f9"
+    },
+    {
+      "chunk_id": "ja-0024",
+      "domain": "ja",
+      "split": "dev",
+      "index": 24,
+      "tokens": 2048,
+      "sha256": "364a19526b1783da8131feddd6e8334aeb27a805fa32fce058fc587d811b39b1"
+    },
+    {
+      "chunk_id": "ja-0025",
+      "domain": "ja",
+      "split": "dev",
+      "index": 25,
+      "tokens": 2048,
+      "sha256": "d7d06350a1257e3de725444f781f042221248676fcd69d3a3a98a7952f4619f0"
+    },
+    {
+      "chunk_id": "ja-0026",
+      "domain": "ja",
+      "split": "dev",
+      "index": 26,
+      "tokens": 2048,
+      "sha256": "6d61351145d653411adeb714e8139e5bd6f1cd0c2a3e51f91032f2098118c4cc"
+    },
+    {
+      "chunk_id": "ja-0027",
+      "domain": "ja",
+      "split": "dev",
+      "index": 27,
+      "tokens": 2048,
+      "sha256": "fda595f94418ed7796358ed18e2e0bfd39e04ec232f8c8ef1453b68feae63db1"
+    },
+    {
+      "chunk_id": "ja-0028",
+      "domain": "ja",
+      "split": "dev",
+      "index": 28,
+      "tokens": 2048,
+      "sha256": "6f5b989bc32ca35f78da2243ae8731125a04905ffb752c6f720c4961ed1d1d8c"
+    },
+    {
+      "chunk_id": "ja-0029",
+      "domain": "ja",
+      "split": "dev",
+      "index": 29,
+      "tokens": 2048,
+      "sha256": "6871ccea07c14f1d27a7c6a5a29da00bf3e9ee1deac84a04216191454e0f6b8d"
+    },
+    {
+      "chunk_id": "ja-0030",
+      "domain": "ja",
+      "split": "dev",
+      "index": 30,
+      "tokens": 2048,
+      "sha256": "f56ef7d0f016d1fbc60570269038db0a2931ea2676f0efcd752436b8fac842d9"
+    },
+    {
+      "chunk_id": "ja-0031",
+      "domain": "ja",
+      "split": "dev",
+      "index": 31,
+      "tokens": 2048,
+      "sha256": "d8112dcc518394e190e335de64836d630bbe8432c78767ca7dcb5a378064a9a2"
+    },
+    {
+      "chunk_id": "ja-0032",
+      "domain": "ja",
+      "split": "dev",
+      "index": 32,
+      "tokens": 2048,
+      "sha256": "bbc0095f0f32440e7c3caeb5e63d6fca99a32fe0815e030f8e3e0c36692541db"
+    },
+    {
+      "chunk_id": "ja-0033",
+      "domain": "ja",
+      "split": "dev",
+      "index": 33,
+      "tokens": 2048,
+      "sha256": "d292727242a3130996c5c26f43a073e0b28769e1a78b3954ea490578f2c5d283"
+    },
+    {
+      "chunk_id": "ja-0034",
+      "domain": "ja",
+      "split": "dev",
+      "index": 34,
+      "tokens": 2048,
+      "sha256": "9475f1462f77ed7fff8d10dfd2c3befa06ef6fa3daaf4aea369f5cbdae7211cd"
+    },
+    {
+      "chunk_id": "ja-0035",
+      "domain": "ja",
+      "split": "dev",
+      "index": 35,
+      "tokens": 2048,
+      "sha256": "fc68f44d58701461f75175e63395a33ada863c6e03e120c483516afe6fa1547b"
+    },
+    {
+      "chunk_id": "ja-0036",
+      "domain": "ja",
+      "split": "dev",
+      "index": 36,
+      "tokens": 2048,
+      "sha256": "e8b676ee9d874641a0a305d06859251b755c9d2559fbb9ed8f5bb15f608cd085"
+    },
+    {
+      "chunk_id": "ja-0037",
+      "domain": "ja",
+      "split": "dev",
+      "index": 37,
+      "tokens": 2048,
+      "sha256": "a860287fd04494498df052ab02d5e709cffb4d6f8428bd7d2a86df139250d003"
+    },
+    {
+      "chunk_id": "ja-0038",
+      "domain": "ja",
+      "split": "dev",
+      "index": 38,
+      "tokens": 2048,
+      "sha256": "2d81ab7a894f15d37a1217dd07bc3e965daff8829312a6cb5b2fa956b0501ff0"
+    },
+    {
+      "chunk_id": "ja-0039",
+      "domain": "ja",
+      "split": "dev",
+      "index": 39,
+      "tokens": 2048,
+      "sha256": "99b40d175b1e2de36277f55a9d05d0a2143205712fb52adc40a970f09cb9d895"
+    },
+    {
+      "chunk_id": "ja-0040",
+      "domain": "ja",
+      "split": "dev",
+      "index": 40,
+      "tokens": 2048,
+      "sha256": "72a0dca09a626fcc8938ccf791cbbf803f7278ce11be10d23d2e35fb6e865882"
+    },
+    {
+      "chunk_id": "ja-0041",
+      "domain": "ja",
+      "split": "dev",
+      "index": 41,
+      "tokens": 2048,
+      "sha256": "5bd1e884b08a0115ded9b8a8a4c8e5bc427dee9220f3db11eed8ed2fc28fc7ec"
+    },
+    {
+      "chunk_id": "ja-0042",
+      "domain": "ja",
+      "split": "dev",
+      "index": 42,
+      "tokens": 2048,
+      "sha256": "35be64b0fdf80b7521a9ab3ff1c350252db8ac92a00a0241c2dd3fe6adc528f3"
+    },
+    {
+      "chunk_id": "ja-0043",
+      "domain": "ja",
+      "split": "dev",
+      "index": 43,
+      "tokens": 2048,
+      "sha256": "c70c926bfb45f0d43321833d32f3dfa894b4e52edee0697e3d57b6ae54805bc8"
+    },
+    {
+      "chunk_id": "ja-0044",
+      "domain": "ja",
+      "split": "dev",
+      "index": 44,
+      "tokens": 2048,
+      "sha256": "2580c38f56b07ebbfcf91c749b9b304a9870f2c56d8057592bd189271c096904"
+    },
+    {
+      "chunk_id": "ja-0045",
+      "domain": "ja",
+      "split": "dev",
+      "index": 45,
+      "tokens": 2048,
+      "sha256": "c8db35ccb83650b885791bf0a31a2cfb0be2b42c0ce9c5f814e51553af257af1"
+    },
+    {
+      "chunk_id": "ja-0046",
+      "domain": "ja",
+      "split": "dev",
+      "index": 46,
+      "tokens": 2048,
+      "sha256": "5c54843b9e363d090fa6a34ad24f0edf650d75e615c16e7a9295890c9c869b76"
+    },
+    {
+      "chunk_id": "ja-0047",
+      "domain": "ja",
+      "split": "dev",
+      "index": 47,
+      "tokens": 2048,
+      "sha256": "4f37def969011601a8dd11963dea78527f7386283de8463f38a79bffcecf4bff"
+    },
+    {
+      "chunk_id": "ja-0048",
+      "domain": "ja",
+      "split": "dev",
+      "index": 48,
+      "tokens": 2048,
+      "sha256": "6d11fa2385cf8fac3cb66e75629a177a270220244ed37474afafdb465efe0dd6"
+    },
+    {
+      "chunk_id": "ja-0049",
+      "domain": "ja",
+      "split": "dev",
+      "index": 49,
+      "tokens": 2048,
+      "sha256": "747361d5fcf7a4d2a65c94bf1f618a15bd12ef4241e5441f98686ab187bb48ec"
+    },
+    {
+      "chunk_id": "ja-0050",
+      "domain": "ja",
+      "split": "dev",
+      "index": 50,
+      "tokens": 2048,
+      "sha256": "8805e74fc610717874ada544ad6e57d232b1216d0b527d8eec334d4903da75b1"
+    },
+    {
+      "chunk_id": "ja-0051",
+      "domain": "ja",
+      "split": "dev",
+      "index": 51,
+      "tokens": 2048,
+      "sha256": "30b2c8fd16a43dd89313d78d4f2547b6bf4fe6de47042ceba275669a6c6711bd"
+    },
+    {
+      "chunk_id": "ja-0052",
+      "domain": "ja",
+      "split": "dev",
+      "index": 52,
+      "tokens": 2048,
+      "sha256": "ed296e630d798ffd7a4203406c77fc0f2d0832bc7c413443370572a3791f35a2"
+    },
+    {
+      "chunk_id": "ja-0053",
+      "domain": "ja",
+      "split": "dev",
+      "index": 53,
+      "tokens": 2048,
+      "sha256": "c8d2fe466aef019e3c3d3b7b0091fff5d3c23f453fd07a812c3acfe6d0057e63"
+    },
+    {
+      "chunk_id": "ja-0054",
+      "domain": "ja",
+      "split": "dev",
+      "index": 54,
+      "tokens": 2048,
+      "sha256": "1e0af2d214ff80b58c3fd54b7a76a1825ffe75fc06b666ff46d01ca17043f4f4"
+    },
+    {
+      "chunk_id": "ja-0055",
+      "domain": "ja",
+      "split": "dev",
+      "index": 55,
+      "tokens": 2048,
+      "sha256": "52234d2708f04660cdb19083f468d57db98f035a408d491e3679391ab0327103"
+    },
+    {
+      "chunk_id": "ja-0056",
+      "domain": "ja",
+      "split": "dev",
+      "index": 56,
+      "tokens": 2048,
+      "sha256": "376cedb3b4eef9a852ab2ee4ddbd70672e9a8b05fcfbdb9af8f2c6454074fe63"
+    },
+    {
+      "chunk_id": "ja-0057",
+      "domain": "ja",
+      "split": "dev",
+      "index": 57,
+      "tokens": 2048,
+      "sha256": "ef6569618596b4e66f07e086e416fcb701790fce716d7fc9d01ad0a723b4a96b"
+    },
+    {
+      "chunk_id": "ja-0058",
+      "domain": "ja",
+      "split": "dev",
+      "index": 58,
+      "tokens": 2048,
+      "sha256": "854075e4798ec1a288ee79968af051508c8298b4d269f0dc1a1f149638c2f1d6"
+    },
+    {
+      "chunk_id": "ja-0059",
+      "domain": "ja",
+      "split": "dev",
+      "index": 59,
+      "tokens": 2048,
+      "sha256": "8b80340826d9d1c8d4f19d83425e2fcd7797484faa7340e8ee1571a5adc3bc4b"
+    },
+    {
+      "chunk_id": "ja-0060",
+      "domain": "ja",
+      "split": "dev",
+      "index": 60,
+      "tokens": 2048,
+      "sha256": "379ad32377739a9cf47c380638747259cff78018880d5bd79d932333510e3eaf"
+    },
+    {
+      "chunk_id": "ja-0061",
+      "domain": "ja",
+      "split": "dev",
+      "index": 61,
+      "tokens": 2048,
+      "sha256": "ae841d665809461367b5889e878047783c626a12284d8466adabf782f26a7612"
+    },
+    {
+      "chunk_id": "ja-0062",
+      "domain": "ja",
+      "split": "dev",
+      "index": 62,
+      "tokens": 2048,
+      "sha256": "cb95b8b7cd7cc0473a53faaeb146638f1df7d861d2cb1c2440c641fe1580c238"
+    },
+    {
+      "chunk_id": "ja-0063",
+      "domain": "ja",
+      "split": "dev",
+      "index": 63,
+      "tokens": 2048,
+      "sha256": "8e91b9b50464a40ba74435daa4feeb9c077717d3d3ddf80bf6f7f0333784ea2c"
+    },
+    {
+      "chunk_id": "ja-0064",
+      "domain": "ja",
+      "split": "dev",
+      "index": 64,
+      "tokens": 2048,
+      "sha256": "dce3da3bbec4b5c0f4eedc11c194b182cba07520e747e4151bab3ffb45ff480b"
+    },
+    {
+      "chunk_id": "ja-0065",
+      "domain": "ja",
+      "split": "holdout",
+      "index": 65,
+      "tokens": 2048,
+      "sha256": "7777bc81fada509a66bd50bc7e842bf812ef4f4c47e4c3fb70c89a64b21a2562"
+    },
+    {
+      "chunk_id": "ja-0066",
+      "domain": "ja",
+      "split": "holdout",
+      "index": 66,
+      "tokens": 2048,
+      "sha256": "068166d27124fa250d9c2347e87985ae69cc3cb9f6c466ddee52895ed63dc266"
+    },
+    {
+      "chunk_id": "ja-0067",
+      "domain": "ja",
+      "split": "holdout",
+      "index": 67,
+      "tokens": 2048,
+      "sha256": "c4093e3db6bde35d4730c5689094b22a0fa9bfb6434cc03eefa5d824facd581b"
+    },
+    {
+      "chunk_id": "ja-0068",
+      "domain": "ja",
+      "split": "holdout",
+      "index": 68,
+      "tokens": 2048,
+      "sha256": "3c09e7ab7cf713537a4043d923c014f78d44a8cec3d2be5a6deb879459d8ee3f"
+    },
+    {
+      "chunk_id": "ja-0069",
+      "domain": "ja",
+      "split": "holdout",
+      "index": 69,
+      "tokens": 2048,
+      "sha256": "fae9c0e2d8b5b6cdba8bac3800ae9117b04859d2a3a9c4c65f3d8ae08f4fd806"
+    },
+    {
+      "chunk_id": "ja-0070",
+      "domain": "ja",
+      "split": "holdout",
+      "index": 70,
+      "tokens": 2048,
+      "sha256": "20fe7d0dceb2a1d280d585db5b40353ab21b1e32a08f46aafb4b7fbb372a59b2"
+    },
+    {
+      "chunk_id": "ja-0071",
+      "domain": "ja",
+      "split": "holdout",
+      "index": 71,
+      "tokens": 2048,
+      "sha256": "448b067b9ed79e870f07b8c6a52d2142e85343231afe73efcd109c570eabaadb"
+    },
+    {
+      "chunk_id": "code-0000",
+      "domain": "code",
+      "split": "dev",
+      "index": 0,
+      "tokens": 2048,
+      "sha256": "9da377687197cd2cd31b352b50dafcae17860f0978e56be910415e02eaf60edd"
+    },
+    {
+      "chunk_id": "code-0001",
+      "domain": "code",
+      "split": "dev",
+      "index": 1,
+      "tokens": 2048,
+      "sha256": "49ab030f0051f26081210d9b77dda98b664c4686cc7dd39e098b2f73e7f69d84"
+    },
+    {
+      "chunk_id": "code-0002",
+      "domain": "code",
+      "split": "dev",
+      "index": 2,
+      "tokens": 2048,
+      "sha256": "aec3681af9894b3e6201c7d67765ede77632b155d49f40a4eb14eb543e33eb53"
+    },
+    {
+      "chunk_id": "code-0003",
+      "domain": "code",
+      "split": "dev",
+      "index": 3,
+      "tokens": 2048,
+      "sha256": "b2cf95dfacff1b3b87d451d1f038d9638a2be2b727de9177169c2b48818fea07"
+    },
+    {
+      "chunk_id": "code-0004",
+      "domain": "code",
+      "split": "dev",
+      "index": 4,
+      "tokens": 2048,
+      "sha256": "43d40ffe16366749eb91aeb4de6f633aed3c01ebf53af4461f5ec0676d4020c1"
+    },
+    {
+      "chunk_id": "code-0005",
+      "domain": "code",
+      "split": "dev",
+      "index": 5,
+      "tokens": 2048,
+      "sha256": "78c0a6754797a4fe73099223873cf41c5404380af6cae6790d188c26117be8bc"
+    },
+    {
+      "chunk_id": "code-0006",
+      "domain": "code",
+      "split": "dev",
+      "index": 6,
+      "tokens": 2048,
+      "sha256": "bd384914965d05d78ad57d289f16e64d01c8ed8d6500cbf10fdec717e1fc033c"
+    },
+    {
+      "chunk_id": "code-0007",
+      "domain": "code",
+      "split": "dev",
+      "index": 7,
+      "tokens": 2048,
+      "sha256": "624a4afc730a001a2905cc014647293208a93abf65a813a9383f15b6ae4ba4d7"
+    },
+    {
+      "chunk_id": "code-0008",
+      "domain": "code",
+      "split": "dev",
+      "index": 8,
+      "tokens": 2048,
+      "sha256": "d7a1fe8a6234f367d78998397dd80e9697314abbb787e864d7476439b517fbc7"
+    },
+    {
+      "chunk_id": "code-0009",
+      "domain": "code",
+      "split": "dev",
+      "index": 9,
+      "tokens": 2048,
+      "sha256": "093678dc01dcf175ec2796b33b93d46a3ca9215f2957f1f36f73d2fb3efcb466"
+    },
+    {
+      "chunk_id": "code-0010",
+      "domain": "code",
+      "split": "dev",
+      "index": 10,
+      "tokens": 2048,
+      "sha256": "bfb4280647bb2c875e57e89ae50f2858fe0cc821c5a14d53678c09bf5caa000f"
+    },
+    {
+      "chunk_id": "code-0011",
+      "domain": "code",
+      "split": "dev",
+      "index": 11,
+      "tokens": 2048,
+      "sha256": "cd9a1d602bacc08d89bfd86583e90a229e955b2b307705b68600cd87fa660f98"
+    },
+    {
+      "chunk_id": "code-0012",
+      "domain": "code",
+      "split": "dev",
+      "index": 12,
+      "tokens": 2048,
+      "sha256": "7697f498831f4f8f1797d2059d9251b08b2b0c456dd834d238dcc343b8c1022f"
+    },
+    {
+      "chunk_id": "code-0013",
+      "domain": "code",
+      "split": "dev",
+      "index": 13,
+      "tokens": 2048,
+      "sha256": "d6226aaafea87a29c91c6ee9f6ff6f6a89c8738fc8ac0a76b968f0bc68aefa37"
+    },
+    {
+      "chunk_id": "code-0014",
+      "domain": "code",
+      "split": "dev",
+      "index": 14,
+      "tokens": 2048,
+      "sha256": "7f2236deb5b7abf14879b131fb00cfd4e0959076b2c7348cf92bd901529a9b65"
+    },
+    {
+      "chunk_id": "code-0015",
+      "domain": "code",
+      "split": "dev",
+      "index": 15,
+      "tokens": 2048,
+      "sha256": "f967647f69ac3308f1806b497eec6d339efe62735aa8831577d076f37de38c60"
+    },
+    {
+      "chunk_id": "code-0016",
+      "domain": "code",
+      "split": "dev",
+      "index": 16,
+      "tokens": 2048,
+      "sha256": "2d6dd30f9800dfeb32099bd3c93f0ae07f0180fb003e3238b0f5c3730abc7f64"
+    },
+    {
+      "chunk_id": "code-0017",
+      "domain": "code",
+      "split": "dev",
+      "index": 17,
+      "tokens": 2048,
+      "sha256": "f2bf8df4d04a667a164b254d3ba74b3e3f8e54837fd3d67719ac92a98ab05b6a"
+    },
+    {
+      "chunk_id": "code-0018",
+      "domain": "code",
+      "split": "dev",
+      "index": 18,
+      "tokens": 2048,
+      "sha256": "90211b95d259e53d95b3a46621699dd3a1814e31eed9ab6a70c96ef382c49d7c"
+    },
+    {
+      "chunk_id": "code-0019",
+      "domain": "code",
+      "split": "dev",
+      "index": 19,
+      "tokens": 2048,
+      "sha256": "f96a5094f2eb08beef80a0f78661f55c3c1e77cdef767c3110792bad62899036"
+    },
+    {
+      "chunk_id": "code-0020",
+      "domain": "code",
+      "split": "dev",
+      "index": 20,
+      "tokens": 2048,
+      "sha256": "510b8620d4dd804197642eae4b5cb72acefe79b5b1efe230b9778b75a2b19feb"
+    },
+    {
+      "chunk_id": "code-0021",
+      "domain": "code",
+      "split": "dev",
+      "index": 21,
+      "tokens": 2048,
+      "sha256": "7a99d2c9d200ae00df1ebf1687ef48aa9cf4acea2a4ec364fd258d8034dbc502"
+    },
+    {
+      "chunk_id": "code-0022",
+      "domain": "code",
+      "split": "dev",
+      "index": 22,
+      "tokens": 2048,
+      "sha256": "0f091042397f457410dd9da17bf1ccbc5f2bacb607f5d3789f07da683444af47"
+    },
+    {
+      "chunk_id": "code-0023",
+      "domain": "code",
+      "split": "dev",
+      "index": 23,
+      "tokens": 2048,
+      "sha256": "01069689787dcd73a1733cd72ebc3a59bef4b81cfb0534217926c5f2eb713c53"
+    },
+    {
+      "chunk_id": "code-0024",
+      "domain": "code",
+      "split": "dev",
+      "index": 24,
+      "tokens": 2048,
+      "sha256": "3bddf511012ae527be34b07c5b696d434b49f63cf69b2adb61b76afa99a37734"
+    },
+    {
+      "chunk_id": "code-0025",
+      "domain": "code",
+      "split": "dev",
+      "index": 25,
+      "tokens": 2048,
+      "sha256": "6bf6b62a74abf7328bbc9898ba7dedaa50ace47a2c37e72a922eaa142a59dfbe"
+    },
+    {
+      "chunk_id": "code-0026",
+      "domain": "code",
+      "split": "dev",
+      "index": 26,
+      "tokens": 2048,
+      "sha256": "298067d42394f754e9eed62274b55b1a0c7683c8cdb6180f661bb3b940a7a29e"
+    },
+    {
+      "chunk_id": "code-0027",
+      "domain": "code",
+      "split": "dev",
+      "index": 27,
+      "tokens": 2048,
+      "sha256": "627ee2c28062493754935650f36ced65bdef10c0f9b3b3c8df74594a83c698cb"
+    },
+    {
+      "chunk_id": "code-0028",
+      "domain": "code",
+      "split": "dev",
+      "index": 28,
+      "tokens": 2048,
+      "sha256": "a665e8f8cefecf7b263250cca2720639839fb2f388ac952144b613a55ae29c97"
+    },
+    {
+      "chunk_id": "code-0029",
+      "domain": "code",
+      "split": "dev",
+      "index": 29,
+      "tokens": 2048,
+      "sha256": "e01c48fc7643dcce30e2b1b8b6a7b4fe2741d3272c7daf745fb22baa32984eae"
+    },
+    {
+      "chunk_id": "code-0030",
+      "domain": "code",
+      "split": "dev",
+      "index": 30,
+      "tokens": 2048,
+      "sha256": "d1d5bc807dd6b10d9e1428a46c6a5f1eda114cc3cd7786941d35b66a5a901d80"
+    },
+    {
+      "chunk_id": "code-0031",
+      "domain": "code",
+      "split": "dev",
+      "index": 31,
+      "tokens": 2048,
+      "sha256": "7e23c152f86f93a6b9b02196eab82efdebc06ca51c37c95fdc19721057273711"
+    },
+    {
+      "chunk_id": "code-0032",
+      "domain": "code",
+      "split": "dev",
+      "index": 32,
+      "tokens": 2048,
+      "sha256": "3035118a4ee7b690280148d05d3ca8e691cc69a6d9e05911c2e7d23bdbf498be"
+    },
+    {
+      "chunk_id": "code-0033",
+      "domain": "code",
+      "split": "dev",
+      "index": 33,
+      "tokens": 2048,
+      "sha256": "98eba28ae9b74b23b27feb1cd20c9732aa829744fa70b7ca4caa189b451c9ed7"
+    },
+    {
+      "chunk_id": "code-0034",
+      "domain": "code",
+      "split": "dev",
+      "index": 34,
+      "tokens": 2048,
+      "sha256": "673674167fe5f8b5b9a2862c0c3b629f7e3238c4982582a60bfcea3812fcf673"
+    },
+    {
+      "chunk_id": "code-0035",
+      "domain": "code",
+      "split": "dev",
+      "index": 35,
+      "tokens": 2048,
+      "sha256": "2cabd6bb1ca2113cc667a421bbd752bd30bdbb76409016cc7ed3c64e7886a1f2"
+    },
+    {
+      "chunk_id": "code-0036",
+      "domain": "code",
+      "split": "dev",
+      "index": 36,
+      "tokens": 2048,
+      "sha256": "aa2b486f3fdcc648b7c9fc72bba289fbf7b9c645c371ac136e6b65cb1eb4f24f"
+    },
+    {
+      "chunk_id": "code-0037",
+      "domain": "code",
+      "split": "dev",
+      "index": 37,
+      "tokens": 2048,
+      "sha256": "a5768fa5eac63ee3a674415d33e3cfffbb2e31038b7aab9f7c5c58784a8dc3ca"
+    },
+    {
+      "chunk_id": "code-0038",
+      "domain": "code",
+      "split": "dev",
+      "index": 38,
+      "tokens": 2048,
+      "sha256": "13eaa5ad1188effb9c87c04c3841035217e3d2f7f59e2fae82f68d9bc99d6a52"
+    },
+    {
+      "chunk_id": "code-0039",
+      "domain": "code",
+      "split": "dev",
+      "index": 39,
+      "tokens": 2048,
+      "sha256": "fe606c4d585d3451cfce4095e5a40ab3c6f843e2d1e0d33b7aa6254b7814671d"
+    },
+    {
+      "chunk_id": "code-0040",
+      "domain": "code",
+      "split": "dev",
+      "index": 40,
+      "tokens": 2048,
+      "sha256": "87ef34de9dc6fff617cf7ace28f4de6ba2f72b3a04c37db9896098d2cf2c7892"
+    },
+    {
+      "chunk_id": "code-0041",
+      "domain": "code",
+      "split": "dev",
+      "index": 41,
+      "tokens": 2048,
+      "sha256": "d00d62a5cc47d1849dea1649711f5d4ce8fbfc0423e03df3934df9d33ea99b38"
+    },
+    {
+      "chunk_id": "code-0042",
+      "domain": "code",
+      "split": "dev",
+      "index": 42,
+      "tokens": 2048,
+      "sha256": "1ed49585a34bdb6e1036be7ef5cf21acc905e2c2f917ff4333c5e11f383df6a3"
+    },
+    {
+      "chunk_id": "code-0043",
+      "domain": "code",
+      "split": "dev",
+      "index": 43,
+      "tokens": 2048,
+      "sha256": "3e065dafcfc4bad04888396e2eaa98ea4cf1997902f8e8cfe93007cf7f605920"
+    },
+    {
+      "chunk_id": "code-0044",
+      "domain": "code",
+      "split": "dev",
+      "index": 44,
+      "tokens": 2048,
+      "sha256": "5655e19f4945fbb4bf2935fc1ca7752cefb34aa3b8100403017986e4ebbdcdba"
+    },
+    {
+      "chunk_id": "code-0045",
+      "domain": "code",
+      "split": "dev",
+      "index": 45,
+      "tokens": 2048,
+      "sha256": "6f1f5427f93271b52f444d44eb69878eb2645a609c932b3e6d954893853980c1"
+    },
+    {
+      "chunk_id": "code-0046",
+      "domain": "code",
+      "split": "dev",
+      "index": 46,
+      "tokens": 2048,
+      "sha256": "b6df0a6a4c3eb6d61ad73ec6f03877ee13c40fe7a567f7b21047ee6234d11b73"
+    },
+    {
+      "chunk_id": "code-0047",
+      "domain": "code",
+      "split": "dev",
+      "index": 47,
+      "tokens": 2048,
+      "sha256": "68d09771ff36e3145971e47068d12ba5335f99c527fd948d560021d9d07cb935"
+    },
+    {
+      "chunk_id": "code-0048",
+      "domain": "code",
+      "split": "dev",
+      "index": 48,
+      "tokens": 2048,
+      "sha256": "174d8646f1741922443065d5ed963b0ab6b027961d7648cc8e3f32092226cce2"
+    },
+    {
+      "chunk_id": "code-0049",
+      "domain": "code",
+      "split": "dev",
+      "index": 49,
+      "tokens": 2048,
+      "sha256": "9133cbfe2ba50e32e47f76ef223fced05d6ba66cd8a7f5cf1c2289cfbedc0f28"
+    },
+    {
+      "chunk_id": "code-0050",
+      "domain": "code",
+      "split": "dev",
+      "index": 50,
+      "tokens": 2048,
+      "sha256": "c5becd9da7ba8c374d064335698f633f83157d17e13973c421286b5aa6f5346b"
+    },
+    {
+      "chunk_id": "code-0051",
+      "domain": "code",
+      "split": "dev",
+      "index": 51,
+      "tokens": 2048,
+      "sha256": "b7165c5dc01d366d03ce317921196d488fe2defbb445ae18a30e0cf9c2319ea6"
+    },
+    {
+      "chunk_id": "code-0052",
+      "domain": "code",
+      "split": "dev",
+      "index": 52,
+      "tokens": 2048,
+      "sha256": "1c4a13b026dca43bd8c9b953bfac2e39685c598395d6b6268876e8254524ebf2"
+    },
+    {
+      "chunk_id": "code-0053",
+      "domain": "code",
+      "split": "dev",
+      "index": 53,
+      "tokens": 2048,
+      "sha256": "2eb363fb60647f3c1f90f6fbb1ff1d839302cd4474cd07186481af0a613e13cb"
+    },
+    {
+      "chunk_id": "code-0054",
+      "domain": "code",
+      "split": "dev",
+      "index": 54,
+      "tokens": 2048,
+      "sha256": "98567264da1d0829a65d9714618581ea8a5b372797ac2f83544fbf76310793bd"
+    },
+    {
+      "chunk_id": "code-0055",
+      "domain": "code",
+      "split": "dev",
+      "index": 55,
+      "tokens": 2048,
+      "sha256": "c61a0a6ebbd4bb4dd58a15d49afcaec09e1e5cab49d4e759bff739b164ad6dc6"
+    },
+    {
+      "chunk_id": "code-0056",
+      "domain": "code",
+      "split": "dev",
+      "index": 56,
+      "tokens": 2048,
+      "sha256": "bb6b7babc077ad0296c8b6a8d699edf7f4cfb06ff22fb193c0b6b1e92244cc5c"
+    },
+    {
+      "chunk_id": "code-0057",
+      "domain": "code",
+      "split": "dev",
+      "index": 57,
+      "tokens": 2048,
+      "sha256": "05b0c1bb84eaef8e16456d59602a91aa54198393375554091fbbc8e7353aebdd"
+    },
+    {
+      "chunk_id": "code-0058",
+      "domain": "code",
+      "split": "dev",
+      "index": 58,
+      "tokens": 2048,
+      "sha256": "ff0db45310f28dc7b9599209fa57d59a17cc6ef149ba945f0eac21cae540e1a3"
+    },
+    {
+      "chunk_id": "code-0059",
+      "domain": "code",
+      "split": "dev",
+      "index": 59,
+      "tokens": 2048,
+      "sha256": "7a6d15ce3a0d8de0b22b727ecc1237d036321486ab8b932443431ca5730c9b3a"
+    },
+    {
+      "chunk_id": "code-0060",
+      "domain": "code",
+      "split": "dev",
+      "index": 60,
+      "tokens": 2048,
+      "sha256": "8aa5b4480919ff9ade7e78fc012dcaab630e8084393bde7cdc74079e2a74deb5"
+    },
+    {
+      "chunk_id": "code-0061",
+      "domain": "code",
+      "split": "dev",
+      "index": 61,
+      "tokens": 2048,
+      "sha256": "4c03e2063da49d0e3a2d1a04c8ff5b89e01463db249a5e7c3b17aceba368d2ef"
+    },
+    {
+      "chunk_id": "code-0062",
+      "domain": "code",
+      "split": "dev",
+      "index": 62,
+      "tokens": 2048,
+      "sha256": "955a8975413ba1b2d68ed841b8497e88781b08911cd6047aeea02498011a0d9e"
+    },
+    {
+      "chunk_id": "code-0063",
+      "domain": "code",
+      "split": "dev",
+      "index": 63,
+      "tokens": 2048,
+      "sha256": "cb18f7a597fa29a4a8611e39d6dfc736297745019336f02dde2e08fb175df491"
+    },
+    {
+      "chunk_id": "code-0064",
+      "domain": "code",
+      "split": "dev",
+      "index": 64,
+      "tokens": 2048,
+      "sha256": "917e0d8dc220bd51690207600dd28ec1de4385f6fdcb42c887b229b23703f850"
+    },
+    {
+      "chunk_id": "code-0065",
+      "domain": "code",
+      "split": "dev",
+      "index": 65,
+      "tokens": 2048,
+      "sha256": "a59fe94579b4028c10f4c0c8d1ff79b2245085500c2e2738004cca14b2114181"
+    },
+    {
+      "chunk_id": "code-0066",
+      "domain": "code",
+      "split": "dev",
+      "index": 66,
+      "tokens": 2048,
+      "sha256": "85451d7c6abb840c6ac35597e44b0b66e462757d6fcf3bae75478e028e91be0c"
+    },
+    {
+      "chunk_id": "code-0067",
+      "domain": "code",
+      "split": "dev",
+      "index": 67,
+      "tokens": 2048,
+      "sha256": "24ff4ca0b570d8d62cf943fcd3ee060616ab025771cf013648d3a9edfeb2b381"
+    },
+    {
+      "chunk_id": "code-0068",
+      "domain": "code",
+      "split": "dev",
+      "index": 68,
+      "tokens": 2048,
+      "sha256": "092ae62224d4a3aa081a878278b648a7ac260adce1a48a94df1c14f37ec13a53"
+    },
+    {
+      "chunk_id": "code-0069",
+      "domain": "code",
+      "split": "dev",
+      "index": 69,
+      "tokens": 2048,
+      "sha256": "e36c9756a85026de4bdf734113f4d14cae2643f8c2ec62ddfc103d00e8e36c57"
+    },
+    {
+      "chunk_id": "code-0070",
+      "domain": "code",
+      "split": "dev",
+      "index": 70,
+      "tokens": 2048,
+      "sha256": "3f130471d5606b8946a18a483073f6afacaad3c3e24e5836523a07c2cb4cafd8"
+    },
+    {
+      "chunk_id": "code-0071",
+      "domain": "code",
+      "split": "dev",
+      "index": 71,
+      "tokens": 2048,
+      "sha256": "6dbb6aa1990d9ddb97449a1a68efcbfcfaa76c9f3a658405679f3808e1a7ae56"
+    },
+    {
+      "chunk_id": "code-0072",
+      "domain": "code",
+      "split": "dev",
+      "index": 72,
+      "tokens": 2048,
+      "sha256": "a67078478d91cb8c93d4885bc3fb8f6e9ef9bdf0d75fcf1c78c2828e4c77a911"
+    },
+    {
+      "chunk_id": "code-0073",
+      "domain": "code",
+      "split": "dev",
+      "index": 73,
+      "tokens": 2048,
+      "sha256": "82a001e9a8e07fd46a8d7658b22ddf780f3c2cba2c04646fc2bcc7aed7e02104"
+    },
+    {
+      "chunk_id": "code-0074",
+      "domain": "code",
+      "split": "holdout",
+      "index": 74,
+      "tokens": 2048,
+      "sha256": "5af39992a9ef1755d14d853f5313649c069ad7b296ac2a02f90ab656e4d55075"
+    },
+    {
+      "chunk_id": "code-0075",
+      "domain": "code",
+      "split": "holdout",
+      "index": 75,
+      "tokens": 2048,
+      "sha256": "689741ee75a9ee6602605bde90e8893a8c8c18a069cd969e800e30c322f82e7b"
+    },
+    {
+      "chunk_id": "code-0076",
+      "domain": "code",
+      "split": "holdout",
+      "index": 76,
+      "tokens": 2048,
+      "sha256": "f3d06578dd8c68d970f4d7510a86037e2e62f1a0979cff6c9f6f844320a4bd8f"
+    },
+    {
+      "chunk_id": "code-0077",
+      "domain": "code",
+      "split": "holdout",
+      "index": 77,
+      "tokens": 2048,
+      "sha256": "d678a840f7ac33f160c59e570eebaeb4f089774670e5e6bf2a7a06d6e74498fa"
+    },
+    {
+      "chunk_id": "code-0078",
+      "domain": "code",
+      "split": "holdout",
+      "index": 78,
+      "tokens": 2048,
+      "sha256": "0b9f303636599cfa11647cf4bc74bc462547ba26d3f2913c8ce39d70df71c829"
+    },
+    {
+      "chunk_id": "code-0079",
+      "domain": "code",
+      "split": "holdout",
+      "index": 79,
+      "tokens": 2048,
+      "sha256": "be89775398bb3258e9a7af0fc0133c200ddb551f284e46f719d38b50403ed1a3"
+    },
+    {
+      "chunk_id": "code-0080",
+      "domain": "code",
+      "split": "holdout",
+      "index": 80,
+      "tokens": 2048,
+      "sha256": "2315663404af5d170725d748f1282cfef82708504d9ec91bb263596e65277dfa"
+    },
+    {
+      "chunk_id": "code-0081",
+      "domain": "code",
+      "split": "holdout",
+      "index": 81,
+      "tokens": 2048,
+      "sha256": "4dff048019ee1b6599b5360af207759d34ce243087e55f60ea73dac4217ea4df"
+    },
+    {
+      "chunk_id": "en_math-0000",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 0,
+      "tokens": 2048,
+      "sha256": "cea310e620e3ad95ec2e271e2a047a3cf33b0bb8b549a4a1cec8768e181e715a"
+    },
+    {
+      "chunk_id": "en_math-0001",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 1,
+      "tokens": 2048,
+      "sha256": "ae276e6927f1cce26f3271d69e00543c27fd71b24d7fec02976722d69edfa07c"
+    },
+    {
+      "chunk_id": "en_math-0002",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 2,
+      "tokens": 2048,
+      "sha256": "05ac2378f94abefca4a828f1e738822864a0cec88784c1c540e1f29210b71b0a"
+    },
+    {
+      "chunk_id": "en_math-0003",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 3,
+      "tokens": 2048,
+      "sha256": "1236a23a8a3c1bd849c7b21dc87ff74f8427bbba19d1c9a19caf25f693fec4f7"
+    },
+    {
+      "chunk_id": "en_math-0004",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 4,
+      "tokens": 2048,
+      "sha256": "b4a98b7c7494fe99ab4ed08d3d3f4587ef96e9350b56e5d7d941fa5a2c5f5726"
+    },
+    {
+      "chunk_id": "en_math-0005",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 5,
+      "tokens": 2048,
+      "sha256": "4abdb1756daf1b1c813a99921fadf15fa7888fd11f238c1f65ba20865505f663"
+    },
+    {
+      "chunk_id": "en_math-0006",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 6,
+      "tokens": 2048,
+      "sha256": "7ad2be4aae74a78e44434c4ced3ad8deff6212876c2c8bf7d46acee6aea13149"
+    },
+    {
+      "chunk_id": "en_math-0007",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 7,
+      "tokens": 2048,
+      "sha256": "49c3d00287aa397d98368eb98f6d47d8a41aa02e9ddb3df207f753626ef71a62"
+    },
+    {
+      "chunk_id": "en_math-0008",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 8,
+      "tokens": 2048,
+      "sha256": "cbea90dbc3f7747e17f1c9162c0032274d18fff3304d70b68f2f217122f9d76a"
+    },
+    {
+      "chunk_id": "en_math-0009",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 9,
+      "tokens": 2048,
+      "sha256": "0d6af4970a2a3ce2d675048f46b856f60d81003cd1cfa14d45d9e30e9017b633"
+    },
+    {
+      "chunk_id": "en_math-0010",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 10,
+      "tokens": 2048,
+      "sha256": "6cc36c911276fbeaba14db737ece570f618a30a5b6172f1d3e28bf5403c76ef4"
+    },
+    {
+      "chunk_id": "en_math-0011",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 11,
+      "tokens": 2048,
+      "sha256": "617c0fc92c22513e4deb6eea0b2cce61d620d32a169754ea56f7bbf7553040c4"
+    },
+    {
+      "chunk_id": "en_math-0012",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 12,
+      "tokens": 2048,
+      "sha256": "542d0fad061062b03db30457d98a19c640b989da79df989706dead53cf987510"
+    },
+    {
+      "chunk_id": "en_math-0013",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 13,
+      "tokens": 2048,
+      "sha256": "1d8a32ec04b68dc46cf12b20f441acac541a400d2e91480a455879e7eff86782"
+    },
+    {
+      "chunk_id": "en_math-0014",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 14,
+      "tokens": 2048,
+      "sha256": "607b0de70c53c8724db97f417d864525b8b9040fcef39e2c7da92116ea930b16"
+    },
+    {
+      "chunk_id": "en_math-0015",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 15,
+      "tokens": 2048,
+      "sha256": "402ecb6b11cd4f72f827ed354959dd8b30425097bf303dafa070d167d2c7746c"
+    },
+    {
+      "chunk_id": "en_math-0016",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 16,
+      "tokens": 2048,
+      "sha256": "850b2a279df27b491502d19d5d481e759cbb37aa60256e90bcadd6222e588523"
+    },
+    {
+      "chunk_id": "en_math-0017",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 17,
+      "tokens": 2048,
+      "sha256": "db28299cc2ccb01c0939d08184b2d50cf2811628a6b5dacbba4e544648a06162"
+    },
+    {
+      "chunk_id": "en_math-0018",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 18,
+      "tokens": 2048,
+      "sha256": "8994c8b798ca2ecf4707fe702c1880d5bf6b0645ea8743eb8a70604fb99bc5eb"
+    },
+    {
+      "chunk_id": "en_math-0019",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 19,
+      "tokens": 2048,
+      "sha256": "ff2f99e9c4f6d736b50e0e4973d4857962819aaed3b13cac814925bd8d0b24b1"
+    },
+    {
+      "chunk_id": "en_math-0020",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 20,
+      "tokens": 2048,
+      "sha256": "cd2fd092aa0c0d341430bf890bbb11f09f1036f61a4e30317c9e8577c9368fe0"
+    },
+    {
+      "chunk_id": "en_math-0021",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 21,
+      "tokens": 2048,
+      "sha256": "d51bbdde01d305e846af2012a71c78bc94b35114e29dabd4b6537808eef5b9e0"
+    },
+    {
+      "chunk_id": "en_math-0022",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 22,
+      "tokens": 2048,
+      "sha256": "e6a6b5813161510c157b4434cdbf447a526222ac08b781808eea2710d02d846a"
+    },
+    {
+      "chunk_id": "en_math-0023",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 23,
+      "tokens": 2048,
+      "sha256": "20552496d4e03526e9cb9d48420ee403dc9c1050243a8b42f49ccef8fce7f74d"
+    },
+    {
+      "chunk_id": "en_math-0024",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 24,
+      "tokens": 2048,
+      "sha256": "a356283cbbd2772c4a304941bbad4b1174617e794548cc0b8bfe86945c4e2c76"
+    },
+    {
+      "chunk_id": "en_math-0025",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 25,
+      "tokens": 2048,
+      "sha256": "9f2787713a863c659297b710be61e06eabe6daf1af89d4499b8e41f205c333b1"
+    },
+    {
+      "chunk_id": "en_math-0026",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 26,
+      "tokens": 2048,
+      "sha256": "957679fe227917ed78b8451bfc0eec5184bfacb943c013d37882a4f37aded5d0"
+    },
+    {
+      "chunk_id": "en_math-0027",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 27,
+      "tokens": 2048,
+      "sha256": "912d0fdc475a761c0bf36e288ed3993b50df778987289bb61f99eb3b0addb827"
+    },
+    {
+      "chunk_id": "en_math-0028",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 28,
+      "tokens": 2048,
+      "sha256": "dcd95c044b93812e1937d818efc2d624ca669b05087722f9e403fe4e6bffc75d"
+    },
+    {
+      "chunk_id": "en_math-0029",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 29,
+      "tokens": 2048,
+      "sha256": "953e621aeb17a4251384e256f93aa3b52114a8879a27a08337e90f46fa794b9b"
+    },
+    {
+      "chunk_id": "en_math-0030",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 30,
+      "tokens": 2048,
+      "sha256": "3e0c0e7f5908577f79e925eeafefc1ba7f551ef84180579849dd4c5df0d4e33c"
+    },
+    {
+      "chunk_id": "en_math-0031",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 31,
+      "tokens": 2048,
+      "sha256": "3d1a0fffd51add0e9d625991c966d7d09ac14034c605f3f5e88fc5a155a92141"
+    },
+    {
+      "chunk_id": "en_math-0032",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 32,
+      "tokens": 2048,
+      "sha256": "0add69d83cf2c7ed5be8b55bd05aa3b399211aef1065dda53d3a76b84032dc2a"
+    },
+    {
+      "chunk_id": "en_math-0033",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 33,
+      "tokens": 2048,
+      "sha256": "d2dd4a7c1e16c0a8b2166982c2053e65c1da48c0884233e1a84ac5502537cdbc"
+    },
+    {
+      "chunk_id": "en_math-0034",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 34,
+      "tokens": 2048,
+      "sha256": "a90d4e301e8f0a20c1cf4fc88cb1c69c252cfadefd1c50bcca21df05d06d2044"
+    },
+    {
+      "chunk_id": "en_math-0035",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 35,
+      "tokens": 2048,
+      "sha256": "1c0ada42c2f66da7501330b43b014675f24772898485b346cb1dc383466ebd6a"
+    },
+    {
+      "chunk_id": "en_math-0036",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 36,
+      "tokens": 2048,
+      "sha256": "535cf2f5f993fbe14066daa9f8f5882b60f84351616e8063a7fd24d8f0b77a63"
+    },
+    {
+      "chunk_id": "en_math-0037",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 37,
+      "tokens": 2048,
+      "sha256": "760acbe58662ce206c57f9f2dff22f74d1f79e07739e10959d86a34384b935d2"
+    },
+    {
+      "chunk_id": "en_math-0038",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 38,
+      "tokens": 2048,
+      "sha256": "f5a3c8f9f28e140ad2da4b5dee334a04c7de844928e0741a31fecd15a744b0d2"
+    },
+    {
+      "chunk_id": "en_math-0039",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 39,
+      "tokens": 2048,
+      "sha256": "4e8480587b7d0032abcf94d80d42e6141d51ea4b3e41a30ebf170a55beb1d344"
+    },
+    {
+      "chunk_id": "en_math-0040",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 40,
+      "tokens": 2048,
+      "sha256": "a41bc99114c3bdf95487918481f13a0010ab3041859f3110184fc2bd2dc2d535"
+    },
+    {
+      "chunk_id": "en_math-0041",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 41,
+      "tokens": 2048,
+      "sha256": "eb0b96a8bab8a8e26a5cd285829263efb8c512bf236c63780d582c119c92b3c4"
+    },
+    {
+      "chunk_id": "en_math-0042",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 42,
+      "tokens": 2048,
+      "sha256": "58b2ad2edaf9ebb0a7c6748c23f18ef2a4f9ac9c4d834757594f1f91a6d37732"
+    },
+    {
+      "chunk_id": "en_math-0043",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 43,
+      "tokens": 2048,
+      "sha256": "3e8c41b5ed036127a9670fffea8daac84f82c10a42c68cf6cd4bde801d65815e"
+    },
+    {
+      "chunk_id": "en_math-0044",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 44,
+      "tokens": 2048,
+      "sha256": "23f894a8a0b904145ecea424e3777c52217dc9b5168a30b08286b7df50327a27"
+    },
+    {
+      "chunk_id": "en_math-0045",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 45,
+      "tokens": 2048,
+      "sha256": "e1295f0730dcc89e155a0e7fdb1a2376ffa594c6395e308f176d97e2ec47cf64"
+    },
+    {
+      "chunk_id": "en_math-0046",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 46,
+      "tokens": 2048,
+      "sha256": "a7216a257ea2ae5cbf853acb58cf71a655ee6e1f28d1a8b0fe32f2cd4c59d81d"
+    },
+    {
+      "chunk_id": "en_math-0047",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 47,
+      "tokens": 2048,
+      "sha256": "5bde723cc47d96c0d0ec57d7894cb77917d49add5a8451ab2cf192e5a81c2fd6"
+    },
+    {
+      "chunk_id": "en_math-0048",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 48,
+      "tokens": 2048,
+      "sha256": "42b0a8165951460a567c97d2e8c96b92ae342bee55f7dd9e19c6a168f26ce26e"
+    },
+    {
+      "chunk_id": "en_math-0049",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 49,
+      "tokens": 2048,
+      "sha256": "69bc2f270fb211e0b5cc874f9f64f4459bf7dcaa4d4f28ea6baf0b41bd1a1bf6"
+    },
+    {
+      "chunk_id": "en_math-0050",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 50,
+      "tokens": 2048,
+      "sha256": "319918f4fb3252f5d7f81feeee362ce2c2b44a240f33a72ea5e8f61811a3464f"
+    },
+    {
+      "chunk_id": "en_math-0051",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 51,
+      "tokens": 2048,
+      "sha256": "02609071592b8ca428fee7700bfc446a22890b0b5d9209279980a702c88c5440"
+    },
+    {
+      "chunk_id": "en_math-0052",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 52,
+      "tokens": 2048,
+      "sha256": "26eacc3811b535c3b2b7da57570de94499bf8466f58e6efa78361cb23c14ccd0"
+    },
+    {
+      "chunk_id": "en_math-0053",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 53,
+      "tokens": 2048,
+      "sha256": "7ef91f0a79c167076a7d6ee55ea129f7893ea465423a3c2d72a90b8d22afbf88"
+    },
+    {
+      "chunk_id": "en_math-0054",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 54,
+      "tokens": 2048,
+      "sha256": "d86edb582355e60bf5da1847dd991b0d6ebab8abbea3a460d3cea549040a587c"
+    },
+    {
+      "chunk_id": "en_math-0055",
+      "domain": "en_math",
+      "split": "dev",
+      "index": 55,
+      "tokens": 2048,
+      "sha256": "f55b88455c7dfec252c6737dc98ba490f3ce1bc2be6d3ebca448a66941b4270a"
+    },
+    {
+      "chunk_id": "en_math-0056",
+      "domain": "en_math",
+      "split": "holdout",
+      "index": 56,
+      "tokens": 2048,
+      "sha256": "1ec58a58cbbcb3d76cbd4fca4c727cf46534f67979ef3eb15354a8426acf9122"
+    },
+    {
+      "chunk_id": "en_math-0057",
+      "domain": "en_math",
+      "split": "holdout",
+      "index": 57,
+      "tokens": 2048,
+      "sha256": "7dc64cd8f2e128fc7f41c299984f0f55edc15eb7144d074fb28f45143e763b96"
+    },
+    {
+      "chunk_id": "en_math-0058",
+      "domain": "en_math",
+      "split": "holdout",
+      "index": 58,
+      "tokens": 2048,
+      "sha256": "6bb8436844e0883871e19a78ddce25cc6a349b4f135be854f7f582b6a3ac699f"
+    },
+    {
+      "chunk_id": "en_math-0059",
+      "domain": "en_math",
+      "split": "holdout",
+      "index": 59,
+      "tokens": 2048,
+      "sha256": "0f7ffe6f0665dcc3b5b569eefe6847eab11823ce9deef5c26f1dbfbed05177a6"
+    },
+    {
+      "chunk_id": "en_math-0060",
+      "domain": "en_math",
+      "split": "holdout",
+      "index": 60,
+      "tokens": 2048,
+      "sha256": "ff70bd328921c5cc4d383e1ab84a2e40b88f00ecb0a20173a481035a3690b061"
+    },
+    {
+      "chunk_id": "en_math-0061",
+      "domain": "en_math",
+      "split": "holdout",
+      "index": 61,
+      "tokens": 2048,
+      "sha256": "7defbc8f70f449e14f6ab74bee0b1491fb3325ad60ff5b53588843a55aa78609"
+    },
+    {
+      "chunk_id": "tools_reasoning-0000",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 0,
+      "tokens": 2048,
+      "sha256": "ae75caefdde1ab190353e905fe9893f74bd1f515bba70d85f041ebaafd1858a1"
+    },
+    {
+      "chunk_id": "tools_reasoning-0001",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 1,
+      "tokens": 2048,
+      "sha256": "6bdddb700e36edc481c04403577dfa1001aae0df690488e0a963c2a4d590c266"
+    },
+    {
+      "chunk_id": "tools_reasoning-0002",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 2,
+      "tokens": 2048,
+      "sha256": "c55fad437dc5fb8c36219477782ba84d622ca9bd8e7e4232a1c91b2b8cb49105"
+    },
+    {
+      "chunk_id": "tools_reasoning-0003",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 3,
+      "tokens": 2048,
+      "sha256": "45edf8fb98804ba3661b725c07cc51b4356d7cd9f9d510dabf4858ed4a04b1fc"
+    },
+    {
+      "chunk_id": "tools_reasoning-0004",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 4,
+      "tokens": 2048,
+      "sha256": "e52e797aa03fce353c55675639b6e81a43d04e4b5f491d0acb05fe71f0a61186"
+    },
+    {
+      "chunk_id": "tools_reasoning-0005",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 5,
+      "tokens": 2048,
+      "sha256": "91b42ac3599782a3aa6f9d7a8e141e2357aee6f6462f9b13b16d43ce96f0db5a"
+    },
+    {
+      "chunk_id": "tools_reasoning-0006",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 6,
+      "tokens": 2048,
+      "sha256": "766f32a4e4886e642c6a356cc70264c0955bd74a24c168d30566df9999777a3a"
+    },
+    {
+      "chunk_id": "tools_reasoning-0007",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 7,
+      "tokens": 2048,
+      "sha256": "dbd1bc993665ac7935c8bc0050a0ee7d32da6eea61a0c3d5c4ac20459a1c0f78"
+    },
+    {
+      "chunk_id": "tools_reasoning-0008",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 8,
+      "tokens": 2048,
+      "sha256": "5dce4e98b5da7f08481746d8d3e68be0d31dc270aca62704a603adef7a9901c9"
+    },
+    {
+      "chunk_id": "tools_reasoning-0009",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 9,
+      "tokens": 2048,
+      "sha256": "d949db0e5bf1c4d5de8083ec09b60926c503784f29511837f7759bd9791ae7b1"
+    },
+    {
+      "chunk_id": "tools_reasoning-0010",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 10,
+      "tokens": 2048,
+      "sha256": "94576fa7c8d40aaf19550ba87d5e0b62eb0b2e6054888a2812c37bcd23846118"
+    },
+    {
+      "chunk_id": "tools_reasoning-0011",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 11,
+      "tokens": 2048,
+      "sha256": "ebe646b8bdad0036b990c5d3b7d20b2d8fee288f1861f8630b2ea1334c018b4a"
+    },
+    {
+      "chunk_id": "tools_reasoning-0012",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 12,
+      "tokens": 2048,
+      "sha256": "026ee5a34c4de685fd4fc38c66538377cf748f250ce5352a51b7102482c35d5f"
+    },
+    {
+      "chunk_id": "tools_reasoning-0013",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 13,
+      "tokens": 2048,
+      "sha256": "c5cf957f60c208f6c38cc429de2857527e78f008a95fbe3fe7e83598d5b08295"
+    },
+    {
+      "chunk_id": "tools_reasoning-0014",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 14,
+      "tokens": 2048,
+      "sha256": "fcae8c0733750be86407995aebd47c24b155655502118a0bbc87ec17db46e3c2"
+    },
+    {
+      "chunk_id": "tools_reasoning-0015",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 15,
+      "tokens": 2048,
+      "sha256": "34b2643d9f33da7324187efb8f5333cb7060602f46193db6905aa834863c6fe9"
+    },
+    {
+      "chunk_id": "tools_reasoning-0016",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 16,
+      "tokens": 2048,
+      "sha256": "78473a16f27d94ab72b56c778493d5370f908d0015febf05de73ac68db2343c6"
+    },
+    {
+      "chunk_id": "tools_reasoning-0017",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 17,
+      "tokens": 2048,
+      "sha256": "f86d6d225aa1525dde10a443121ea63f06c07ea545421353d9de78249717c510"
+    },
+    {
+      "chunk_id": "tools_reasoning-0018",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 18,
+      "tokens": 2048,
+      "sha256": "4f584c62fd1a3abc908b641f34179792f378142f32c949f81ea2603e1ea07673"
+    },
+    {
+      "chunk_id": "tools_reasoning-0019",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 19,
+      "tokens": 2048,
+      "sha256": "c151197b4677e95300ff17a8557205b2fc07cb4d92186958360e3d384d4d39f0"
+    },
+    {
+      "chunk_id": "tools_reasoning-0020",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 20,
+      "tokens": 2048,
+      "sha256": "1c5d81d3b557c7889c222ac5ce85628bad9e02253826c2bd332cb506fc58b515"
+    },
+    {
+      "chunk_id": "tools_reasoning-0021",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 21,
+      "tokens": 2048,
+      "sha256": "52df91e826613efc066d56eaf24f440d15816623748810e6832aadbd9fc931f2"
+    },
+    {
+      "chunk_id": "tools_reasoning-0022",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 22,
+      "tokens": 2048,
+      "sha256": "d420896ab162108a25cbb30a31e411d8c01dba6648391b558dc7a710cb0b7245"
+    },
+    {
+      "chunk_id": "tools_reasoning-0023",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 23,
+      "tokens": 2048,
+      "sha256": "8fd6b6f58a917c1f4b32e54340d72c437a142379f33beaa59af7052dbe0e3e90"
+    },
+    {
+      "chunk_id": "tools_reasoning-0024",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 24,
+      "tokens": 2048,
+      "sha256": "46aeffcbb50834d3b0f957eb0696d03039518c3aa802ad6314c605375cb09822"
+    },
+    {
+      "chunk_id": "tools_reasoning-0025",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 25,
+      "tokens": 2048,
+      "sha256": "12840950a89a67ccdee1b511b1a81655ac74979a0fa069c1c2c9666ef5c07ba7"
+    },
+    {
+      "chunk_id": "tools_reasoning-0026",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 26,
+      "tokens": 2048,
+      "sha256": "68f9af567971695b3a2d66d06bc93e348b1e5077fe1de9448ad1f130d581b924"
+    },
+    {
+      "chunk_id": "tools_reasoning-0027",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 27,
+      "tokens": 2048,
+      "sha256": "d1daade141177a9761eb8c12561c974d93940e30c12a135d96d7468f4452bb5d"
+    },
+    {
+      "chunk_id": "tools_reasoning-0028",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 28,
+      "tokens": 2048,
+      "sha256": "5c1f59b4ab7204260811a21917003dc457611956ba5a244b410fb1849c7b42e2"
+    },
+    {
+      "chunk_id": "tools_reasoning-0029",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 29,
+      "tokens": 2048,
+      "sha256": "4028eba415ab6ab3b9e3cc1e1c9db1a6d3fdbea70065751bfa543bd904404952"
+    },
+    {
+      "chunk_id": "tools_reasoning-0030",
+      "domain": "tools_reasoning",
+      "split": "dev",
+      "index": 30,
+      "tokens": 2048,
+      "sha256": "9e204651439ac9b37429da54c1addf86219bf60ab8562584452327efd88fbaf7"
+    },
+    {
+      "chunk_id": "tools_reasoning-0031",
+      "domain": "tools_reasoning",
+      "split": "holdout",
+      "index": 31,
+      "tokens": 2048,
+      "sha256": "6ec1e3352d52a92897a3deaccacff84e592bd128dc19e396569aae8eb05655fd"
+    },
+    {
+      "chunk_id": "tools_reasoning-0032",
+      "domain": "tools_reasoning",
+      "split": "holdout",
+      "index": 32,
+      "tokens": 2048,
+      "sha256": "02c1a9f2aa8b14390f20d0ed509c8bf395f5c031d9f1bba4c73edf4a601a4fff"
+    },
+    {
+      "chunk_id": "tools_reasoning-0033",
+      "domain": "tools_reasoning",
+      "split": "holdout",
+      "index": 33,
+      "tokens": 2048,
+      "sha256": "9822722856ef7f410dd66f7213b6daaa46534de769aaf19f3e75abcc80819ed7"
+    },
+    {
+      "chunk_id": "zh_multi-0000",
+      "domain": "zh_multi",
+      "split": "dev",
+      "index": 0,
+      "tokens": 2048,
+      "sha256": "e18f8a3120214594cbd22ed99d5ee3ff733358c74d68f7ec217188b70bd6c7eb"
+    },
+    {
+      "chunk_id": "zh_multi-0001",
+      "domain": "zh_multi",
+      "split": "dev",
+      "index": 1,
+      "tokens": 2048,
+      "sha256": "79ed58f539f4ecfd7dbbf9098b9e5b5d5a1c61b5749800fb85827cd1c97e8ab3"
+    },
+    {
+      "chunk_id": "zh_multi-0002",
+      "domain": "zh_multi",
+      "split": "dev",
+      "index": 2,
+      "tokens": 2048,
+      "sha256": "4d5837cd393e9babb2e5684827526221fd8168fb6c723442e1b4969994027e74"
+    },
+    {
+      "chunk_id": "zh_multi-0003",
+      "domain": "zh_multi",
+      "split": "dev",
+      "index": 3,
+      "tokens": 2048,
+      "sha256": "43fecc8458fd1f54cd063275db3d31b5bc74d81055c942847ee9fbda509c1bf1"
+    },
+    {
+      "chunk_id": "zh_multi-0004",
+      "domain": "zh_multi",
+      "split": "dev",
+      "index": 4,
+      "tokens": 2048,
+      "sha256": "9e1a73926ed8bd03f14ff5d898839507073d81dca3588853d20525ca7b58e73a"
+    },
+    {
+      "chunk_id": "zh_multi-0005",
+      "domain": "zh_multi",
+      "split": "dev",
+      "index": 5,
+      "tokens": 2048,
+      "sha256": "1a5340942ea870733090611d4d47e1de6fc7e39cf394c85253c07db908339133"
+    },
+    {
+      "chunk_id": "zh_multi-0006",
+      "domain": "zh_multi",
+      "split": "dev",
+      "index": 6,
+      "tokens": 2048,
+      "sha256": "b3c22c52e250c3f16c67de6e8a6dafa486e31e8a83ca2fdb4dcfe97373e86d1b"
+    },
+    {
+      "chunk_id": "zh_multi-0007",
+      "domain": "zh_multi",
+      "split": "dev",
+      "index": 7,
+      "tokens": 2048,
+      "sha256": "d1a4505af0761e87eccf307ebea4ca6e1cf502464916739ed4683ff7b746838d"
+    },
+    {
+      "chunk_id": "zh_multi-0008",
+      "domain": "zh_multi",
+      "split": "dev",
+      "index": 8,
+      "tokens": 2048,
+      "sha256": "d72d86c7b1c0cb464084f8ea6b454822abb35080668e46f5616e431b9c46dd7f"
+    },
+    {
+      "chunk_id": "zh_multi-0009",
+      "domain": "zh_multi",
+      "split": "dev",
+      "index": 9,
+      "tokens": 2048,
+      "sha256": "4c6afb5ff3a346488b24958b376aec116d436df8d5715ffd2e96495e5d67df6e"
+    },
+    {
+      "chunk_id": "zh_multi-0010",
+      "domain": "zh_multi",
+      "split": "dev",
+      "index": 10,
+      "tokens": 2048,
+      "sha256": "afa967cf85f221281146e5a136e2d6f3754450e48af59e30cc57de2071acb437"
+    },
+    {
+      "chunk_id": "zh_multi-0011",
+      "domain": "zh_multi",
+      "split": "holdout",
+      "index": 11,
+      "tokens": 2048,
+      "sha256": "641b78feceaaae9d8703ca25735746dcbd13d95ebed6c6360e227a6250f03392"
+    }
+  ],
+  "decode_prompts_count": 32,
+  "decode_prompts_sha256": "f5780c6b7bdbd1ff8c7c92840a38ad09e2656fca0dd4f358e3043be16ee73e8f",
+  "total_prefill_tokens": 536576,
+  "total_dev_tokens": 485376,
+  "total_holdout_tokens": 51200
+}

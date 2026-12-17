@@ -1,0 +1,282 @@
+[
+  {
+    "moe_axis_index": 0,
+    "layer_id": 3,
+    "checkpoint_sublayer_ids": [
+      5,
+      6
+    ],
+    "checkpoint_weights_sublayer_id": 5,
+    "mixer_type": "full_attention"
+  },
+  {
+    "moe_axis_index": 1,
+    "layer_id": 4,
+    "checkpoint_sublayer_ids": [
+      7,
+      8
+    ],
+    "checkpoint_weights_sublayer_id": 7,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 2,
+    "layer_id": 5,
+    "checkpoint_sublayer_ids": [
+      9,
+      10
+    ],
+    "checkpoint_weights_sublayer_id": 9,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 3,
+    "layer_id": 7,
+    "checkpoint_sublayer_ids": [
+      12,
+      13
+    ],
+    "checkpoint_weights_sublayer_id": 12,
+    "mixer_type": "full_attention"
+  },
+  {
+    "moe_axis_index": 4,
+    "layer_id": 8,
+    "checkpoint_sublayer_ids": [
+      14,
+      15
+    ],
+    "checkpoint_weights_sublayer_id": 14,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 5,
+    "layer_id": 9,
+    "checkpoint_sublayer_ids": [
+      16,
+      17
+    ],
+    "checkpoint_weights_sublayer_id": 16,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 6,
+    "layer_id": 10,
+    "checkpoint_sublayer_ids": [
+      18,
+      19
+    ],
+    "checkpoint_weights_sublayer_id": 18,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 7,
+    "layer_id": 12,
+    "checkpoint_sublayer_ids": [
+      21,
+      22
+    ],
+    "checkpoint_weights_sublayer_id": 21,
+    "mixer_type": "full_attention"
+  },
+  {
+    "moe_axis_index": 8,
+    "layer_id": 13,
+    "checkpoint_sublayer_ids": [
+      23,
+      24
+    ],
+    "checkpoint_weights_sublayer_id": 23,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 9,
+    "layer_id": 14,
+    "checkpoint_sublayer_ids": [
+      25,
+      26
+    ],
+    "checkpoint_weights_sublayer_id": 25,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 10,
+    "layer_id": 15,
+    "checkpoint_sublayer_ids": [
+      27,
+      28
+    ],
+    "checkpoint_weights_sublayer_id": 27,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 11,
+    "layer_id": 17,
+    "checkpoint_sublayer_ids": [
+      30,
+      31
+    ],
+    "checkpoint_weights_sublayer_id": 30,
+    "mixer_type": "full_attention"
+  },
+  {
+    "moe_axis_index": 12,
+    "layer_id": 18,
+    "checkpoint_sublayer_ids": [
+      32,
+      33
+    ],
+    "checkpoint_weights_sublayer_id": 32,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 13,
+    "layer_id": 19,
+    "checkpoint_sublayer_ids": [
+      34,
+      35
+    ],
+    "checkpoint_weights_sublayer_id": 34,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 14,
+    "layer_id": 20,
+    "checkpoint_sublayer_ids": [
+      36,
+      37
+    ],
+    "checkpoint_weights_sublayer_id": 36,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 15,
+    "layer_id": 22,
+    "checkpoint_sublayer_ids": [
+      39,
+      40
+    ],
+    "checkpoint_weights_sublayer_id": 39,
+    "mixer_type": "full_attention"
+  },
+  {
+    "moe_axis_index": 16,
+    "layer_id": 23,
+    "checkpoint_sublayer_ids": [
+      41,
+      42
+    ],
+    "checkpoint_weights_sublayer_id": 41,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 17,
+    "layer_id": 24,
+    "checkpoint_sublayer_ids": [
+      43,
+      44
+    ],
+    "checkpoint_weights_sublayer_id": 43,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 18,
+    "layer_id": 25,
+    "checkpoint_sublayer_ids": [
+      45,
+      46
+    ],
+    "checkpoint_weights_sublayer_id": 45,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 19,
+    "layer_id": 27,
+    "checkpoint_sublayer_ids": [
+      48,
+      49
+    ],
+    "checkpoint_weights_sublayer_id": 48,
+    "mixer_type": "full_attention"
+  },
+  {
+    "moe_axis_index": 20,
+    "layer_id": 28,
+    "checkpoint_sublayer_ids": [
+      50,
+      51
+    ],
+    "checkpoint_weights_sublayer_id": 50,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 21,
+    "layer_id": 29,
+    "checkpoint_sublayer_ids": [
+      52,
+      53
+    ],
+    "checkpoint_weights_sublayer_id": 52,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 22,
+    "layer_id": 30,
+    "checkpoint_sublayer_ids": [
+      54,
+      55
+    ],
+    "checkpoint_weights_sublayer_id": 54,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 23,
+    "layer_id": 32,
+    "checkpoint_sublayer_ids": [
+      57,
+      58
+    ],
+    "checkpoint_weights_sublayer_id": 57,
+    "mixer_type": "full_attention"
+  },
+  {
+    "moe_axis_index": 24,
+    "layer_id": 33,
+    "checkpoint_sublayer_ids": [
+      59,
+      60
+    ],
+    "checkpoint_weights_sublayer_id": 59,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 25,
+    "layer_id": 34,
+    "checkpoint_sublayer_ids": [
+      61,
+      62
+    ],
+    "checkpoint_weights_sublayer_id": 61,
+    "mixer_type": "linear_attention"
+  },
+  {
+    "moe_axis_index": 26,
+    "layer_id": 36,
+    "checkpoint_sublayer_ids": [
+      64,
+      65
+    ],
+    "checkpoint_weights_sublayer_id": 64,
+    "mixer_type": "full_attention"
+  },
+  {
+    "moe_axis_index": 27,
+    "layer_id": 37,
+    "checkpoint_sublayer_ids": [
+      66,
+      67
+    ],
+    "checkpoint_weights_sublayer_id": 66,
+    "mixer_type": "linear_attention"
+  }
+]

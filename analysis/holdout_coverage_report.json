@@ -1,0 +1,508 @@
+{
+  "schema": "nemochonk-holdout-coverage/v1",
+  "provenance": {
+    "model_revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+    "runtime_revision": "mistral5-nemochonk-preview-16916ca8-py-triton",
+    "run_id": "nemo-nano-mxfp4-536k-01",
+    "data_kind": "model_trace"
+  },
+  "dev_prefill_tokens": 485376,
+  "holdout_prefill_tokens": 51200,
+  "decode_tokens": 8160,
+  "expert_bytes_per_layer_mxfp4": 3342336,
+  "full_512_routed_mxfp4_gib": 44.62,
+  "coverage_curve": [
+    {
+      "keep_per_layer": 480,
+      "drop_per_layer": 32,
+      "keep_ratio_pct": 93.75,
+      "routed_mxfp4_gib": 41.84,
+      "saved_vram_gib": 2.79,
+      "holdout_overall_coverage_pct": 99.484,
+      "holdout_by_domain_pct": {
+        "code": 99.455,
+        "en_math": 99.507,
+        "ja": 99.677,
+        "tools_reasoning": 99.584,
+        "zh_multi": 97.933
+      },
+      "decode_coverage_pct": 97.196
+    },
+    {
+      "keep_per_layer": 448,
+      "drop_per_layer": 64,
+      "keep_ratio_pct": 87.5,
+      "routed_mxfp4_gib": 39.05,
+      "saved_vram_gib": 5.58,
+      "holdout_overall_coverage_pct": 98.305,
+      "holdout_by_domain_pct": {
+        "code": 98.032,
+        "en_math": 98.368,
+        "ja": 98.988,
+        "tools_reasoning": 98.572,
+        "zh_multi": 94.543
+      },
+      "decode_coverage_pct": 94.1
+    },
+    {
+      "keep_per_layer": 416,
+      "drop_per_layer": 96,
+      "keep_ratio_pct": 81.25,
+      "routed_mxfp4_gib": 36.26,
+      "saved_vram_gib": 8.37,
+      "holdout_overall_coverage_pct": 96.515,
+      "holdout_by_domain_pct": {
+        "code": 95.762,
+        "en_math": 96.482,
+        "ja": 97.826,
+        "tools_reasoning": 96.914,
+        "zh_multi": 92.367
+      },
+      "decode_coverage_pct": 90.023
+    },
+    {
+      "keep_per_layer": 384,
+      "drop_per_layer": 128,
+      "keep_ratio_pct": 75.0,
+      "routed_mxfp4_gib": 33.47,
+      "saved_vram_gib": 11.16,
+      "holdout_overall_coverage_pct": 94.051,
+      "holdout_by_domain_pct": {
+        "code": 92.643,
+        "en_math": 93.846,
+        "ja": 96.232,
+        "tools_reasoning": 94.634,
+        "zh_multi": 89.529
+      },
+      "decode_coverage_pct": 85.473
+    },
+    {
+      "keep_per_layer": 320,
+      "drop_per_layer": 192,
+      "keep_ratio_pct": 62.5,
+      "routed_mxfp4_gib": 27.89,
+      "saved_vram_gib": 16.73,
+      "holdout_overall_coverage_pct": 87.392,
+      "holdout_by_domain_pct": {
+        "code": 84.27,
+        "en_math": 86.659,
+        "ja": 92.174,
+        "tools_reasoning": 87.923,
+        "zh_multi": 81.7
+      },
+      "decode_coverage_pct": 75.173
+    },
+    {
+      "keep_per_layer": 256,
+      "drop_per_layer": 256,
+      "keep_ratio_pct": 50.0,
+      "routed_mxfp4_gib": 22.31,
+      "saved_vram_gib": 22.31,
+      "holdout_overall_coverage_pct": 78.55,
+      "holdout_by_domain_pct": {
+        "code": 73.14,
+        "en_math": 77.017,
+        "ja": 86.79,
+        "tools_reasoning": 78.932,
+        "zh_multi": 72.2
+      },
+      "decode_coverage_pct": 63.314
+    }
+  ],
+  "layer_id_mapping": [
+    {
+      "moe_axis_index": 0,
+      "layer_id": 3,
+      "checkpoint_sublayer_ids": [
+        5,
+        6
+      ],
+      "checkpoint_weights_sublayer_id": 5,
+      "mixer_type": "full_attention"
+    },
+    {
+      "moe_axis_index": 1,
+      "layer_id": 4,
+      "checkpoint_sublayer_ids": [
+        7,
+        8
+      ],
+      "checkpoint_weights_sublayer_id": 7,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 2,
+      "layer_id": 5,
+      "checkpoint_sublayer_ids": [
+        9,
+        10
+      ],
+      "checkpoint_weights_sublayer_id": 9,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 3,
+      "layer_id": 7,
+      "checkpoint_sublayer_ids": [
+        12,
+        13
+      ],
+      "checkpoint_weights_sublayer_id": 12,
+      "mixer_type": "full_attention"
+    },
+    {
+      "moe_axis_index": 4,
+      "layer_id": 8,
+      "checkpoint_sublayer_ids": [
+        14,
+        15
+      ],
+      "checkpoint_weights_sublayer_id": 14,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 5,
+      "layer_id": 9,
+      "checkpoint_sublayer_ids": [
+        16,
+        17
+      ],
+      "checkpoint_weights_sublayer_id": 16,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 6,
+      "layer_id": 10,
+      "checkpoint_sublayer_ids": [
+        18,
+        19
+      ],
+      "checkpoint_weights_sublayer_id": 18,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 7,
+      "layer_id": 12,
+      "checkpoint_sublayer_ids": [
+        21,
+        22
+      ],
+      "checkpoint_weights_sublayer_id": 21,
+      "mixer_type": "full_attention"
+    },
+    {
+      "moe_axis_index": 8,
+      "layer_id": 13,
+      "checkpoint_sublayer_ids": [
+        23,
+        24
+      ],
+      "checkpoint_weights_sublayer_id": 23,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 9,
+      "layer_id": 14,
+      "checkpoint_sublayer_ids": [
+        25,
+        26
+      ],
+      "checkpoint_weights_sublayer_id": 25,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 10,
+      "layer_id": 15,
+      "checkpoint_sublayer_ids": [
+        27,
+        28
+      ],
+      "checkpoint_weights_sublayer_id": 27,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 11,
+      "layer_id": 17,
+      "checkpoint_sublayer_ids": [
+        30,
+        31
+      ],
+      "checkpoint_weights_sublayer_id": 30,
+      "mixer_type": "full_attention"
+    },
+    {
+      "moe_axis_index": 12,
+      "layer_id": 18,
+      "checkpoint_sublayer_ids": [
+        32,
+        33
+      ],
+      "checkpoint_weights_sublayer_id": 32,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 13,
+      "layer_id": 19,
+      "checkpoint_sublayer_ids": [
+        34,
+        35
+      ],
+      "checkpoint_weights_sublayer_id": 34,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 14,
+      "layer_id": 20,
+      "checkpoint_sublayer_ids": [
+        36,
+        37
+      ],
+      "checkpoint_weights_sublayer_id": 36,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 15,
+      "layer_id": 22,
+      "checkpoint_sublayer_ids": [
+        39,
+        40
+      ],
+      "checkpoint_weights_sublayer_id": 39,
+      "mixer_type": "full_attention"
+    },
+    {
+      "moe_axis_index": 16,
+      "layer_id": 23,
+      "checkpoint_sublayer_ids": [
+        41,
+        42
+      ],
+      "checkpoint_weights_sublayer_id": 41,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 17,
+      "layer_id": 24,
+      "checkpoint_sublayer_ids": [
+        43,
+        44
+      ],
+      "checkpoint_weights_sublayer_id": 43,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 18,
+      "layer_id": 25,
+      "checkpoint_sublayer_ids": [
+        45,
+        46
+      ],
+      "checkpoint_weights_sublayer_id": 45,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 19,
+      "layer_id": 27,
+      "checkpoint_sublayer_ids": [
+        48,
+        49
+      ],
+      "checkpoint_weights_sublayer_id": 48,
+      "mixer_type": "full_attention"
+    },
+    {
+      "moe_axis_index": 20,
+      "layer_id": 28,
+      "checkpoint_sublayer_ids": [
+        50,
+        51
+      ],
+      "checkpoint_weights_sublayer_id": 50,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 21,
+      "layer_id": 29,
+      "checkpoint_sublayer_ids": [
+        52,
+        53
+      ],
+      "checkpoint_weights_sublayer_id": 52,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 22,
+      "layer_id": 30,
+      "checkpoint_sublayer_ids": [
+        54,
+        55
+      ],
+      "checkpoint_weights_sublayer_id": 54,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 23,
+      "layer_id": 32,
+      "checkpoint_sublayer_ids": [
+        57,
+        58
+      ],
+      "checkpoint_weights_sublayer_id": 57,
+      "mixer_type": "full_attention"
+    },
+    {
+      "moe_axis_index": 24,
+      "layer_id": 33,
+      "checkpoint_sublayer_ids": [
+        59,
+        60
+      ],
+      "checkpoint_weights_sublayer_id": 59,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 25,
+      "layer_id": 34,
+      "checkpoint_sublayer_ids": [
+        61,
+        62
+      ],
+      "checkpoint_weights_sublayer_id": 61,
+      "mixer_type": "linear_attention"
+    },
+    {
+      "moe_axis_index": 26,
+      "layer_id": 36,
+      "checkpoint_sublayer_ids": [
+        64,
+        65
+      ],
+      "checkpoint_weights_sublayer_id": 64,
+      "mixer_type": "full_attention"
+    },
+    {
+      "moe_axis_index": 27,
+      "layer_id": 37,
+      "checkpoint_sublayer_ids": [
+        66,
+        67
+      ],
+      "checkpoint_weights_sublayer_id": 66,
+      "mixer_type": "linear_attention"
+    }
+  ],
+  "corpus_summary": {
+    "tokenizer": "mistralai/NemoChonk-Nano-95B-A7B-Preview/tekken.json",
+    "tokenizer_sha256": "27aeaa4a09f008272de4fb4636d39e11822ac0fe6b6c7431344a191d8f1bb70c",
+    "chunk_len": 2048,
+    "total_prefill_tokens": 536576,
+    "domains": {
+      "ja": {
+        "chunks": 72,
+        "dev_chunks": 65,
+        "holdout_chunks": 7,
+        "tokens": 147456,
+        "dev_tokens": 133120,
+        "holdout_tokens": 14336,
+        "sha256": "de33fb62193b36704fdf68598ab50fa8a0b065ea98087269bb625b75f3719a20"
+      },
+      "code": {
+        "chunks": 82,
+        "dev_chunks": 74,
+        "holdout_chunks": 8,
+        "tokens": 167936,
+        "dev_tokens": 151552,
+        "holdout_tokens": 16384,
+        "sha256": "48782710157d9d337afeef7b054626b34a1f7ae581c1b2f07f5bfc37f2468272"
+      },
+      "en_math": {
+        "chunks": 62,
+        "dev_chunks": 56,
+        "holdout_chunks": 6,
+        "tokens": 126976,
+        "dev_tokens": 114688,
+        "holdout_tokens": 12288,
+        "sha256": "beb22c6ffdb770c7f89a493cbeda74f7e13393613836be9e0aa193a16ae99457"
+      },
+      "tools_reasoning": {
+        "chunks": 34,
+        "dev_chunks": 31,
+        "holdout_chunks": 3,
+        "tokens": 69632,
+        "dev_tokens": 63488,
+        "holdout_tokens": 6144,
+        "sha256": "990f3f825b594681462387d095e51fd63ed01e25feb3eb45ccbd9125f51f7a6e"
+      },
+      "zh_multi": {
+        "chunks": 12,
+        "dev_chunks": 11,
+        "holdout_chunks": 1,
+        "tokens": 24576,
+        "dev_tokens": 22528,
+        "holdout_tokens": 2048,
+        "sha256": "987ba4f468b13a6237c9d22782c4544884b47821dcdb6af77a8d749927b54f61"
+      }
+    },
+    "sources": {
+      "ja": [
+        {
+          "dataset": "wikimedia/wikipedia",
+          "config": "20231101.ja",
+          "split": "train",
+          "docs": 38
+        }
+      ],
+      "code": [
+        {
+          "source": "Mistral5-NemoChonk-Preview (Apache-2.0) + llama.cpp (MIT)",
+          "files": 92
+        }
+      ],
+      "en_math": [
+        {
+          "dataset": "wikimedia/wikipedia",
+          "config": "20231101.en",
+          "split": "train",
+          "docs": 10
+        },
+        {
+          "dataset": "openai/gsm8k",
+          "config": "main",
+          "split": "train",
+          "docs": 400
+        }
+      ],
+      "tools_reasoning": [
+        {
+          "dataset": "glaiveai/glaive-function-calling-v2",
+          "config": "default",
+          "split": "train[:400]",
+          "used_docs": 400
+        },
+        {
+          "dataset": "openai/gsm8k",
+          "config": "main",
+          "split": "train[400:800]",
+          "docs": 400
+        }
+      ],
+      "zh_multi": [
+        {
+          "dataset": "wikimedia/wikipedia",
+          "config": "20231101.zh",
+          "docs": 9
+        },
+        {
+          "dataset": "wikimedia/wikipedia",
+          "config": "20231101.fr",
+          "docs": 7
+        },
+        {
+          "dataset": "wikimedia/wikipedia",
+          "config": "20231101.de",
+          "docs": 5
+        }
+      ]
+    }
+  }
+}
