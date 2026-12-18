@@ -1,0 +1,108 @@
+{
+  "schema": "nemochonk-fresh-eval-public-manifest/v1",
+  "overlap_guard": {
+    "existing_corpus_files_checked": 5,
+    "existing_chunk_hashes": 262,
+    "existing_64tok_windows": 8380,
+    "new_chunks_checked": 28,
+    "chunk_sha256_overlaps": 0,
+    "token64_window_overlaps": 0,
+    "passed": true
+  },
+  "selection_split": {
+    "schema": "nemochonk-fresh-eval-split/v1",
+    "split": "selection_v1",
+    "chunk_len": 2048,
+    "total_chunks": 10,
+    "total_tokens": 20480,
+    "domains": {
+      "ja": {
+        "chunks": 2,
+        "tokens": 4096,
+        "sha256": "8f200d03fcc9c2f41483890caa0add24b4f02608076fcaf6455155d1789f6e3e"
+      },
+      "code": {
+        "chunks": 2,
+        "tokens": 4096,
+        "sha256": "e44716406453286e0e0c261e76ab1850e5af80ec969bb17185b8ae422fc41482"
+      },
+      "en_math": {
+        "chunks": 2,
+        "tokens": 4096,
+        "sha256": "ab22da1e62c986a100a4d487c133fdda9cea02d8baf2efdcad0238b6cec3052b"
+      },
+      "zh_multi": {
+        "chunks": 2,
+        "tokens": 4096,
+        "sha256": "4070d9e7c471123361207ddf27abb9bca4f08f132ef742e1afdac1bd7f35c378"
+      },
+      "tools_official": {
+        "chunks": 2,
+        "tokens": 4096,
+        "sha256": "d6349f0b51e1d70fa5a57250d9d107901f13688e563b33426296f2900999e49f"
+      }
+    }
+  },
+  "final_kl_split": {
+    "schema": "nemochonk-fresh-eval-split/v1",
+    "split": "final_fresh_kl_v1",
+    "chunk_len": 2048,
+    "total_chunks": 18,
+    "total_tokens": 36864,
+    "domains": {
+      "ja": {
+        "chunks": 3,
+        "tokens": 6144,
+        "sha256": "745a27a32a8b0856cd336cf9a16f0ea7f43e2c36408afc1e1a5bcf1f807e07fd"
+      },
+      "code": {
+        "chunks": 3,
+        "tokens": 6144,
+        "sha256": "9f1c45940f96db69ed6f61d948be091c9ff6ad2d79a66e02fa7f8bc12edb25b8"
+      },
+      "en_math": {
+        "chunks": 3,
+        "tokens": 6144,
+        "sha256": "67eb7e6dfa10ce05727591b63e1133b48948e82bc7d0139ec5422fba3bea1df9"
+      },
+      "zh_multi": {
+        "chunks": 3,
+        "tokens": 6144,
+        "sha256": "10f723c9fd1cf605c7444ae716e0f1e34d18337fcd5e140fcba1244142b761b9"
+      },
+      "tools_official": {
+        "chunks": 3,
+        "tokens": 6144,
+        "sha256": "560d3e148a0f44b6bc9704e4d55fcf510919fde3c296818fc8cd04a61bdaea6c"
+      },
+      "tools_legacy": {
+        "chunks": 3,
+        "tokens": 6144,
+        "sha256": "ded28a91d194bc5ba61f19925e3066937f478498b589a452bf312e3c83efa026"
+      }
+    }
+  },
+  "generation_tasks": {
+    "total_items": 128,
+    "per_domain": {
+      "ja": {
+        "count": 32,
+        "source": "facebook/belebele (jpn_Jpan, test[:32])"
+      },
+      "code": {
+        "count": 32,
+        "source": "google-research-datasets/mbpp (sanitized, test[:32])"
+      },
+      "en_math": {
+        "count": 32,
+        "source": "openai/gsm8k (main, test[:32])"
+      },
+      "tools_official": {
+        "count": 32,
+        "source": "multi-tool schema suite (official mistral_common v15)"
+      }
+    },
+    "tasks_file_sha256": "a4d3a5b9f030214bafe6349691203bfe061725eb04b6e6d926b8cfc2075cb5e3",
+    "note": "Raw task prompts and passages stay local only and are never committed to Git."
+  }
+}

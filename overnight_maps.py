@@ -52,7 +52,9 @@ class PruningPolicy:
     decode_phase_weight: float = 0.5
     protected_buckets: list[str] | None = None
     required_buckets: list[str] | None = None
+    protect_basis: str = "any_metric"  # "any_metric" (strict default) or "composite_mean" (same-budget)
     allow_tier2_consensus: bool = True
+    allow_tier3_composite_rank: bool = False
     subset9_min_shared_ratio: float = 0.05
     subset9_min_support: int = 32
 
@@ -63,6 +65,8 @@ class PruningPolicy:
             raise ValueError("min_layer_keep must be >= hard_min_layer_keep")
         if not (0.0 < self.unanimous_drop_percentile < self.protect_top_percentile <= 1.0):
             raise ValueError("Invalid percentile thresholds")
+        if self.protect_basis not in ("any_metric", "composite_mean"):
+            raise ValueError(f"Invalid protect_basis: {self.protect_basis!r}")
 
     @classmethod
     def from_json(cls, path: Path) -> "PruningPolicy":
@@ -467,6 +471,7 @@ def build_composite_map(
     disputed_slots: list[dict[str, Any]] = []
     tier1_candidates: list[tuple[int, int]] = []
     tier2_candidates: list[tuple[int, int]] = []
+    tier3_candidates: list[tuple[int, int]] = []
     slot_composite_score = np.full((nl, ne), np.nan, dtype=np.float64)
     slot_meta: dict[tuple[int, int], dict[str, Any]] = {}
 
@@ -489,17 +494,23 @@ def build_composite_map(
 
             for bk in bkeys:
                 bd = per_bucket[bk]
+                bk_pcts: list[float] = []
                 for mk in metric_names:
                     v = float(bd["pct"][mk][l, e])
                     if math.isfinite(v):
                         valid_pcts.append(v)
-                        if bk in prot_bkeys and v >= policy.protect_top_percentile:
+                        bk_pcts.append(v)
+                        if policy.protect_basis == "any_metric" and bk in prot_bkeys and v >= policy.protect_top_percentile:
                             prot_hits.append(f"{bk}:{mk}={v:.3f}")
+                if policy.protect_basis == "composite_mean" and bk in prot_bkeys and bk_pcts:
+                    bk_mean = float(np.mean(bk_pcts))
+                    if bk_mean >= policy.protect_top_percentile:
+                        prot_hits.append(f"{bk}:composite_mean={bk_mean:.3f}")
 
             if pct_sub9 is not None and math.isfinite(float(pct_sub9[l, e])):
                 v9 = float(pct_sub9[l, e])
                 valid_pcts.append(v9)
-                if v9 >= policy.protect_top_percentile:
+                if policy.protect_basis == "any_metric" and v9 >= policy.protect_top_percentile:
                     prot_hits.append(f"global:cooccurrence_9subset={v9:.3f}")
 
             # Check RAZOR support across all buckets
@@ -563,6 +574,13 @@ def build_composite_map(
                     "mean_pct": round(mean_pct, 4),
                     "spread": round(spread, 4),
                 }
+            elif policy.allow_tier3_composite_rank:
+                tier3_candidates.append((l, e))
+                slot_meta[(l, e)] = {
+                    "status": "TIER3_DISPUTED_COMPOSITE_RANK",
+                    "mean_pct": round(mean_pct, 4),
+                    "spread": round(spread, 4),
+                }
             else:
                 slot_meta[(l, e)] = {
                     "status": "DISPUTED_BOUNDARY",
@@ -570,55 +588,60 @@ def build_composite_map(
                     "spread": round(spread, 4),
                 }
 
-    # Greedy selection within priority tiers using exact Gram marginal risk (when enabled)
-    # Track per-layer dropped sets and running sum_{j in D_l} F^{(b)}[l, :, j]
+    # Vectorized greedy selection within priority tiers using exact Gram marginal risk (when enabled)
     dropped_mask = np.zeros((nl, ne), dtype=bool)
     layer_keep_count = np.full(nl, ne, dtype=np.int64)
     gram_mats = {bk: per_bucket[bk]["gram_norm"] for bk in bkeys}  # each [nl, ne, ne]
-    # Running F_D[bk][l] = sum_{j in D_l} F[l, :, j] -> shape [nl, ne]
-    running_f_d = {bk: np.zeros((nl, ne), dtype=np.float64) for bk in bkeys}
+    n_bk = len(bkeys)
+    gram_stack = np.stack([gram_mats[bk] for bk in bkeys], axis=0)  # [B, nl, ne, ne]
+    # marginal_risk[b, l, e] = F^{(b)}[l, e, e] + 2 * sum_{j in D_l} F^{(b)}[l, e, j]
+    marginal_risk = np.diagonal(gram_stack, axis1=2, axis2=3).copy()  # [B, nl, ne]
+    worst_risk_mat = marginal_risk.max(axis=0)  # [nl, ne]
+    comp_score_safe = np.where(np.isfinite(slot_composite_score), slot_composite_score, 1e9)
     drop_records: list[dict[str, Any]] = []
 
     def _select_from_tier(tier_list: list[tuple[int, int]], tier_label: str, remaining: int) -> int:
-        pool = set(tier_list)
+        if remaining <= 0 or not tier_list:
+            return 0
+        eligible = np.zeros((nl, ne), dtype=bool)
+        for l_i, e_i in tier_list:
+            eligible[l_i, e_i] = True
         picked = 0
-        while picked < remaining and pool:
-            best_key = None
-            best_slot = None
-            best_bucket_risks: dict[str, float] = {}
-            for l, e in list(pool):
-                if layer_keep_count[l] <= policy.min_layer_keep:
-                    pool.discard((l, e))
-                    continue
-                if use_gram_interaction:
-                    b_risks = {
-                        bk: float(gram_mats[bk][l, e, e] + 2.0 * running_f_d[bk][l, e])
-                        for bk in bkeys
-                    }
-                    worst_risk = max(b_risks.values())
-                else:
-                    b_risks = {}
-                    worst_risk = float(slot_composite_score[l, e])
-                # Deterministic tie-breaking: (rounded risk/score, composite_score, layer_id, expert_id)
-                cand_key = (
-                    round(worst_risk, 9),
-                    round(float(slot_composite_score[l, e]), 9),
-                    int(layer_ids[l]),
-                    int(e),
-                )
-                if best_key is None or cand_key < best_key:
-                    best_key = cand_key
-                    best_slot = (l, e)
-                    best_bucket_risks = b_risks
-            if best_slot is None:
+        while picked < remaining:
+            # Mask out layers at min_layer_keep
+            avail = eligible & (layer_keep_count[:, None] > policy.min_layer_keep)
+            if not avail.any():
                 break
-            l_sel, e_sel = best_slot
-            pool.discard(best_slot)
+            primary = np.round(worst_risk_mat if use_gram_interaction else comp_score_safe, 9)
+            primary_masked = np.where(avail, primary, np.inf)
+            min_p = float(primary_masked.min())
+            if not math.isfinite(min_p):
+                break
+            tied = np.argwhere(avail & (primary == min_p))
+            if len(tied) == 1:
+                l_sel, e_sel = int(tied[0, 0]), int(tied[0, 1])
+            else:
+                best_t = min(
+                    tied,
+                    key=lambda ij: (
+                        round(float(comp_score_safe[ij[0], ij[1]]), 9),
+                        int(layer_ids[ij[0]]),
+                        int(ij[1]),
+                    ),
+                )
+                l_sel, e_sel = int(best_t[0]), int(best_t[1])
+
+            best_bucket_risks = (
+                {bkeys[bi]: float(marginal_risk[bi, l_sel, e_sel]) for bi in range(n_bk)}
+                if use_gram_interaction
+                else {}
+            )
+            eligible[l_sel, e_sel] = False
             dropped_mask[l_sel, e_sel] = True
             layer_keep_count[l_sel] -= 1
             if use_gram_interaction:
-                for bk in bkeys:
-                    running_f_d[bk][l_sel] += gram_mats[bk][l_sel, :, e_sel]
+                marginal_risk[:, l_sel, :] += 2.0 * gram_stack[:, l_sel, :, e_sel]
+                worst_risk_mat[l_sel] = marginal_risk[:, l_sel, :].max(axis=0)
             drop_records.append({
                 "layer_id": int(layer_ids[l_sel]),
                 "expert_id": int(e_sel),
@@ -632,7 +655,10 @@ def build_composite_map(
 
     dropped_t1 = _select_from_tier(tier1_candidates, "tier1_unanimous_bottom25", target_drops)
     dropped_t2 = _select_from_tier(tier2_candidates, "tier2_consensus", target_drops - dropped_t1)
-    total_dropped = dropped_t1 + dropped_t2
+    dropped_t3 = _select_from_tier(
+        tier3_candidates, "tier3_disputed_composite_rank", target_drops - dropped_t1 - dropped_t2
+    )
+    total_dropped = dropped_t1 + dropped_t2 + dropped_t3
     kept_total = nl * ne - total_dropped
 
     if total_dropped == target_drops:
@@ -686,6 +712,7 @@ def build_composite_map(
         "dropped_slots": int(total_dropped),
         "dropped_tier1_unanimous_bottom25": int(dropped_t1),
         "dropped_tier2_consensus": int(dropped_t2),
+        "dropped_tier3_disputed_composite_rank": int(dropped_t3),
         "protected_slots_count": len(protected_reasons),
         "abstained_unknown_count": len(abstained_slots),
         "disputed_boundary_count": len(disputed_slots),
@@ -711,6 +738,8 @@ def generate_all_maps(
     keep_budgets: list[int],
     policy: PruningPolicy,
     allow_partial: bool = False,
+    maps_subdir: str = "maps",
+    skip_subset9: bool = False,
 ) -> dict[str, Any]:
     """Generate baseline, single-metric, and composite maps purely on CPU from a collected run."""
     policy.validate()
@@ -730,7 +759,15 @@ def generate_all_maps(
     ne = int(meta["fingerprint"]["router_config"]["num_experts"])
 
     per_bucket = compute_bucket_metrics(buckets, policy)
-    subset9_info = analyze_9subsets_offline(run_dir, completed_units, nl, ne)
+    if skip_subset9:
+        subset9_info: dict[str, Any] = {
+            "method": "cooccurrence_9subset_heuristic",
+            "is_full_shape_attribution": False,
+            "available": False,
+            "reason": "skipped_by_flag",
+        }
+    else:
+        subset9_info = analyze_9subsets_offline(run_dir, completed_units, nl, ne)
 
     # Single-metric blended scores for apples-to-apples ablation comparison
     s_freq = _blended_phase_domain_score(per_bucket, "freq", policy, use_raw=True)
@@ -741,7 +778,7 @@ def generate_all_maps(
     for bd in per_bucket.values():
         razor_abstain &= ~bd["valid"]["razor_latent_proxy"]
 
-    maps_dir = run_dir / "maps"
+    maps_dir = run_dir / maps_subdir
     maps_dir.mkdir(parents=True, exist_ok=True)
     atomic_write_json(maps_dir / "policy.json", asdict(policy))
 
@@ -826,8 +863,12 @@ def generate_all_maps(
         "maps_summary": all_summaries,
         "diffs_vs_hybrid_freq_layerwise": diffs_vs_baseline,
     }
-    atomic_write_json(run_dir / "report.json", report)
-    atomic_write_text(run_dir / "report.md", _render_markdown_report(report, meta))
+    if maps_subdir == "maps":
+        atomic_write_json(run_dir / "report.json", report)
+        atomic_write_text(run_dir / "report.md", _render_markdown_report(report, meta))
+    else:
+        atomic_write_json(maps_dir / "report.json", report)
+        atomic_write_text(maps_dir / "report.md", _render_markdown_report(report, meta))
     return report
 
 
@@ -889,6 +930,7 @@ def paired_bootstrap_noninferiority(
     alpha: float = 0.05,
     min_samples_per_domain: int = 30,
     n_bootstrap: int = 2000,
+    n_boot: int | None = None,
     seed: int = 42,
 ) -> dict[str, Any]:
     """Section 7 paired bootstrap non-inferiority test with Holm-Bonferroni multiplicity control.
@@ -899,6 +941,8 @@ def paired_bootstrap_noninferiority(
         margin: maximum tolerated drop (default 0.01 = 1 percentage point).
         alpha: family-wise one-sided error rate (default 0.05).
     """
+    if n_boot is not None:
+        n_bootstrap = int(n_boot)
     rng = np.random.default_rng(seed)
     m_domains = len(domain_scores)
     per_domain = {}
@@ -914,9 +958,11 @@ def paired_bootstrap_noninferiority(
         drop = base - cand  # positive means candidate degraded relative to baseline
         if n < min_samples_per_domain:
             insufficient.append(dom)
+            md = round(float(drop.mean()), 5) if n > 0 else None
             per_domain[dom] = {
                 "n": n,
-                "mean_drop": round(float(drop.mean()), 5) if n > 0 else None,
+                "mean_drop": md,
+                "observed_drop": md,
                 "status": "DEFERRED_INSUFFICIENT_SAMPLES",
             }
             continue
@@ -928,9 +974,11 @@ def paired_bootstrap_noninferiority(
         # One-sided bootstrap p-value for H0: true_drop >= margin
         p_val = float((np.sum(boot_drops >= margin) + 1) / (n_bootstrap + 1))
         p_values.append((dom, p_val))
+        md = round(float(drop.mean()), 5)
         per_domain[dom] = {
             "n": n,
-            "mean_drop": round(float(drop.mean()), 5),
+            "mean_drop": md,
+            "observed_drop": md,
             "upper_95_drop": round(ub_95, 5),
             "upper_adj_drop": round(ub_adj, 5),
             "p_value_noninferiority": round(p_val, 5),
@@ -960,6 +1008,7 @@ def paired_bootstrap_noninferiority(
     )
     return {
         "overall_status": overall,
+        "overall_non_inferior": bool(all_pass),
         "margin": margin,
         "alpha": alpha,
         "multiplicity_correction": "holm_bonferroni",

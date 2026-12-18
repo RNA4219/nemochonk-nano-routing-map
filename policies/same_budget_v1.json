@@ -1,0 +1,17 @@
+{
+  "min_support": 32,
+  "protect_top_percentile": 0.90,
+  "unanimous_drop_percentile": 0.25,
+  "disputed_spread_threshold": 0.35,
+  "min_layer_keep": 128,
+  "hard_min_layer_keep": 10,
+  "prefill_phase_weight": 0.5,
+  "decode_phase_weight": 0.5,
+  "protected_buckets": null,
+  "required_buckets": null,
+  "protect_basis": "composite_mean",
+  "allow_tier2_consensus": true,
+  "allow_tier3_composite_rank": true,
+  "subset9_min_shared_ratio": 0.05,
+  "subset9_min_support": 32
+}

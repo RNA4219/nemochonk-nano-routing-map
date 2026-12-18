@@ -742,11 +742,18 @@ def cmd_maps(args: argparse.Namespace) -> int:
     if args.min_layer_keep is not None:
         policy.min_layer_keep = args.min_layer_keep
     try:
-        rep = generate_all_maps(args.run, keep_budgets=args.keep, policy=policy, allow_partial=args.allow_partial)
+        rep = generate_all_maps(
+            args.run,
+            keep_budgets=args.keep,
+            policy=policy,
+            allow_partial=args.allow_partial,
+            maps_subdir=args.maps_subdir,
+            skip_subset9=args.skip_subset9,
+        )
     except RuntimeError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
-    print(f"Generated {len(rep['maps_summary'])} maps in {args.run / 'maps'} (status={rep['collection_status']})")
+    print(f"Generated {len(rep['maps_summary'])} maps in {args.run / args.maps_subdir} (status={rep['collection_status']})")
     for row in rep["maps_summary"]:
         print(
             f"  {row['name']:38s} | {row['budget_status']:16s} | kept={row['achievable_kept_slots']:5d} "
@@ -1004,6 +1011,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp_map.add_argument("--keep", type=int, nargs="+", default=[480, 448, 416, 384])
     sp_map.add_argument("--policy", type=Path, default=None)
     sp_map.add_argument("--min-layer-keep", type=int, default=None)
+    sp_map.add_argument("--maps-subdir", type=str, default="maps")
+    sp_map.add_argument("--skip-subset9", action="store_true")
     sp_map.add_argument("--allow-partial", action="store_true")
 
     sp_ev = sub.add_parser("evaluate", help="Evaluate candidate maps on an independent selection/eval split (GPU)")

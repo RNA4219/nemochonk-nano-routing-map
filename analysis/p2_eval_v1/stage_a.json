@@ -1,0 +1,1033 @@
+{
+  "split": "selection_v1",
+  "positions": 20470,
+  "stage_a_sec": 708.83,
+  "candidates": {
+    "hybrid_freq_uniform_k448": {
+      "kept_slots": 12544,
+      "dropped_slots": 1792,
+      "est_saved_gib": 5.578,
+      "per_domain": {
+        "code": {
+          "positions": 4094,
+          "kl_div": 0.042089,
+          "nll_base": 0.501655,
+          "nll_cand": 0.499664,
+          "delta_nll": -0.00199,
+          "top1_match": 0.958964,
+          "top5_match": 0.998534,
+          "route_coverage": 0.954766
+        },
+        "en_math": {
+          "positions": 4094,
+          "kl_div": 0.05541,
+          "nll_base": 1.938303,
+          "nll_cand": 1.9511,
+          "delta_nll": 0.012797,
+          "top1_match": 0.913776,
+          "top5_match": 0.994382,
+          "route_coverage": 0.965265
+        },
+        "ja": {
+          "positions": 4094,
+          "kl_div": 0.041001,
+          "nll_base": 2.058833,
+          "nll_cand": 2.075368,
+          "delta_nll": 0.016534,
+          "top1_match": 0.902296,
+          "top5_match": 0.99658,
+          "route_coverage": 0.984332
+        },
+        "tools_official": {
+          "positions": 4094,
+          "kl_div": 1.302983,
+          "nll_base": 6.041622,
+          "nll_cand": 5.690144,
+          "delta_nll": -0.351478,
+          "top1_match": 0.702003,
+          "top5_match": 0.864924,
+          "route_coverage": 0.973583
+        },
+        "zh_multi": {
+          "positions": 4094,
+          "kl_div": 0.134118,
+          "nll_base": 1.714918,
+          "nll_cand": 1.820859,
+          "delta_nll": 0.105941,
+          "top1_match": 0.874695,
+          "top5_match": 0.982413,
+          "route_coverage": 0.956367
+        }
+      },
+      "natural4_overall": {
+        "positions": 16376,
+        "kl_div": 0.068155,
+        "nll_base": 1.553427,
+        "nll_cand": 1.586748,
+        "delta_nll": 0.033321,
+        "top1_match": 0.912433,
+        "top5_match": 0.992978,
+        "route_coverage": 0.965182
+      },
+      "official5_overall": {
+        "positions": 20470,
+        "kl_div": 0.31512,
+        "nll_base": 2.451066,
+        "nll_cand": 2.407427,
+        "delta_nll": -0.043639,
+        "top1_match": 0.870347,
+        "top5_match": 0.967367,
+        "route_coverage": 0.966863
+      },
+      "all_domains_overall": {
+        "positions": 20470,
+        "kl_div": 0.31512,
+        "nll_base": 2.451066,
+        "nll_cand": 2.407427,
+        "delta_nll": -0.043639,
+        "top1_match": 0.870347,
+        "top5_match": 0.967367,
+        "route_coverage": 0.966863
+      }
+    },
+    "hybrid_freq_layerwise_k448": {
+      "kept_slots": 12544,
+      "dropped_slots": 1792,
+      "est_saved_gib": 5.578,
+      "per_domain": {
+        "code": {
+          "positions": 4094,
+          "kl_div": 0.029804,
+          "nll_base": 0.501655,
+          "nll_cand": 0.514068,
+          "delta_nll": 0.012414,
+          "top1_match": 0.96214,
+          "top5_match": 0.99829,
+          "route_coverage": 0.960209
+        },
+        "en_math": {
+          "positions": 4094,
+          "kl_div": 0.048475,
+          "nll_base": 1.938303,
+          "nll_cand": 1.953744,
+          "delta_nll": 0.015441,
+          "top1_match": 0.91915,
+          "top5_match": 0.994138,
+          "route_coverage": 0.967348
+        },
+        "ja": {
+          "positions": 4094,
+          "kl_div": 0.032443,
+          "nll_base": 2.058833,
+          "nll_cand": 2.06328,
+          "delta_nll": 0.004447,
+          "top1_match": 0.912799,
+          "top5_match": 0.997313,
+          "route_coverage": 0.98943
+        },
+        "tools_official": {
+          "positions": 4094,
+          "kl_div": 1.049857,
+          "nll_base": 6.041622,
+          "nll_cand": 5.935388,
+          "delta_nll": -0.106234,
+          "top1_match": 0.723986,
+          "top5_match": 0.88935,
+          "route_coverage": 0.977192
+        },
+        "zh_multi": {
+          "positions": 4094,
+          "kl_div": 0.158526,
+          "nll_base": 1.714918,
+          "nll_cand": 1.844006,
+          "delta_nll": 0.129089,
+          "top1_match": 0.867611,
+          "top5_match": 0.981436,
+          "route_coverage": 0.948693
+        }
+      },
+      "natural4_overall": {
+        "positions": 16376,
+        "kl_div": 0.067312,
+        "nll_base": 1.553427,
+        "nll_cand": 1.593775,
+        "delta_nll": 0.040348,
+        "top1_match": 0.915425,
+        "top5_match": 0.992794,
+        "route_coverage": 0.96642
+      },
+      "official5_overall": {
+        "positions": 20470,
+        "kl_div": 0.263821,
+        "nll_base": 2.451066,
+        "nll_cand": 2.462097,
+        "delta_nll": 0.011031,
+        "top1_match": 0.877137,
+        "top5_match": 0.972106,
+        "route_coverage": 0.968575
+      },
+      "all_domains_overall": {
+        "positions": 20470,
+        "kl_div": 0.263821,
+        "nll_base": 2.451066,
+        "nll_cand": 2.462097,
+        "delta_nll": 0.011031,
+        "top1_match": 0.877137,
+        "top5_match": 0.972106,
+        "route_coverage": 0.968575
+      }
+    },
+    "reap_only_layerwise_k448": {
+      "kept_slots": 12544,
+      "dropped_slots": 1792,
+      "est_saved_gib": 5.578,
+      "per_domain": {
+        "code": {
+          "positions": 4094,
+          "kl_div": 0.03045,
+          "nll_base": 0.501655,
+          "nll_cand": 0.517626,
+          "delta_nll": 0.015971,
+          "top1_match": 0.958476,
+          "top5_match": 0.999023,
+          "route_coverage": 0.955219
+        },
+        "en_math": {
+          "positions": 4094,
+          "kl_div": 0.045944,
+          "nll_base": 1.938303,
+          "nll_cand": 1.953073,
+          "delta_nll": 0.01477,
+          "top1_match": 0.924768,
+          "top5_match": 0.994382,
+          "route_coverage": 0.951352
+        },
+        "ja": {
+          "positions": 4094,
+          "kl_div": 0.045919,
+          "nll_base": 2.058833,
+          "nll_cand": 2.074501,
+          "delta_nll": 0.015668,
+          "top1_match": 0.905716,
+          "top5_match": 0.995848,
+          "route_coverage": 0.975317
+        },
+        "tools_official": {
+          "positions": 4094,
+          "kl_div": 1.169593,
+          "nll_base": 6.041622,
+          "nll_cand": 5.585386,
+          "delta_nll": -0.456236,
+          "top1_match": 0.715437,
+          "top5_match": 0.885198,
+          "route_coverage": 0.96751
+        },
+        "zh_multi": {
+          "positions": 4094,
+          "kl_div": 0.089938,
+          "nll_base": 1.714918,
+          "nll_cand": 1.778128,
+          "delta_nll": 0.06321,
+          "top1_match": 0.891549,
+          "top5_match": 0.990474,
+          "route_coverage": 0.93703
+        }
+      },
+      "natural4_overall": {
+        "positions": 16376,
+        "kl_div": 0.053063,
+        "nll_base": 1.553427,
+        "nll_cand": 1.580832,
+        "delta_nll": 0.027405,
+        "top1_match": 0.920127,
+        "top5_match": 0.994932,
+        "route_coverage": 0.95473
+      },
+      "official5_overall": {
+        "positions": 20470,
+        "kl_div": 0.276369,
+        "nll_base": 2.451066,
+        "nll_cand": 2.381743,
+        "delta_nll": -0.069323,
+        "top1_match": 0.879189,
+        "top5_match": 0.972985,
+        "route_coverage": 0.957286
+      },
+      "all_domains_overall": {
+        "positions": 20470,
+        "kl_div": 0.276369,
+        "nll_base": 2.451066,
+        "nll_cand": 2.381743,
+        "delta_nll": -0.069323,
+        "top1_match": 0.879189,
+        "top5_match": 0.972985,
+        "route_coverage": 0.957286
+      }
+    },
+    "razor_only_layerwise_k448": {
+      "kept_slots": 12544,
+      "dropped_slots": 1792,
+      "est_saved_gib": 5.578,
+      "per_domain": {
+        "code": {
+          "positions": 4094,
+          "kl_div": 0.044783,
+          "nll_base": 0.501655,
+          "nll_cand": 0.533542,
+          "delta_nll": 0.031887,
+          "top1_match": 0.946996,
+          "top5_match": 0.998779,
+          "route_coverage": 0.914801
+        },
+        "en_math": {
+          "positions": 4094,
+          "kl_div": 0.121186,
+          "nll_base": 1.938303,
+          "nll_cand": 2.028437,
+          "delta_nll": 0.090134,
+          "top1_match": 0.85491,
+          "top5_match": 0.98339,
+          "route_coverage": 0.893586
+        },
+        "ja": {
+          "positions": 4094,
+          "kl_div": 0.124674,
+          "nll_base": 2.058833,
+          "nll_cand": 2.15652,
+          "delta_nll": 0.097687,
+          "top1_match": 0.84001,
+          "top5_match": 0.982413,
+          "route_coverage": 0.888194
+        },
+        "tools_official": {
+          "positions": 4094,
+          "kl_div": 1.446379,
+          "nll_base": 6.041622,
+          "nll_cand": 5.393431,
+          "delta_nll": -0.648191,
+          "top1_match": 0.678798,
+          "top5_match": 0.850513,
+          "route_coverage": 0.924089
+        },
+        "zh_multi": {
+          "positions": 4094,
+          "kl_div": 0.257414,
+          "nll_base": 1.714918,
+          "nll_cand": 1.956181,
+          "delta_nll": 0.241263,
+          "top1_match": 0.795799,
+          "top5_match": 0.958964,
+          "route_coverage": 0.842724
+        }
+      },
+      "natural4_overall": {
+        "positions": 16376,
+        "kl_div": 0.137014,
+        "nll_base": 1.553427,
+        "nll_cand": 1.66867,
+        "delta_nll": 0.115243,
+        "top1_match": 0.859428,
+        "top5_match": 0.980887,
+        "route_coverage": 0.884826
+      },
+      "official5_overall": {
+        "positions": 20470,
+        "kl_div": 0.398887,
+        "nll_base": 2.451066,
+        "nll_cand": 2.413622,
+        "delta_nll": -0.037444,
+        "top1_match": 0.823302,
+        "top5_match": 0.954812,
+        "route_coverage": 0.892679
+      },
+      "all_domains_overall": {
+        "positions": 20470,
+        "kl_div": 0.398887,
+        "nll_base": 2.451066,
+        "nll_cand": 2.413622,
+        "delta_nll": -0.037444,
+        "top1_match": 0.823302,
+        "top5_match": 0.954812,
+        "route_coverage": 0.892679
+      }
+    },
+    "composite_no_gram_layerwise_k448": {
+      "kept_slots": 12544,
+      "dropped_slots": 1792,
+      "est_saved_gib": 5.578,
+      "per_domain": {
+        "code": {
+          "positions": 4094,
+          "kl_div": 0.031213,
+          "nll_base": 0.501655,
+          "nll_cand": 0.507343,
+          "delta_nll": 0.005688,
+          "top1_match": 0.961651,
+          "top5_match": 0.998779,
+          "route_coverage": 0.953707
+        },
+        "en_math": {
+          "positions": 4094,
+          "kl_div": 0.053645,
+          "nll_base": 1.938303,
+          "nll_cand": 1.946491,
+          "delta_nll": 0.008188,
+          "top1_match": 0.915975,
+          "top5_match": 0.994871,
+          "route_coverage": 0.957213
+        },
+        "ja": {
+          "positions": 4094,
+          "kl_div": 0.040811,
+          "nll_base": 2.058833,
+          "nll_cand": 2.077035,
+          "delta_nll": 0.018202,
+          "top1_match": 0.909135,
+          "top5_match": 0.995603,
+          "route_coverage": 0.982902
+        },
+        "tools_official": {
+          "positions": 4094,
+          "kl_div": 1.18274,
+          "nll_base": 6.041622,
+          "nll_cand": 5.684032,
+          "delta_nll": -0.35759,
+          "top1_match": 0.703713,
+          "top5_match": 0.877626,
+          "route_coverage": 0.966098
+        },
+        "zh_multi": {
+          "positions": 4094,
+          "kl_div": 0.135281,
+          "nll_base": 1.714918,
+          "nll_cand": 1.823142,
+          "delta_nll": 0.108225,
+          "top1_match": 0.861016,
+          "top5_match": 0.986077,
+          "route_coverage": 0.916731
+        }
+      },
+      "natural4_overall": {
+        "positions": 16376,
+        "kl_div": 0.065237,
+        "nll_base": 1.553427,
+        "nll_cand": 1.588503,
+        "delta_nll": 0.035076,
+        "top1_match": 0.911944,
+        "top5_match": 0.993832,
+        "route_coverage": 0.952638
+      },
+      "official5_overall": {
+        "positions": 20470,
+        "kl_div": 0.288738,
+        "nll_base": 2.451066,
+        "nll_cand": 2.407609,
+        "delta_nll": -0.043457,
+        "top1_match": 0.870298,
+        "top5_match": 0.970591,
+        "route_coverage": 0.95533
+      },
+      "all_domains_overall": {
+        "positions": 20470,
+        "kl_div": 0.288738,
+        "nll_base": 2.451066,
+        "nll_cand": 2.407609,
+        "delta_nll": -0.043457,
+        "top1_match": 0.870298,
+        "top5_match": 0.970591,
+        "route_coverage": 0.95533
+      }
+    },
+    "composite_gram_layerwise_k448": {
+      "kept_slots": 12544,
+      "dropped_slots": 1792,
+      "est_saved_gib": 5.578,
+      "per_domain": {
+        "code": {
+          "positions": 4094,
+          "kl_div": 0.030216,
+          "nll_base": 0.501655,
+          "nll_cand": 0.512135,
+          "delta_nll": 0.01048,
+          "top1_match": 0.961163,
+          "top5_match": 0.998779,
+          "route_coverage": 0.94416
+        },
+        "en_math": {
+          "positions": 4094,
+          "kl_div": 0.055009,
+          "nll_base": 1.938303,
+          "nll_cand": 1.967334,
+          "delta_nll": 0.029032,
+          "top1_match": 0.913532,
+          "top5_match": 0.996092,
+          "route_coverage": 0.930562
+        },
+        "ja": {
+          "positions": 4094,
+          "kl_div": 0.051733,
+          "nll_base": 2.058833,
+          "nll_cand": 2.079546,
+          "delta_nll": 0.020713,
+          "top1_match": 0.895457,
+          "top5_match": 0.993161,
+          "route_coverage": 0.954348
+        },
+        "tools_official": {
+          "positions": 4094,
+          "kl_div": 1.258663,
+          "nll_base": 6.041622,
+          "nll_cand": 5.738361,
+          "delta_nll": -0.303261,
+          "top1_match": 0.704934,
+          "top5_match": 0.875916,
+          "route_coverage": 0.949442
+        },
+        "zh_multi": {
+          "positions": 4094,
+          "kl_div": 0.094254,
+          "nll_base": 1.714918,
+          "nll_cand": 1.775241,
+          "delta_nll": 0.060324,
+          "top1_match": 0.88764,
+          "top5_match": 0.990718,
+          "route_coverage": 0.914472
+        }
+      },
+      "natural4_overall": {
+        "positions": 16376,
+        "kl_div": 0.057803,
+        "nll_base": 1.553427,
+        "nll_cand": 1.583564,
+        "delta_nll": 0.030137,
+        "top1_match": 0.914448,
+        "top5_match": 0.994687,
+        "route_coverage": 0.935886
+      },
+      "official5_overall": {
+        "positions": 20470,
+        "kl_div": 0.297975,
+        "nll_base": 2.451066,
+        "nll_cand": 2.414524,
+        "delta_nll": -0.036542,
+        "top1_match": 0.872545,
+        "top5_match": 0.970933,
+        "route_coverage": 0.938597
+      },
+      "all_domains_overall": {
+        "positions": 20470,
+        "kl_div": 0.297975,
+        "nll_base": 2.451066,
+        "nll_cand": 2.414524,
+        "delta_nll": -0.036542,
+        "top1_match": 0.872545,
+        "top5_match": 0.970933,
+        "route_coverage": 0.938597
+      }
+    },
+    "hybrid_freq_layerwise_k416": {
+      "kept_slots": 11648,
+      "dropped_slots": 2688,
+      "est_saved_gib": 8.367,
+      "per_domain": {
+        "code": {
+          "positions": 4094,
+          "kl_div": 0.049133,
+          "nll_base": 0.501655,
+          "nll_cand": 0.50818,
+          "delta_nll": 0.006525,
+          "top1_match": 0.954323,
+          "top5_match": 0.997313,
+          "route_coverage": 0.920949
+        },
+        "en_math": {
+          "positions": 4094,
+          "kl_div": 0.067644,
+          "nll_base": 1.938303,
+          "nll_cand": 1.965182,
+          "delta_nll": 0.02688,
+          "top1_match": 0.915242,
+          "top5_match": 0.992428,
+          "route_coverage": 0.940608
+        },
+        "ja": {
+          "positions": 4094,
+          "kl_div": 0.043247,
+          "nll_base": 2.058833,
+          "nll_cand": 2.080079,
+          "delta_nll": 0.021245,
+          "top1_match": 0.902296,
+          "top5_match": 0.994626,
+          "route_coverage": 0.978418
+        },
+        "tools_official": {
+          "positions": 4094,
+          "kl_div": 1.233552,
+          "nll_base": 6.041622,
+          "nll_cand": 5.596768,
+          "delta_nll": -0.444854,
+          "top1_match": 0.700293,
+          "top5_match": 0.873962,
+          "route_coverage": 0.949199
+        },
+        "zh_multi": {
+          "positions": 4094,
+          "kl_div": 0.258973,
+          "nll_base": 1.714918,
+          "nll_cand": 1.930319,
+          "delta_nll": 0.215402,
+          "top1_match": 0.820469,
+          "top5_match": 0.968979,
+          "route_coverage": 0.898492
+        }
+      },
+      "natural4_overall": {
+        "positions": 16376,
+        "kl_div": 0.104749,
+        "nll_base": 1.553427,
+        "nll_cand": 1.62094,
+        "delta_nll": 0.067513,
+        "top1_match": 0.898083,
+        "top5_match": 0.988337,
+        "route_coverage": 0.934617
+      },
+      "official5_overall": {
+        "positions": 20470,
+        "kl_div": 0.33051,
+        "nll_base": 2.451066,
+        "nll_cand": 2.416106,
+        "delta_nll": -0.034961,
+        "top1_match": 0.858525,
+        "top5_match": 0.965462,
+        "route_coverage": 0.937533
+      },
+      "all_domains_overall": {
+        "positions": 20470,
+        "kl_div": 0.33051,
+        "nll_base": 2.451066,
+        "nll_cand": 2.416106,
+        "delta_nll": -0.034961,
+        "top1_match": 0.858525,
+        "top5_match": 0.965462,
+        "route_coverage": 0.937533
+      }
+    },
+    "reap_only_layerwise_k416": {
+      "kept_slots": 11648,
+      "dropped_slots": 2688,
+      "est_saved_gib": 8.367,
+      "per_domain": {
+        "code": {
+          "positions": 4094,
+          "kl_div": 0.049344,
+          "nll_base": 0.501655,
+          "nll_cand": 0.524963,
+          "delta_nll": 0.023308,
+          "top1_match": 0.945774,
+          "top5_match": 0.997069,
+          "route_coverage": 0.912167
+        },
+        "en_math": {
+          "positions": 4094,
+          "kl_div": 0.07315,
+          "nll_base": 1.938303,
+          "nll_cand": 1.973774,
+          "delta_nll": 0.035471,
+          "top1_match": 0.907426,
+          "top5_match": 0.991939,
+          "route_coverage": 0.911998
+        },
+        "ja": {
+          "positions": 4094,
+          "kl_div": 0.060002,
+          "nll_base": 2.058833,
+          "nll_cand": 2.092266,
+          "delta_nll": 0.033433,
+          "top1_match": 0.890327,
+          "top5_match": 0.992184,
+          "route_coverage": 0.951682
+        },
+        "tools_official": {
+          "positions": 4094,
+          "kl_div": 1.466159,
+          "nll_base": 6.041622,
+          "nll_cand": 5.320021,
+          "delta_nll": -0.721602,
+          "top1_match": 0.679531,
+          "top5_match": 0.854177,
+          "route_coverage": 0.9298
+        },
+        "zh_multi": {
+          "positions": 4094,
+          "kl_div": 0.184874,
+          "nll_base": 1.714918,
+          "nll_cand": 1.87136,
+          "delta_nll": 0.156442,
+          "top1_match": 0.849536,
+          "top5_match": 0.975085,
+          "route_coverage": 0.883732
+        }
+      },
+      "natural4_overall": {
+        "positions": 16376,
+        "kl_div": 0.091843,
+        "nll_base": 1.553427,
+        "nll_cand": 1.615591,
+        "delta_nll": 0.062164,
+        "top1_match": 0.898266,
+        "top5_match": 0.989069,
+        "route_coverage": 0.914895
+      },
+      "official5_overall": {
+        "positions": 20470,
+        "kl_div": 0.366706,
+        "nll_base": 2.451066,
+        "nll_cand": 2.356477,
+        "delta_nll": -0.094589,
+        "top1_match": 0.854519,
+        "top5_match": 0.962091,
+        "route_coverage": 0.917876
+      },
+      "all_domains_overall": {
+        "positions": 20470,
+        "kl_div": 0.366706,
+        "nll_base": 2.451066,
+        "nll_cand": 2.356477,
+        "delta_nll": -0.094589,
+        "top1_match": 0.854519,
+        "top5_match": 0.962091,
+        "route_coverage": 0.917876
+      }
+    },
+    "razor_only_layerwise_k416": {
+      "kept_slots": 11648,
+      "dropped_slots": 2688,
+      "est_saved_gib": 8.367,
+      "per_domain": {
+        "code": {
+          "positions": 4094,
+          "kl_div": 0.083896,
+          "nll_base": 0.501655,
+          "nll_cand": 0.552968,
+          "delta_nll": 0.051313,
+          "top1_match": 0.934783,
+          "top5_match": 0.99658,
+          "route_coverage": 0.851917
+        },
+        "en_math": {
+          "positions": 4094,
+          "kl_div": 0.278005,
+          "nll_base": 1.938303,
+          "nll_cand": 2.171592,
+          "delta_nll": 0.233289,
+          "top1_match": 0.790914,
+          "top5_match": 0.96043,
+          "route_coverage": 0.820116
+        },
+        "ja": {
+          "positions": 4094,
+          "kl_div": 0.204364,
+          "nll_base": 2.058833,
+          "nll_cand": 2.23086,
+          "delta_nll": 0.172026,
+          "top1_match": 0.793356,
+          "top5_match": 0.967758,
+          "route_coverage": 0.82632
+        },
+        "tools_official": {
+          "positions": 4094,
+          "kl_div": 1.938313,
+          "nll_base": 6.041622,
+          "nll_cand": 4.807096,
+          "delta_nll": -1.234526,
+          "top1_match": 0.629458,
+          "top5_match": 0.813141,
+          "route_coverage": 0.860566
+        },
+        "zh_multi": {
+          "positions": 4094,
+          "kl_div": 0.511163,
+          "nll_base": 1.714918,
+          "nll_cand": 2.201996,
+          "delta_nll": 0.487078,
+          "top1_match": 0.722277,
+          "top5_match": 0.911822,
+          "route_coverage": 0.764833
+        }
+      },
+      "natural4_overall": {
+        "positions": 16376,
+        "kl_div": 0.269357,
+        "nll_base": 1.553427,
+        "nll_cand": 1.789354,
+        "delta_nll": 0.235927,
+        "top1_match": 0.810332,
+        "top5_match": 0.959148,
+        "route_coverage": 0.815797
+      },
+      "official5_overall": {
+        "positions": 20470,
+        "kl_div": 0.603148,
+        "nll_base": 2.451066,
+        "nll_cand": 2.392902,
+        "delta_nll": -0.058164,
+        "top1_match": 0.774157,
+        "top5_match": 0.929946,
+        "route_coverage": 0.82475
+      },
+      "all_domains_overall": {
+        "positions": 20470,
+        "kl_div": 0.603148,
+        "nll_base": 2.451066,
+        "nll_cand": 2.392902,
+        "delta_nll": -0.058164,
+        "top1_match": 0.774157,
+        "top5_match": 0.929946,
+        "route_coverage": 0.82475
+      }
+    },
+    "composite_no_gram_layerwise_k416": {
+      "kept_slots": 11648,
+      "dropped_slots": 2688,
+      "est_saved_gib": 8.367,
+      "per_domain": {
+        "code": {
+          "positions": 4094,
+          "kl_div": 0.044376,
+          "nll_base": 0.501655,
+          "nll_cand": 0.516553,
+          "delta_nll": 0.014898,
+          "top1_match": 0.954812,
+          "top5_match": 0.998534,
+          "route_coverage": 0.913414
+        },
+        "en_math": {
+          "positions": 4094,
+          "kl_div": 0.071342,
+          "nll_base": 1.938303,
+          "nll_cand": 1.964103,
+          "delta_nll": 0.0258,
+          "top1_match": 0.905227,
+          "top5_match": 0.992672,
+          "route_coverage": 0.925696
+        },
+        "ja": {
+          "positions": 4094,
+          "kl_div": 0.057285,
+          "nll_base": 2.058833,
+          "nll_cand": 2.087162,
+          "delta_nll": 0.028329,
+          "top1_match": 0.894968,
+          "top5_match": 0.993405,
+          "route_coverage": 0.960604
+        },
+        "tools_official": {
+          "positions": 4094,
+          "kl_div": 1.351356,
+          "nll_base": 6.041622,
+          "nll_cand": 5.425578,
+          "delta_nll": -0.616045,
+          "top1_match": 0.681974,
+          "top5_match": 0.857596,
+          "route_coverage": 0.938576
+        },
+        "zh_multi": {
+          "positions": 4094,
+          "kl_div": 0.222738,
+          "nll_base": 1.714918,
+          "nll_cand": 1.908497,
+          "delta_nll": 0.19358,
+          "top1_match": 0.827308,
+          "top5_match": 0.976307,
+          "route_coverage": 0.859642
+        }
+      },
+      "natural4_overall": {
+        "positions": 16376,
+        "kl_div": 0.098935,
+        "nll_base": 1.553427,
+        "nll_cand": 1.619079,
+        "delta_nll": 0.065652,
+        "top1_match": 0.895579,
+        "top5_match": 0.99023,
+        "route_coverage": 0.914839
+      },
+      "official5_overall": {
+        "positions": 20470,
+        "kl_div": 0.349419,
+        "nll_base": 2.451066,
+        "nll_cand": 2.380379,
+        "delta_nll": -0.070688,
+        "top1_match": 0.852858,
+        "top5_match": 0.963703,
+        "route_coverage": 0.919586
+      },
+      "all_domains_overall": {
+        "positions": 20470,
+        "kl_div": 0.349419,
+        "nll_base": 2.451066,
+        "nll_cand": 2.380379,
+        "delta_nll": -0.070688,
+        "top1_match": 0.852858,
+        "top5_match": 0.963703,
+        "route_coverage": 0.919586
+      }
+    },
+    "composite_gram_layerwise_k416": {
+      "kept_slots": 11648,
+      "dropped_slots": 2688,
+      "est_saved_gib": 8.367,
+      "per_domain": {
+        "code": {
+          "positions": 4094,
+          "kl_div": 0.045696,
+          "nll_base": 0.501655,
+          "nll_cand": 0.51264,
+          "delta_nll": 0.010985,
+          "top1_match": 0.951637,
+          "top5_match": 0.997557,
+          "route_coverage": 0.89864
+        },
+        "en_math": {
+          "positions": 4094,
+          "kl_div": 0.085518,
+          "nll_base": 1.938303,
+          "nll_cand": 1.996223,
+          "delta_nll": 0.05792,
+          "top1_match": 0.891793,
+          "top5_match": 0.991695,
+          "route_coverage": 0.882648
+        },
+        "ja": {
+          "positions": 4094,
+          "kl_div": 0.074716,
+          "nll_base": 2.058833,
+          "nll_cand": 2.1031,
+          "delta_nll": 0.044267,
+          "top1_match": 0.872741,
+          "top5_match": 0.989253,
+          "route_coverage": 0.920714
+        },
+        "tools_official": {
+          "positions": 4094,
+          "kl_div": 1.446782,
+          "nll_base": 6.041622,
+          "nll_cand": 5.583812,
+          "delta_nll": -0.45781,
+          "top1_match": 0.68466,
+          "top5_match": 0.856375,
+          "route_coverage": 0.908832
+        },
+        "zh_multi": {
+          "positions": 4094,
+          "kl_div": 0.132131,
+          "nll_base": 1.714918,
+          "nll_cand": 1.822317,
+          "delta_nll": 0.107399,
+          "top1_match": 0.863459,
+          "top5_match": 0.982902,
+          "route_coverage": 0.868556
+        }
+      },
+      "natural4_overall": {
+        "positions": 16376,
+        "kl_div": 0.084516,
+        "nll_base": 1.553427,
+        "nll_cand": 1.60857,
+        "delta_nll": 0.055143,
+        "top1_match": 0.894907,
+        "top5_match": 0.990352,
+        "route_coverage": 0.892639
+      },
+      "official5_overall": {
+        "positions": 20470,
+        "kl_div": 0.356969,
+        "nll_base": 2.451066,
+        "nll_cand": 2.403618,
+        "delta_nll": -0.047448,
+        "top1_match": 0.852858,
+        "top5_match": 0.963556,
+        "route_coverage": 0.895878
+      },
+      "all_domains_overall": {
+        "positions": 20470,
+        "kl_div": 0.356969,
+        "nll_base": 2.451066,
+        "nll_cand": 2.403618,
+        "delta_nll": -0.047448,
+        "top1_match": 0.852858,
+        "top5_match": 0.963556,
+        "route_coverage": 0.895878
+      }
+    }
+  },
+  "boundary_swap_search": {
+    "start_map": "composite_gram_layerwise_k448",
+    "output_map": "boundary_refined_k448",
+    "disputed_pool_size": 14131,
+    "swap_size": 32,
+    "trials_run": 6,
+    "accepted_swaps": 4,
+    "reverted_swaps": 2,
+    "start_official5_kl": 0.297975,
+    "final_official5_kl": 0.287882,
+    "search_gpu_sec": 354.38,
+    "additional_chunk_forwards": 60,
+    "trials": [
+      {
+        "trial": 0,
+        "hypothesis": "reap_heavy",
+        "swapped_slots": 32,
+        "cand_official5_kl": 0.299173,
+        "delta_kl": 0.001198,
+        "max_domain_worsening": 0.004748,
+        "decision": "REVERTED"
+      },
+      {
+        "trial": 1,
+        "hypothesis": "reap_freq_50_50",
+        "swapped_slots": 32,
+        "cand_official5_kl": 0.292389,
+        "delta_kl": -0.005586,
+        "max_domain_worsening": 0.001973,
+        "decision": "ACCEPTED"
+      },
+      {
+        "trial": 2,
+        "hypothesis": "reap_only_signal",
+        "swapped_slots": 32,
+        "cand_official5_kl": 0.290426,
+        "delta_kl": -0.007549,
+        "max_domain_worsening": 0.001638,
+        "decision": "ACCEPTED"
+      },
+      {
+        "trial": 3,
+        "hypothesis": "freq_heavy",
+        "swapped_slots": 32,
+        "cand_official5_kl": 0.294968,
+        "delta_kl": 0.004542,
+        "max_domain_worsening": 0.021528,
+        "decision": "REVERTED"
+      },
+      {
+        "trial": 4,
+        "hypothesis": "reap_razor_70_30",
+        "swapped_slots": 32,
+        "cand_official5_kl": 0.28994,
+        "delta_kl": -0.008035,
+        "max_domain_worsening": 0.003289,
+        "decision": "ACCEPTED"
+      },
+      {
+        "trial": 5,
+        "hypothesis": "reap_freq_razor_50_35_15",
+        "swapped_slots": 32,
+        "cand_official5_kl": 0.287882,
+        "delta_kl": -0.010093,
+        "max_domain_worsening": 0.001262,
+        "decision": "ACCEPTED"
+      }
+    ]
+  }
+}
