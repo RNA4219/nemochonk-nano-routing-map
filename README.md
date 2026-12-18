@@ -64,6 +64,12 @@ Dev 90%（485,376 prefill トークン）の **ドメイン均等スコア** の
 2. **Prefill と Decode の分布シフト（全層平均 Pearson `r = 0.394`）**:
    - 特に中間層 (`L15–L25`) で Prefill と Decode の相関が低下（`L20` で最小 `r = 0.049`）し、Prefill のみで順位付けした `keep_448` は Holdout Prefill で `98.31%` を維持する一方、実 Decode（`[THINK]` 推論含む）では `94.10%` へ低下します。
    - **Prefill 集計のみで Decode 時の配置・剪定を断定せず、Decode 実測を分離評価すべき**ことがデータ上裏付けられました。
+3. **層別ドメイン局在（[`analysis/DOMAIN_LOCALIZATION_JA.md`](analysis/DOMAIN_LOCALIZATION_JA.md) / [`analysis/DOMAIN_LOCALIZATION.md`](analysis/DOMAIN_LOCALIZATION.md)）**:
+   - ドメイン間トークン数差を均等正規化した全 28 層解析により、**層深度軸 (`L03 → L37`) に明確な 4 段階の棲み分け**（浅層 `L03–L08` 共通汎用 231–377 枠 → 前中層 `L09–L15` で `code` が早期独立し 73–80% を占有 → 後中層 `L17–L25` で CJK 共有プールと `L22` の `code`/`tools` ピーク → 深層 `L27–L37` で CJK 共有が解消し **`ja` はわずか 14–19 枠で 72.5–85.1%・上位 5 枠だけで 45–48% を処理**、`en_math` も `L34–L37` で 56–60% へ急増）を確認。
+   - 一方、**層内の Expert ID 番地 (`0..511`) にはクラスタリングなし**（8 区画 $\chi^2 = 2.08\text{–}11.70$, ラグ 1 自己相関 $|r| \le 0.0135$）。
+   - さらに **`full_attention` MoE 層は 8/8 層すべてで隣接 `linear_attention` 層よりドメイン分離度（JSD）が高い**（平均 `+0.097 bits`、最大 `L22` `+0.236 bits`）というアーキテクチャ特性を発見しました。
+
+![Layer-by-Layer Domain Localization Heatmap](analysis/domain_localization_heatmap.svg)
 
 ---
 
@@ -200,6 +206,7 @@ python overnight.py evaluate --model-dir "$MODEL_DIR" --work-dir "$WORK_DIR" --r
 - [`results/expert_counts.tsv`](results/expert_counts.tsv) — 同じ集計のタブ区切り明細表（生ヒット数・トークン数・層内比率）
 - [`analysis/expert_counts.txt`](analysis/expert_counts.txt) — `layer_id c0 c1 ... c511` 形式の生ヒット数表（Abyss 等への流用互換）
 - [`analysis/cold_experts_summary.json`](analysis/cold_experts_summary.json) — 0 ヒット・100 ヒット未満一覧、全 28 層 Gini / パーセンタイル統計、Prefill vs Decode 相関
+- [`analysis/DOMAIN_LOCALIZATION_JA.md`](analysis/DOMAIN_LOCALIZATION_JA.md) / [`analysis/DOMAIN_LOCALIZATION.md`](analysis/DOMAIN_LOCALIZATION.md) / [`analysis/domain_localization.json`](analysis/domain_localization.json) / [`analysis/domain_localization_heatmap.svg`](analysis/domain_localization_heatmap.svg) — 全 28 層×5 ドメイン局在地図（JSD/NMI・専任占有率・`full_attention` vs `linear_attention` 比較・ID 一様性検定・ベクターヒートマップ）
 - [`analysis/holdout_coverage_report.json`](analysis/holdout_coverage_report.json) — Holdout 10% ＆ Decode に対するカバー率曲線・MXFP4 VRAM 削減見積もり・コーパス概要
 - [`analysis/keep_{480,448,416,384,320}_balanced.json`](analysis/) / [`analysis/unused_{32,64,96,128,192}_per_layer.json`](analysis/) — Dev 90% Prefill ドメイン均等ランキングに基づく候補一覧
 - [`analysis/pruning_kl_report.json`](analysis/pruning_kl_report.json) / [`analysis/hybrid_maps/`](analysis/hybrid_maps/) — Prefill+Decode 合成（一律・層別）マップ 8 種および全 18,423 位置 Held-out KL / Top-1 / Top-5 / NLL 実測レポート
@@ -213,6 +220,7 @@ python overnight.py evaluate --model-dir "$MODEL_DIR" --work-dir "$WORK_DIR" --r
 - [`eval_pruning_kl.py`](eval_pruning_kl.py) — バッチ化 `decode_dev` 採取＋Prefill/Decode 合成・層別マップ生成＋物理剪定等価 Held-out KL/NLL 実測ランナー
 - [`overnight.py`](overnight.py) / [`overnight_collector.py`](overnight_collector.py) / [`overnight_store.py`](overnight_store.py) / [`overnight_verify.py`](overnight_verify.py) / [`overnight_maps.py`](overnight_maps.py) / [`test_overnight.py`](test_overnight.py) — 一晩単一走査・多指標（Freq/REAP/HOPE-Gram/RAZOR-latent_proxy/9-subset）採取・原子的保存/再開・CPU 検証・CPU 複合剪定マップ生成 CLI および CPU 合成テストスイート
 - [`analyze_routing_map.py`](analyze_routing_map.py) — `route_map.py` 出力から holdout カバレッジ曲線・VRAM 見積もり・候補 JSON を生成
+- [`analyze_domain_localization.py`](analyze_domain_localization.py) / [`test_domain_localization.py`](test_domain_localization.py) — 全 MoE 層のドメイン局在解析（JSON・SVG ヒートマップ・日英レポート自動生成）と単体テスト
 - [`build_corpus.py`](build_corpus.py) / [`enrich_tools.py`](enrich_tools.py) — 公開データセットからの 536K トークン多ドメインコーパス構築スクリプト
 - [`CAPTURE_JA.md`](CAPTURE_JA.md) / [`KIT_README.md`](KIT_README.md) — 採取仕様書・キット原仕様
 
@@ -222,7 +230,7 @@ python overnight.py evaluate --model-dir "$MODEL_DIR" --work-dir "$WORK_DIR" --r
 
 ```bash
 # キット・採取エンジン・一晩パイプラインの単体テスト（CPU のみで実行可能）
-python -m unittest -v test_route_map.py test_ml5_capture.py test_overnight.py
+python -m unittest -v test_route_map.py test_ml5_capture.py test_overnight.py test_domain_localization.py
 
 # 採取済みマニフェストからの再集計例
 python route_map.py manifest_all.jsonl results_new --experts 512 --top-k 10 --low-hits 100

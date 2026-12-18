@@ -1,0 +1,510 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="802" viewBox="0 0 952 802" role="img" aria-label="NemoChonk Nano — Layer-by-Layer Domain Localization">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-size: 11px; fill: #475569; }
+    .colhdr { font-size: 11px; font-weight: 700; fill: #1e293b; text-anchor: middle; }
+    .lyr { font-size: 11px; font-weight: 700; fill: #0f172a; }
+    .badge-full { font-size: 9px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    .badge-lin { font-size: 9px; font-weight: 600; fill: #475569; text-anchor: middle; }
+    .cell-txt { font-size: 10px; font-weight: 600; text-anchor: middle; }
+    .bar-txt { font-size: 10px; fill: #1e293b; }
+    .foot { font-size: 10px; fill: #64748b; }
+  </style>
+  <rect x="0" y="0" width="952" height="802" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="20" y="28" class="title">NemoChonk Nano — Layer-by-Layer Domain Localization</text>
+  <text x="20" y="46" class="subtitle">Cell = specialist experts (P(d|e,l) >= 0.50) count / % of domain routing traffic (equal domain prior). FULL = full_attention MoE layer.</text>
+  <text x="54" y="74" class="colhdr">Layer / Attn</text>
+  <text x="164.0" y="74" class="colhdr">ja (JP)</text>
+  <text x="268.0" y="74" class="colhdr">code</text>
+  <text x="372.0" y="74" class="colhdr">en_math</text>
+  <text x="476.0" y="74" class="colhdr">tools_rsn</text>
+  <text x="580.0" y="74" class="colhdr">zh_multi</text>
+  <text x="732.5" y="74" class="colhdr">Domain Sep (JSD bits)</text>
+  <text x="880.5" y="74" class="colhdr">Universal Shared</text>
+  <rect x="12" y="84" width="928" height="24" fill="#eef2ff" opacity="0.55"/>
+  <text x="20" y="100" class="lyr">L03</text>
+  <rect x="54" y="88" width="42" height="16" rx="4" fill="#4f46e5"/>
+  <text x="75" y="99" class="badge-full">FULL</text>
+  <rect x="113" y="85" width="102" height="22" rx="3" fill="#f0f6fd"/>
+  <text x="164.0" y="100" class="cell-txt" fill="#0f172a">  4 /  5.5%</text>
+  <rect x="217" y="85" width="102" height="22" rx="3" fill="#edf4fd"/>
+  <text x="268.0" y="100" class="cell-txt" fill="#0f172a"> 17 /  8.4%</text>
+  <rect x="321" y="85" width="102" height="22" rx="3" fill="#f7fafc"/>
+  <text x="372.0" y="100" class="cell-txt" fill="#0f172a">  1 /  0.4%</text>
+  <rect x="425" y="85" width="102" height="22" rx="3" fill="#f6f9fc"/>
+  <text x="476.0" y="100" class="cell-txt" fill="#0f172a">  5 /  1.5%</text>
+  <rect x="529" y="85" width="102" height="22" rx="3" fill="#f7f9fc"/>
+  <text x="580.0" y="100" class="cell-txt" fill="#0f172a">  1 /  0.7%</text>
+  <rect x="650" y="89" width="15.0" height="14" rx="3" fill="#4f46e5"/>
+  <text x="670.0" y="100" class="bar-txt">0.17</text>
+  <rect x="833" y="89" width="56.0" height="14" rx="3" fill="#10b981"/>
+  <text x="893.0" y="100" class="bar-txt">346</text>
+  <text x="20" y="124" class="lyr">L04</text>
+  <rect x="54" y="112" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="123" class="badge-lin">LIN</text>
+  <rect x="113" y="109" width="102" height="22" rx="3" fill="#f5f8fc"/>
+  <text x="164.0" y="124" class="cell-txt" fill="#0f172a">  5 /  2.3%</text>
+  <rect x="217" y="109" width="102" height="22" rx="3" fill="#f3f7fc"/>
+  <text x="268.0" y="124" class="cell-txt" fill="#0f172a">  9 /  4.0%</text>
+  <rect x="321" y="109" width="102" height="22" rx="3" fill="#f6f9fc"/>
+  <text x="372.0" y="124" class="cell-txt" fill="#0f172a">  3 /  1.4%</text>
+  <rect x="425" y="109" width="102" height="22" rx="3" fill="#f8fafc"/>
+  <text x="476.0" y="124" class="cell-txt" fill="#0f172a">  1 /  0.1%</text>
+  <rect x="529" y="109" width="102" height="22" rx="3" fill="#f5f8fc"/>
+  <text x="580.0" y="124" class="cell-txt" fill="#0f172a">  4 /  2.1%</text>
+  <rect x="650" y="113" width="13.0" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="668.0" y="124" class="bar-txt">0.15</text>
+  <rect x="833" y="113" width="61.0" height="14" rx="3" fill="#10b981"/>
+  <text x="898.0" y="124" class="bar-txt">377</text>
+  <text x="20" y="148" class="lyr">L05</text>
+  <rect x="54" y="136" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="147" class="badge-lin">LIN</text>
+  <rect x="113" y="133" width="102" height="22" rx="3" fill="#edf4fd"/>
+  <text x="164.0" y="148" class="cell-txt" fill="#0f172a"> 11 /  8.1%</text>
+  <rect x="217" y="133" width="102" height="22" rx="3" fill="#edf4fd"/>
+  <text x="268.0" y="148" class="cell-txt" fill="#0f172a"> 15 /  8.2%</text>
+  <rect x="321" y="133" width="102" height="22" rx="3" fill="#f4f8fc"/>
+  <text x="372.0" y="148" class="cell-txt" fill="#0f172a">  5 /  3.0%</text>
+  <rect x="425" y="133" width="102" height="22" rx="3" fill="#f3f7fc"/>
+  <text x="476.0" y="148" class="cell-txt" fill="#0f172a">  3 /  3.6%</text>
+  <rect x="529" y="133" width="102" height="22" rx="3" fill="#f5f8fc"/>
+  <text x="580.0" y="148" class="cell-txt" fill="#0f172a">  4 /  2.1%</text>
+  <rect x="650" y="137" width="16.6" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="671.6" y="148" class="bar-txt">0.19</text>
+  <rect x="833" y="137" width="53.6" height="14" rx="3" fill="#10b981"/>
+  <text x="890.6" y="148" class="bar-txt">331</text>
+  <rect x="12" y="156" width="928" height="24" fill="#eef2ff" opacity="0.55"/>
+  <text x="20" y="172" class="lyr">L07</text>
+  <rect x="54" y="160" width="42" height="16" rx="4" fill="#4f46e5"/>
+  <text x="75" y="171" class="badge-full">FULL</text>
+  <rect x="113" y="157" width="102" height="22" rx="3" fill="#d3e6fe"/>
+  <text x="164.0" y="172" class="cell-txt" fill="#0f172a"> 11 / 23.8%</text>
+  <rect x="217" y="157" width="102" height="22" rx="3" fill="#c2ddfe"/>
+  <text x="268.0" y="172" class="cell-txt" fill="#0f172a"> 59 / 28.7%</text>
+  <rect x="321" y="157" width="102" height="22" rx="3" fill="#f6f9fc"/>
+  <text x="372.0" y="172" class="cell-txt" fill="#0f172a">  2 /  1.6%</text>
+  <rect x="425" y="157" width="102" height="22" rx="3" fill="#edf4fd"/>
+  <text x="476.0" y="172" class="cell-txt" fill="#0f172a"> 14 /  7.8%</text>
+  <rect x="529" y="157" width="102" height="22" rx="3" fill="#e9f2fd"/>
+  <text x="580.0" y="172" class="cell-txt" fill="#0f172a">  9 / 11.1%</text>
+  <rect x="650" y="161" width="31.8" height="14" rx="3" fill="#4f46e5"/>
+  <text x="686.8" y="172" class="bar-txt">0.37</text>
+  <rect x="833" y="161" width="37.4" height="14" rx="3" fill="#10b981"/>
+  <text x="874.4" y="172" class="bar-txt">231</text>
+  <text x="20" y="196" class="lyr">L08</text>
+  <rect x="54" y="184" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="195" class="badge-lin">LIN</text>
+  <rect x="113" y="181" width="102" height="22" rx="3" fill="#c8e0fe"/>
+  <text x="164.0" y="196" class="cell-txt" fill="#0f172a"> 15 / 26.9%</text>
+  <rect x="217" y="181" width="102" height="22" rx="3" fill="#cfe4fe"/>
+  <text x="268.0" y="196" class="cell-txt" fill="#0f172a"> 44 / 24.9%</text>
+  <rect x="321" y="181" width="102" height="22" rx="3" fill="#f2f7fc"/>
+  <text x="372.0" y="196" class="cell-txt" fill="#0f172a">  5 /  4.1%</text>
+  <rect x="425" y="181" width="102" height="22" rx="3" fill="#f5f9fc"/>
+  <text x="476.0" y="196" class="cell-txt" fill="#0f172a">  4 /  1.9%</text>
+  <rect x="529" y="181" width="102" height="22" rx="3" fill="#f0f5fd"/>
+  <text x="580.0" y="196" class="cell-txt" fill="#0f172a">  7 /  6.0%</text>
+  <rect x="650" y="185" width="29.2" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="684.2" y="196" class="bar-txt">0.34</text>
+  <rect x="833" y="185" width="43.5" height="14" rx="3" fill="#10b981"/>
+  <text x="880.5" y="196" class="bar-txt">269</text>
+  <text x="20" y="220" class="lyr">L09</text>
+  <rect x="54" y="208" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="219" class="badge-lin">LIN</text>
+  <rect x="113" y="205" width="102" height="22" rx="3" fill="#a0ccfd"/>
+  <text x="164.0" y="220" class="cell-txt" fill="#0f172a"> 16 / 38.7%</text>
+  <rect x="217" y="205" width="102" height="22" rx="3" fill="#96c6fd"/>
+  <text x="268.0" y="220" class="cell-txt" fill="#0f172a"> 76 / 41.6%</text>
+  <rect x="321" y="205" width="102" height="22" rx="3" fill="#e7f0fd"/>
+  <text x="372.0" y="220" class="cell-txt" fill="#0f172a"> 19 / 12.6%</text>
+  <rect x="425" y="205" width="102" height="22" rx="3" fill="#e8f1fd"/>
+  <text x="476.0" y="220" class="cell-txt" fill="#0f172a"> 20 / 11.8%</text>
+  <rect x="529" y="205" width="102" height="22" rx="3" fill="#c9e1fe"/>
+  <text x="580.0" y="220" class="cell-txt" fill="#0f172a"> 16 / 26.5%</text>
+  <rect x="650" y="209" width="49.7" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="704.7" y="220" class="bar-txt">0.58</text>
+  <rect x="833" y="209" width="25.7" height="14" rx="3" fill="#10b981"/>
+  <text x="862.7" y="220" class="bar-txt">159</text>
+  <text x="20" y="244" class="lyr">L10</text>
+  <rect x="54" y="232" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="243" class="badge-lin">LIN</text>
+  <rect x="113" y="229" width="102" height="22" rx="3" fill="#deecfe"/>
+  <text x="164.0" y="244" class="cell-txt" fill="#0f172a"> 17 / 19.1%</text>
+  <rect x="217" y="229" width="102" height="22" rx="3" fill="#4b8ef7"/>
+  <text x="268.0" y="244" class="cell-txt" fill="#ffffff">102 / 59.9%</text>
+  <rect x="321" y="229" width="102" height="22" rx="3" fill="#f0f6fd"/>
+  <text x="372.0" y="244" class="cell-txt" fill="#0f172a">  7 /  6.0%</text>
+  <rect x="425" y="229" width="102" height="22" rx="3" fill="#d5e7fe"/>
+  <text x="476.0" y="244" class="cell-txt" fill="#0f172a"> 48 / 23.1%</text>
+  <rect x="529" y="229" width="102" height="22" rx="3" fill="#ddebfe"/>
+  <text x="580.0" y="244" class="cell-txt" fill="#0f172a"> 26 / 20.1%</text>
+  <rect x="650" y="233" width="53.1" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="708.1" y="244" class="bar-txt">0.62</text>
+  <rect x="833" y="233" width="21.5" height="14" rx="3" fill="#10b981"/>
+  <text x="858.5" y="244" class="bar-txt">133</text>
+  <rect x="12" y="252" width="928" height="24" fill="#eef2ff" opacity="0.55"/>
+  <text x="20" y="268" class="lyr">L12</text>
+  <rect x="54" y="256" width="42" height="16" rx="4" fill="#4f46e5"/>
+  <text x="75" y="267" class="badge-full">FULL</text>
+  <rect x="113" y="253" width="102" height="22" rx="3" fill="#bedbfe"/>
+  <text x="164.0" y="268" class="cell-txt" fill="#0f172a"> 16 / 29.7%</text>
+  <rect x="217" y="253" width="102" height="22" rx="3" fill="#2f64c9"/>
+  <text x="268.0" y="268" class="cell-txt" fill="#ffffff">106 / 72.7%</text>
+  <rect x="321" y="253" width="102" height="22" rx="3" fill="#eef5fd"/>
+  <text x="372.0" y="268" class="cell-txt" fill="#0f172a"> 15 /  7.1%</text>
+  <rect x="425" y="253" width="102" height="22" rx="3" fill="#a3cdfd"/>
+  <text x="476.0" y="268" class="cell-txt" fill="#0f172a"> 63 / 37.6%</text>
+  <rect x="529" y="253" width="102" height="22" rx="3" fill="#dcebfe"/>
+  <text x="580.0" y="268" class="cell-txt" fill="#0f172a"> 20 / 20.6%</text>
+  <rect x="650" y="257" width="70.4" height="14" rx="3" fill="#4f46e5"/>
+  <text x="725.4" y="268" class="bar-txt">0.82</text>
+  <rect x="833" y="257" width="9.2" height="14" rx="3" fill="#10b981"/>
+  <text x="846.2" y="268" class="bar-txt">57</text>
+  <text x="20" y="292" class="lyr">L13</text>
+  <rect x="54" y="280" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="291" class="badge-lin">LIN</text>
+  <rect x="113" y="277" width="102" height="22" rx="3" fill="#a9d0fd"/>
+  <text x="164.0" y="292" class="cell-txt" fill="#0f172a"> 15 / 36.0%</text>
+  <rect x="217" y="277" width="102" height="22" rx="3" fill="#4d90f7"/>
+  <text x="268.0" y="292" class="cell-txt" fill="#ffffff"> 93 / 59.3%</text>
+  <rect x="321" y="277" width="102" height="22" rx="3" fill="#e7f1fd"/>
+  <text x="372.0" y="292" class="cell-txt" fill="#0f172a"> 17 / 12.1%</text>
+  <rect x="425" y="277" width="102" height="22" rx="3" fill="#dbeafe"/>
+  <text x="476.0" y="292" class="cell-txt" fill="#0f172a"> 41 / 21.0%</text>
+  <rect x="529" y="277" width="102" height="22" rx="3" fill="#cbe2fe"/>
+  <text x="580.0" y="292" class="cell-txt" fill="#0f172a"> 22 / 26.0%</text>
+  <rect x="650" y="281" width="61.6" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="716.6" y="292" class="bar-txt">0.72</text>
+  <rect x="833" y="281" width="16.8" height="14" rx="3" fill="#10b981"/>
+  <text x="853.8" y="292" class="bar-txt">104</text>
+  <text x="20" y="316" class="lyr">L14</text>
+  <rect x="54" y="304" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="315" class="badge-lin">LIN</text>
+  <rect x="113" y="301" width="102" height="22" rx="3" fill="#b0d4fd"/>
+  <text x="164.0" y="316" class="cell-txt" fill="#0f172a"> 31 / 34.0%</text>
+  <rect x="217" y="301" width="102" height="22" rx="3" fill="#2e61c4"/>
+  <text x="268.0" y="316" class="cell-txt" fill="#ffffff">122 / 73.5%</text>
+  <rect x="321" y="301" width="102" height="22" rx="3" fill="#e3effd"/>
+  <text x="372.0" y="316" class="cell-txt" fill="#0f172a"> 22 / 15.2%</text>
+  <rect x="425" y="301" width="102" height="22" rx="3" fill="#99c8fd"/>
+  <text x="476.0" y="316" class="cell-txt" fill="#0f172a"> 69 / 40.6%</text>
+  <rect x="529" y="301" width="102" height="22" rx="3" fill="#bfdbfe"/>
+  <text x="580.0" y="316" class="cell-txt" fill="#0f172a"> 24 / 29.7%</text>
+  <rect x="650" y="305" width="73.1" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="728.1" y="316" class="bar-txt">0.85</text>
+  <rect x="833" y="305" width="7.0" height="14" rx="3" fill="#10b981"/>
+  <text x="844.0" y="316" class="bar-txt">43</text>
+  <text x="20" y="340" class="lyr">L15</text>
+  <rect x="54" y="328" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="339" class="badge-lin">LIN</text>
+  <rect x="113" y="325" width="102" height="22" rx="3" fill="#dfecfe"/>
+  <text x="164.0" y="340" class="cell-txt" fill="#0f172a"> 21 / 18.5%</text>
+  <rect x="217" y="325" width="102" height="22" rx="3" fill="#254ca5"/>
+  <text x="268.0" y="340" class="cell-txt" fill="#ffffff">125 / 79.6%</text>
+  <rect x="321" y="325" width="102" height="22" rx="3" fill="#f1f6fc"/>
+  <text x="372.0" y="340" class="cell-txt" fill="#0f172a"> 17 /  5.0%</text>
+  <rect x="425" y="325" width="102" height="22" rx="3" fill="#a1ccfd"/>
+  <text x="476.0" y="340" class="cell-txt" fill="#0f172a"> 65 / 38.4%</text>
+  <rect x="529" y="325" width="102" height="22" rx="3" fill="#aad1fd"/>
+  <text x="580.0" y="340" class="cell-txt" fill="#0f172a"> 24 / 35.9%</text>
+  <rect x="650" y="329" width="73.0" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="728.0" y="340" class="bar-txt">0.85</text>
+  <rect x="833" y="329" width="7.8" height="14" rx="3" fill="#10b981"/>
+  <text x="844.8" y="340" class="bar-txt">48</text>
+  <rect x="12" y="348" width="928" height="24" fill="#eef2ff" opacity="0.55"/>
+  <text x="20" y="364" class="lyr">L17</text>
+  <rect x="54" y="352" width="42" height="16" rx="4" fill="#4f46e5"/>
+  <text x="75" y="363" class="badge-full">FULL</text>
+  <rect x="113" y="349" width="102" height="22" rx="3" fill="#cbe2fe"/>
+  <text x="164.0" y="364" class="cell-txt" fill="#0f172a"> 22 / 25.8%</text>
+  <rect x="217" y="349" width="102" height="22" rx="3" fill="#264faa"/>
+  <text x="268.0" y="364" class="cell-txt" fill="#ffffff">120 / 78.8%</text>
+  <rect x="321" y="349" width="102" height="22" rx="3" fill="#e9f2fd"/>
+  <text x="372.0" y="364" class="cell-txt" fill="#0f172a"> 20 / 11.1%</text>
+  <rect x="425" y="349" width="102" height="22" rx="3" fill="#8ec1fd"/>
+  <text x="476.0" y="364" class="cell-txt" fill="#0f172a"> 63 / 43.7%</text>
+  <rect x="529" y="349" width="102" height="22" rx="3" fill="#b9d8fe"/>
+  <text x="580.0" y="364" class="cell-txt" fill="#0f172a"> 26 / 31.3%</text>
+  <rect x="650" y="353" width="76.3" height="14" rx="3" fill="#4f46e5"/>
+  <text x="731.3" y="364" class="bar-txt">0.89</text>
+  <rect x="833" y="353" width="6.3" height="14" rx="3" fill="#10b981"/>
+  <text x="843.3" y="364" class="bar-txt">39</text>
+  <text x="20" y="388" class="lyr">L18</text>
+  <rect x="54" y="376" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="387" class="badge-lin">LIN</text>
+  <rect x="113" y="373" width="102" height="22" rx="3" fill="#e5f0fd"/>
+  <text x="164.0" y="388" class="cell-txt" fill="#0f172a"> 13 / 13.9%</text>
+  <rect x="217" y="373" width="102" height="22" rx="3" fill="#3067cd"/>
+  <text x="268.0" y="388" class="cell-txt" fill="#ffffff">116 / 71.8%</text>
+  <rect x="321" y="373" width="102" height="22" rx="3" fill="#ecf4fd"/>
+  <text x="372.0" y="388" class="cell-txt" fill="#0f172a"> 17 /  8.5%</text>
+  <rect x="425" y="373" width="102" height="22" rx="3" fill="#8bbffc"/>
+  <text x="476.0" y="388" class="cell-txt" fill="#0f172a"> 57 / 44.3%</text>
+  <rect x="529" y="373" width="102" height="22" rx="3" fill="#e5effd"/>
+  <text x="580.0" y="388" class="cell-txt" fill="#0f172a"> 18 / 14.1%</text>
+  <rect x="650" y="377" width="67.9" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="722.9" y="388" class="bar-txt">0.79</text>
+  <rect x="833" y="377" width="11.0" height="14" rx="3" fill="#10b981"/>
+  <text x="848.0" y="388" class="bar-txt">68</text>
+  <text x="20" y="412" class="lyr">L19</text>
+  <rect x="54" y="400" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="411" class="badge-lin">LIN</text>
+  <rect x="113" y="397" width="102" height="22" rx="3" fill="#d2e5fe"/>
+  <text x="164.0" y="412" class="cell-txt" fill="#0f172a"> 19 / 23.9%</text>
+  <rect x="217" y="397" width="102" height="22" rx="3" fill="#2854b1"/>
+  <text x="268.0" y="412" class="cell-txt" fill="#ffffff">126 / 77.4%</text>
+  <rect x="321" y="397" width="102" height="22" rx="3" fill="#e8f1fd"/>
+  <text x="372.0" y="412" class="cell-txt" fill="#0f172a"> 20 / 11.6%</text>
+  <rect x="425" y="397" width="102" height="22" rx="3" fill="#a9d0fd"/>
+  <text x="476.0" y="412" class="cell-txt" fill="#0f172a"> 53 / 35.9%</text>
+  <rect x="529" y="397" width="102" height="22" rx="3" fill="#bbd9fe"/>
+  <text x="580.0" y="412" class="cell-txt" fill="#0f172a"> 31 / 30.7%</text>
+  <rect x="650" y="401" width="75.1" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="730.1" y="412" class="bar-txt">0.87</text>
+  <rect x="833" y="401" width="5.3" height="14" rx="3" fill="#10b981"/>
+  <text x="842.3" y="412" class="bar-txt">33</text>
+  <text x="20" y="436" class="lyr">L20</text>
+  <rect x="54" y="424" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="435" class="badge-lin">LIN</text>
+  <rect x="113" y="421" width="102" height="22" rx="3" fill="#dbeafe"/>
+  <text x="164.0" y="436" class="cell-txt" fill="#0f172a">  7 / 20.9%</text>
+  <rect x="217" y="421" width="102" height="22" rx="3" fill="#387bec"/>
+  <text x="268.0" y="436" class="cell-txt" fill="#ffffff">110 / 65.8%</text>
+  <rect x="321" y="421" width="102" height="22" rx="3" fill="#eef4fd"/>
+  <text x="372.0" y="436" class="cell-txt" fill="#0f172a"> 14 /  7.6%</text>
+  <rect x="425" y="421" width="102" height="22" rx="3" fill="#89bdfc"/>
+  <text x="476.0" y="436" class="cell-txt" fill="#0f172a"> 69 / 45.0%</text>
+  <rect x="529" y="421" width="102" height="22" rx="3" fill="#eaf2fd"/>
+  <text x="580.0" y="436" class="cell-txt" fill="#0f172a"> 14 / 10.3%</text>
+  <rect x="650" y="425" width="64.7" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="719.7" y="436" class="bar-txt">0.75</text>
+  <rect x="833" y="425" width="12.6" height="14" rx="3" fill="#10b981"/>
+  <text x="849.6" y="436" class="bar-txt">78</text>
+  <rect x="12" y="444" width="928" height="24" fill="#eef2ff" opacity="0.55"/>
+  <text x="20" y="460" class="lyr">L22</text>
+  <rect x="54" y="448" width="42" height="16" rx="4" fill="#4f46e5"/>
+  <text x="75" y="459" class="badge-full">FULL</text>
+  <rect x="113" y="445" width="102" height="22" rx="3" fill="#b7d8fe"/>
+  <text x="164.0" y="460" class="cell-txt" fill="#0f172a"> 47 / 31.8%</text>
+  <rect x="217" y="445" width="102" height="22" rx="3" fill="#204092"/>
+  <text x="268.0" y="460" class="cell-txt" fill="#ffffff">125 / 83.4%</text>
+  <rect x="321" y="445" width="102" height="22" rx="3" fill="#e1edfe"/>
+  <text x="372.0" y="460" class="cell-txt" fill="#0f172a"> 20 / 17.0%</text>
+  <rect x="425" y="445" width="102" height="22" rx="3" fill="#5e9cf9"/>
+  <text x="476.0" y="460" class="cell-txt" fill="#0f172a"> 84 / 55.4%</text>
+  <rect x="529" y="445" width="102" height="22" rx="3" fill="#b8d8fe"/>
+  <text x="580.0" y="460" class="cell-txt" fill="#0f172a"> 30 / 31.6%</text>
+  <rect x="650" y="449" width="88.9" height="14" rx="3" fill="#4f46e5"/>
+  <text x="743.9" y="460" class="bar-txt">1.03</text>
+  <rect x="833" y="449" width="1.6" height="14" rx="3" fill="#10b981"/>
+  <text x="838.6" y="460" class="bar-txt">10</text>
+  <text x="20" y="484" class="lyr">L23</text>
+  <rect x="54" y="472" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="483" class="badge-lin">LIN</text>
+  <rect x="113" y="469" width="102" height="22" rx="3" fill="#b2d5fd"/>
+  <text x="164.0" y="484" class="cell-txt" fill="#0f172a"> 12 / 33.5%</text>
+  <rect x="217" y="469" width="102" height="22" rx="3" fill="#336fd9"/>
+  <text x="268.0" y="484" class="cell-txt" fill="#ffffff">111 / 69.4%</text>
+  <rect x="321" y="469" width="102" height="22" rx="3" fill="#e5f0fd"/>
+  <text x="372.0" y="484" class="cell-txt" fill="#0f172a"> 21 / 13.7%</text>
+  <rect x="425" y="469" width="102" height="22" rx="3" fill="#a3cdfd"/>
+  <text x="476.0" y="484" class="cell-txt" fill="#0f172a"> 68 / 37.7%</text>
+  <rect x="529" y="469" width="102" height="22" rx="3" fill="#c6dffe"/>
+  <text x="580.0" y="484" class="cell-txt" fill="#0f172a"> 31 / 27.4%</text>
+  <rect x="650" y="473" width="72.4" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="727.4" y="484" class="bar-txt">0.84</text>
+  <rect x="833" y="473" width="8.6" height="14" rx="3" fill="#10b981"/>
+  <text x="845.6" y="484" class="bar-txt">53</text>
+  <text x="20" y="508" class="lyr">L24</text>
+  <rect x="54" y="496" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="507" class="badge-lin">LIN</text>
+  <rect x="113" y="493" width="102" height="22" rx="3" fill="#bbdafe"/>
+  <text x="164.0" y="508" class="cell-txt" fill="#0f172a"> 25 / 30.6%</text>
+  <rect x="217" y="493" width="102" height="22" rx="3" fill="#2449a0"/>
+  <text x="268.0" y="508" class="cell-txt" fill="#ffffff">132 / 80.7%</text>
+  <rect x="321" y="493" width="102" height="22" rx="3" fill="#e1edfe"/>
+  <text x="372.0" y="508" class="cell-txt" fill="#0f172a"> 26 / 16.7%</text>
+  <rect x="425" y="493" width="102" height="22" rx="3" fill="#99c8fd"/>
+  <text x="476.0" y="508" class="cell-txt" fill="#0f172a"> 80 / 40.6%</text>
+  <rect x="529" y="493" width="102" height="22" rx="3" fill="#8cc0fc"/>
+  <text x="580.0" y="508" class="cell-txt" fill="#0f172a"> 33 / 44.2%</text>
+  <rect x="650" y="497" width="81.4" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="736.4" y="508" class="bar-txt">0.95</text>
+  <rect x="833" y="497" width="2.6" height="14" rx="3" fill="#10b981"/>
+  <text x="839.6" y="508" class="bar-txt">16</text>
+  <text x="20" y="532" class="lyr">L25</text>
+  <rect x="54" y="520" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="531" class="badge-lin">LIN</text>
+  <rect x="113" y="517" width="102" height="22" rx="3" fill="#73acfa"/>
+  <text x="164.0" y="532" class="cell-txt" fill="#0f172a"> 21 / 50.3%</text>
+  <rect x="217" y="517" width="102" height="22" rx="3" fill="#3676e4"/>
+  <text x="268.0" y="532" class="cell-txt" fill="#ffffff">109 / 67.3%</text>
+  <rect x="321" y="517" width="102" height="22" rx="3" fill="#e1edfe"/>
+  <text x="372.0" y="532" class="cell-txt" fill="#0f172a"> 34 / 17.0%</text>
+  <rect x="425" y="517" width="102" height="22" rx="3" fill="#a5cefd"/>
+  <text x="476.0" y="532" class="cell-txt" fill="#0f172a"> 56 / 37.2%</text>
+  <rect x="529" y="517" width="102" height="22" rx="3" fill="#d7e8fe"/>
+  <text x="580.0" y="532" class="cell-txt" fill="#0f172a"> 19 / 22.6%</text>
+  <rect x="650" y="521" width="74.6" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="729.6" y="532" class="bar-txt">0.87</text>
+  <rect x="833" y="521" width="9.4" height="14" rx="3" fill="#10b981"/>
+  <text x="846.4" y="532" class="bar-txt">58</text>
+  <rect x="12" y="540" width="928" height="24" fill="#eef2ff" opacity="0.55"/>
+  <text x="20" y="556" class="lyr">L27</text>
+  <rect x="54" y="544" width="42" height="16" rx="4" fill="#4f46e5"/>
+  <text x="75" y="555" class="badge-full">FULL</text>
+  <rect x="113" y="541" width="102" height="22" rx="3" fill="#2e61c5"/>
+  <text x="164.0" y="556" class="cell-txt" fill="#ffffff"> 17 / 73.4%</text>
+  <rect x="217" y="541" width="102" height="22" rx="3" fill="#387aea"/>
+  <text x="268.0" y="556" class="cell-txt" fill="#ffffff">105 / 66.1%</text>
+  <rect x="321" y="541" width="102" height="22" rx="3" fill="#a1ccfd"/>
+  <text x="372.0" y="556" class="cell-txt" fill="#0f172a"> 63 / 38.4%</text>
+  <rect x="425" y="541" width="102" height="22" rx="3" fill="#8bbffc"/>
+  <text x="476.0" y="556" class="cell-txt" fill="#0f172a"> 60 / 44.3%</text>
+  <rect x="529" y="541" width="102" height="22" rx="3" fill="#8dc1fd"/>
+  <text x="580.0" y="556" class="cell-txt" fill="#0f172a"> 29 / 43.9%</text>
+  <rect x="650" y="545" width="94.7" height="14" rx="3" fill="#4f46e5"/>
+  <text x="749.7" y="556" class="bar-txt">1.10</text>
+  <rect x="833" y="545" width="4.9" height="14" rx="3" fill="#10b981"/>
+  <text x="841.9" y="556" class="bar-txt">30</text>
+  <text x="20" y="580" class="lyr">L28</text>
+  <rect x="54" y="568" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="579" class="badge-lin">LIN</text>
+  <rect x="113" y="565" width="102" height="22" rx="3" fill="#4589f7"/>
+  <text x="164.0" y="580" class="cell-txt" fill="#ffffff"> 15 / 61.4%</text>
+  <rect x="217" y="565" width="102" height="22" rx="3" fill="#3066cb"/>
+  <text x="268.0" y="580" class="cell-txt" fill="#ffffff">110 / 72.1%</text>
+  <rect x="321" y="565" width="102" height="22" rx="3" fill="#cce2fe"/>
+  <text x="372.0" y="580" class="cell-txt" fill="#0f172a"> 41 / 25.6%</text>
+  <rect x="425" y="565" width="102" height="22" rx="3" fill="#99c8fd"/>
+  <text x="476.0" y="580" class="cell-txt" fill="#0f172a"> 83 / 40.7%</text>
+  <rect x="529" y="565" width="102" height="22" rx="3" fill="#90c2fd"/>
+  <text x="580.0" y="580" class="cell-txt" fill="#0f172a"> 35 / 43.3%</text>
+  <rect x="650" y="569" width="90.1" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="745.1" y="580" class="bar-txt">1.05</text>
+  <rect x="833" y="569" width="4.5" height="14" rx="3" fill="#10b981"/>
+  <text x="841.5" y="580" class="bar-txt">28</text>
+  <text x="20" y="604" class="lyr">L29</text>
+  <rect x="54" y="592" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="603" class="badge-lin">LIN</text>
+  <rect x="113" y="589" width="102" height="22" rx="3" fill="#6ea9fa"/>
+  <text x="164.0" y="604" class="cell-txt" fill="#0f172a"> 36 / 51.3%</text>
+  <rect x="217" y="589" width="102" height="22" rx="3" fill="#254ba4"/>
+  <text x="268.0" y="604" class="cell-txt" fill="#ffffff">108 / 79.9%</text>
+  <rect x="321" y="589" width="102" height="22" rx="3" fill="#cfe4fe"/>
+  <text x="372.0" y="604" class="cell-txt" fill="#0f172a"> 27 / 24.9%</text>
+  <rect x="425" y="589" width="102" height="22" rx="3" fill="#7bb2fb"/>
+  <text x="476.0" y="604" class="cell-txt" fill="#0f172a"> 97 / 48.4%</text>
+  <rect x="529" y="589" width="102" height="22" rx="3" fill="#8ec1fd"/>
+  <text x="580.0" y="604" class="cell-txt" fill="#0f172a"> 46 / 43.8%</text>
+  <rect x="650" y="593" width="89.8" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="744.8" y="604" class="bar-txt">1.04</text>
+  <rect x="833" y="593" width="2.6" height="14" rx="3" fill="#10b981"/>
+  <text x="839.6" y="604" class="bar-txt">16</text>
+  <text x="20" y="628" class="lyr">L30</text>
+  <rect x="54" y="616" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="627" class="badge-lin">LIN</text>
+  <rect x="113" y="613" width="102" height="22" rx="3" fill="#8cc0fc"/>
+  <text x="164.0" y="628" class="cell-txt" fill="#0f172a"> 30 / 44.1%</text>
+  <rect x="217" y="613" width="102" height="22" rx="3" fill="#2d5ec1"/>
+  <text x="268.0" y="628" class="cell-txt" fill="#ffffff">103 / 74.2%</text>
+  <rect x="321" y="613" width="102" height="22" rx="3" fill="#d7e8fe"/>
+  <text x="372.0" y="628" class="cell-txt" fill="#0f172a"> 30 / 22.4%</text>
+  <rect x="425" y="613" width="102" height="22" rx="3" fill="#7cb3fb"/>
+  <text x="476.0" y="628" class="cell-txt" fill="#0f172a">101 / 48.2%</text>
+  <rect x="529" y="613" width="102" height="22" rx="3" fill="#90c3fd"/>
+  <text x="580.0" y="628" class="cell-txt" fill="#0f172a"> 43 / 43.3%</text>
+  <rect x="650" y="617" width="86.1" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="741.1" y="628" class="bar-txt">1.00</text>
+  <rect x="833" y="617" width="2.9" height="14" rx="3" fill="#10b981"/>
+  <text x="839.9" y="628" class="bar-txt">18</text>
+  <rect x="12" y="636" width="928" height="24" fill="#eef2ff" opacity="0.55"/>
+  <text x="20" y="652" class="lyr">L32</text>
+  <rect x="54" y="640" width="42" height="16" rx="4" fill="#4f46e5"/>
+  <text x="75" y="651" class="badge-full">FULL</text>
+  <rect x="113" y="637" width="102" height="22" rx="3" fill="#5e9df9"/>
+  <text x="164.0" y="652" class="cell-txt" fill="#0f172a"> 22 / 55.2%</text>
+  <rect x="217" y="637" width="102" height="22" rx="3" fill="#254da6"/>
+  <text x="268.0" y="652" class="cell-txt" fill="#ffffff">102 / 79.5%</text>
+  <rect x="321" y="637" width="102" height="22" rx="3" fill="#cde3fe"/>
+  <text x="372.0" y="652" class="cell-txt" fill="#0f172a"> 43 / 25.3%</text>
+  <rect x="425" y="637" width="102" height="22" rx="3" fill="#8dc1fd"/>
+  <text x="476.0" y="652" class="cell-txt" fill="#0f172a"> 96 / 43.9%</text>
+  <rect x="529" y="637" width="102" height="22" rx="3" fill="#80b6fb"/>
+  <text x="580.0" y="652" class="cell-txt" fill="#0f172a"> 43 / 47.2%</text>
+  <rect x="650" y="641" width="94.4" height="14" rx="3" fill="#4f46e5"/>
+  <text x="749.4" y="652" class="bar-txt">1.10</text>
+  <rect x="833" y="641" width="4.4" height="14" rx="3" fill="#10b981"/>
+  <text x="841.4" y="652" class="bar-txt">27</text>
+  <text x="20" y="676" class="lyr">L33</text>
+  <rect x="54" y="664" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="675" class="badge-lin">LIN</text>
+  <rect x="113" y="661" width="102" height="22" rx="3" fill="#5495f8"/>
+  <text x="164.0" y="676" class="cell-txt" fill="#ffffff"> 18 / 57.7%</text>
+  <rect x="217" y="661" width="102" height="22" rx="3" fill="#23469b"/>
+  <text x="268.0" y="676" class="cell-txt" fill="#ffffff">103 / 81.6%</text>
+  <rect x="321" y="661" width="102" height="22" rx="3" fill="#bad9fe"/>
+  <text x="372.0" y="676" class="cell-txt" fill="#0f172a"> 47 / 31.0%</text>
+  <rect x="425" y="661" width="102" height="22" rx="3" fill="#8fc2fd"/>
+  <text x="476.0" y="676" class="cell-txt" fill="#0f172a"> 89 / 43.5%</text>
+  <rect x="529" y="661" width="102" height="22" rx="3" fill="#84b9fc"/>
+  <text x="580.0" y="676" class="cell-txt" fill="#0f172a"> 34 / 46.2%</text>
+  <rect x="650" y="665" width="98.8" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="753.8" y="676" class="bar-txt">1.15</text>
+  <rect x="833" y="665" width="5.3" height="14" rx="3" fill="#10b981"/>
+  <text x="842.3" y="676" class="bar-txt">33</text>
+  <text x="20" y="700" class="lyr">L34</text>
+  <rect x="54" y="688" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="699" class="badge-lin">LIN</text>
+  <rect x="113" y="685" width="102" height="22" rx="3" fill="#203f92"/>
+  <text x="164.0" y="700" class="cell-txt" fill="#ffffff"> 19 / 83.4%</text>
+  <rect x="217" y="685" width="102" height="22" rx="3" fill="#2d60c2"/>
+  <text x="268.0" y="700" class="cell-txt" fill="#ffffff"> 97 / 73.9%</text>
+  <rect x="321" y="685" width="102" height="22" rx="3" fill="#4b8ef7"/>
+  <text x="372.0" y="700" class="cell-txt" fill="#ffffff"> 83 / 59.9%</text>
+  <rect x="425" y="685" width="102" height="22" rx="3" fill="#5b9af9"/>
+  <text x="476.0" y="700" class="cell-txt" fill="#0f172a">113 / 56.0%</text>
+  <rect x="529" y="685" width="102" height="22" rx="3" fill="#4e91f8"/>
+  <text x="580.0" y="700" class="cell-txt" fill="#ffffff"> 31 / 59.1%</text>
+  <rect x="650" y="689" width="115.0" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="770.0" y="700" class="bar-txt">1.34</text>
+  <rect x="833" y="689" width="3.9" height="14" rx="3" fill="#10b981"/>
+  <text x="840.9" y="700" class="bar-txt">24</text>
+  <rect x="12" y="708" width="928" height="24" fill="#eef2ff" opacity="0.55"/>
+  <text x="20" y="724" class="lyr">L36</text>
+  <rect x="54" y="712" width="42" height="16" rx="4" fill="#4f46e5"/>
+  <text x="75" y="723" class="badge-full">FULL</text>
+  <rect x="113" y="709" width="102" height="22" rx="3" fill="#2f64c9"/>
+  <text x="164.0" y="724" class="cell-txt" fill="#ffffff"> 14 / 72.5%</text>
+  <rect x="217" y="709" width="102" height="22" rx="3" fill="#2d5ec0"/>
+  <text x="268.0" y="724" class="cell-txt" fill="#ffffff">110 / 74.3%</text>
+  <rect x="321" y="709" width="102" height="22" rx="3" fill="#5a99f8"/>
+  <text x="372.0" y="724" class="cell-txt" fill="#ffffff"> 89 / 56.3%</text>
+  <rect x="425" y="709" width="102" height="22" rx="3" fill="#99c8fd"/>
+  <text x="476.0" y="724" class="cell-txt" fill="#0f172a"> 95 / 40.6%</text>
+  <rect x="529" y="709" width="102" height="22" rx="3" fill="#3778e7"/>
+  <text x="580.0" y="724" class="cell-txt" fill="#ffffff"> 28 / 66.8%</text>
+  <rect x="650" y="713" width="111.6" height="14" rx="3" fill="#4f46e5"/>
+  <text x="766.6" y="724" class="bar-txt">1.30</text>
+  <rect x="833" y="713" width="4.5" height="14" rx="3" fill="#10b981"/>
+  <text x="841.5" y="724" class="bar-txt">28</text>
+  <text x="20" y="748" class="lyr">L37</text>
+  <rect x="54" y="736" width="42" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+  <text x="75" y="747" class="badge-lin">LIN</text>
+  <rect x="113" y="733" width="102" height="22" rx="3" fill="#1e3a8a"/>
+  <text x="164.0" y="748" class="cell-txt" fill="#ffffff"> 15 / 85.1%</text>
+  <rect x="217" y="733" width="102" height="22" rx="3" fill="#3c83f6"/>
+  <text x="268.0" y="748" class="cell-txt" fill="#ffffff">114 / 63.6%</text>
+  <rect x="321" y="733" width="102" height="22" rx="3" fill="#5b9af9"/>
+  <text x="372.0" y="748" class="cell-txt" fill="#0f172a"> 88 / 56.1%</text>
+  <rect x="425" y="733" width="102" height="22" rx="3" fill="#97c7fd"/>
+  <text x="476.0" y="748" class="cell-txt" fill="#0f172a"> 84 / 41.3%</text>
+  <rect x="529" y="733" width="102" height="22" rx="3" fill="#8dc0fd"/>
+  <text x="580.0" y="748" class="cell-txt" fill="#0f172a"> 23 / 44.0%</text>
+  <rect x="650" y="737" width="103.7" height="14" rx="3" fill="#0ea5e9"/>
+  <text x="758.7" y="748" class="bar-txt">1.20</text>
+  <rect x="833" y="737" width="2.8" height="14" rx="3" fill="#10b981"/>
+  <text x="839.8" y="748" class="bar-txt">17</text>
+  <text x="20" y="780" class="foot">Legend: Specialist share 0% -&gt; 85%+ | Blue/Indigo JSD bar = 5-domain separation (max log2(5)=2.32 bits) | Green bar = experts with >=8% share in ALL domains.</text>
+</svg>
