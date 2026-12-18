@@ -180,12 +180,13 @@ python overnight.py evaluate --model-dir "$MODEL_DIR" --work-dir "$WORK_DIR" --r
   - **`K=448` (-5.58 GiB)**: 自然 4 分野（`ja/code/en_math/zh_multi`）最良は **`reap_only_layerwise` (`KL 0.06938`)**、`tools_official`（公式 `mistral_common` v15 形式）最良は **`hybrid_freq_layerwise` (`1.07625`, 旧簡易テンプレート `tools_legacy` は `1.41180`)**。`composite_gram` (`0.08005`) は `composite_no_gram` (`0.08400`) を上回り、`boundary_refined_k448` も未見データで汎化改善（Off-5 KL `0.32284 → 0.31587`）。無重み RAZOR RMS 単体は `0.14555`（2 倍悪化）。
   - **`K=416` (-8.37 GiB)**: **`composite_gram_layerwise` が自然 4 分野最良（`KL 0.11939`, `Freq` 比 `-9.4%`）**。
   - **`K=384` (-11.16 GiB, 25% 剪定)**: **`composite_gram_layerwise` が自然 4 分野最良（`KL 0.17890`, `Freq` 比 `-8.4%`, `REAP` 比 `-9.6%`）** — 高削減率ほど HOPE 符号付き Gram 相互作用の優位が拡大。
-- **Stage C（公式 Mistral v15 実生成 128 問 = 32×4 分野、貪欲）**:
-  - `baseline_512`（無剪定）: **87.5% (112/128)** — `ja 87.5%`, `code 68.8%`, `en_math 93.8%`, `tools_official 100.0%/100.0%`（trunc `11.7%`）
-  - **`composite_gram_layerwise_k448`** (-5.58 GiB): **89.1% (114/128, `+1.6 pt`)** — `ja 90.6%`, `code 71.9%`, `en_math 93.8%`, **`tools_official 100.0%/100.0%`**, trunc `10.2%`
-  - **`hybrid_freq_layerwise_k448`** (-5.58 GiB): **89.1% (114/128, `+1.6 pt`)** — `ja 90.6%`, `code 71.9%`, `en_math 93.8%`, `tools_official 100.0%/100.0%`, trunc `11.7%`
-  - **`reap_only_layerwise_k448`** (-5.58 GiB): **88.3% (113/128, `+0.8 pt`)** — `ja 87.5%`, `code 71.9%`, `en_math 93.8%`, `tools_official 100.0%/100.0%`, trunc `10.2%`
-  - ※いずれも 4 分野すべて劣化 0 だが、`N=32`/分野では 1 問 = `3.125 pt` と 1 pt 非劣性マージンに対し検出力不足のため、統計判定は誠実に `INCONCLUSIVE_UNDERPOWERED` と明記。
+- **Stage C（公式 Mistral v15 実生成 128 問 = 32×4 分野、貪欲）＋ `max_new_tokens=1024` 追試（[`replication_1024_report.md`](analysis/p2_eval_v1/replication_1024_report.md)）**:
+  - 初回 `max_new_tokens=320` では 21 問で `[THINK]` 途中打ち切りが生じ、`baseline 87.5% → K=448 89.1%` の見かけの逆転が生じたため、`max_new_tokens=1024` で全打ち切り 21 問＋対照 11 問を追試（対照 11 問の再現一致 100%）。
+  - **打ち切り解消後の確定 128 問結果（見かけの性能向上は完全消失）**:
+    - `baseline_512`（無剪定）: **`96.9%` (124/128)** — `ja 93.8%`, `code 96.9%`, `en_math 96.9%`, `tools_official 100.0%`（trunc `0.8%`）
+    - **`hybrid_freq_layerwise_k448` / `composite_gram_layerwise_k448`** (-5.58 GiB): **`96.1%` (123/128, `-0.8 pt`, 0 勝 1 敗, 非打ち切り反転 `0 件`)**
+    - `reap_only_layerwise_k448` (-5.58 GiB): **`96.1%` (123/128, `-0.8 pt`, 1 勝 2 敗, 非打ち切り反転 `1 件`)**
+  - **高剪定域ストレス試験（最難 21 問＋対照 11 問、`max_new_tokens=1024`）**: 対照 11 問は `K=384`（25% 剪定）まで全構成 `100%` を維持する一方、長思考 21 問では剪定が深まるほど **`[THINK]` 思考長の膨張・過思考打ち切り** が支配的劣化要因となることを確認（平均長 `316.7 → 337.9 (K=448) → 404.4 (K=416) → 491.2 (K=384)`、打ち切り率 `3.1% → 6.2% → 18.8%`）。※`N=32`/分野は 1 pt 非劣性認証には検出力不足のため `INCONCLUSIVE_UNDERPOWERED` と明記。
 - **Stage D（非破壊インメモリ物理圧縮実測 `K=448`, 1,792 枠削除）**:
   - **実測 GPU VRAM**: `54.08 GiB → 48.492 GiB`（**実測削減 `-5.588 GiB`** vs 重み見積 `-5.578 GiB`）、**マスク推論 vs 物理圧縮の最大ロジット差 `0.000000e+00`（完全ビット一致）**
   - **実測速度（`top-10` 固定）**: Prefill `810.8 → 831.1 tok/s`（`+2.5%`）、Decode `21.11 → 21.73 tok/s`（`+2.9%`）。
