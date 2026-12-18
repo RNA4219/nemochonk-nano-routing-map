@@ -4,7 +4,12 @@ __pycache__/
 *.npy
 *.npz
 *.safetensors
+*.log
 .DS_Store
 run_*/
+/overnight_*/
 corpus/
+sets/
+stats/
+progress.jsonl
 .venv/

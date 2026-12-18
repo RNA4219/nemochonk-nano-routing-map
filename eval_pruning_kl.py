@@ -140,62 +140,10 @@ class PrunableML5Runner(MistralLarge5NanoRunner):
         self,
         blk: BlockWeights,
         shortcut_in: torch.Tensor,
+        keep_mask: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, torch.Tensor]:
-        orig_shape = shortcut_in.shape
-        x_flat = shortcut_in.reshape(-1, orig_shape[-1])
-        n_tok = x_flat.shape[0]
-        t = blk.tensors
-
-        router_logits = F.linear(x_flat.float(), t["gate.weight"])
-        scores = torch.sigmoid(router_logits)
-        bias = t["router_biases"].float()
-        keys = router_logits + bias if self.router_bias_space == "logit" else scores + bias
-
-        # Apply physical expert pruning mask BEFORE top-10 selection!
-        if self.keep_mask is not None:
-            layer_keep = self.keep_mask[blk.moe_index]  # [512] bool
-            keys = keys.masked_fill(~layer_keep.unsqueeze(0), float("-inf"))
-
-        topk_ids = torch.topk(keys, k=self.top_k, dim=-1).indices
-        topk_weights = scores.gather(-1, topk_ids)
-        topk_weights = (topk_weights / topk_weights.sum(dim=-1, keepdim=True)) * self.routed_scale
-
-        routed_in = F.linear(x_flat, t["routed_expert_down_proj.weight"])
-        routed_accum = torch.zeros((n_tok, self.expert_latent_dim), dtype=torch.float32, device=self.device)
-
-        flat_eids = topk_ids.reshape(-1)
-        flat_weights = topk_weights.reshape(-1)
-        flat_tok_idx = torch.arange(n_tok, device=self.device).repeat_interleave(self.top_k)
-
-        order = torch.argsort(flat_eids, stable=True)
-        sorted_eids = flat_eids[order]
-        sorted_tok_idx = flat_tok_idx[order]
-        sorted_weights = flat_weights[order]
-
-        counts = torch.bincount(sorted_eids, minlength=self.num_experts).tolist()
-        w1_q = t["experts_w1_q"]
-        w1_s = t["experts_w1_s"]
-        w2_q = t["experts_w2_q"]
-        w2_s = t["experts_w2_s"]
-
-        offset = 0
-        for eid, cnt in enumerate(counts):
-            if cnt == 0:
-                continue
-            tok_slice = sorted_tok_idx[offset : offset + cnt]
-            w_slice = sorted_weights[offset : offset + cnt]
-            offset += cnt
-
-            xe = routed_in[tok_slice]
-            w1_bf16 = dequantize_mxfp4_2d(w1_q[eid], w1_s[eid], self._buf_w1)
-            h = clamped_relu2(F.linear(xe, w1_bf16), self.clamp_scale)
-            w2_bf16 = dequantize_mxfp4_2d(w2_q[eid], w2_s[eid], self._buf_w2)
-            ye = F.linear(h, w2_bf16).float() * w_slice.unsqueeze(-1)
-            routed_accum.index_add_(0, tok_slice, ye)
-
-        routed_normed = rms_norm(routed_accum, t["routed_expert_norm.weight"], self.norm_eps)
-        routed_out = F.linear(routed_normed, t["routed_expert_up_proj.weight"])
-        return routed_out.view(orig_shape), topk_ids.view(*orig_shape[:-1], self.top_k)
+        mask = self.keep_mask if keep_mask is None else keep_mask
+        return super()._run_moe_routed(blk, shortcut_in, keep_mask=mask)
 
     @torch.inference_mode()
     def generate_batch_and_capture(
@@ -206,6 +154,7 @@ class PrunableML5Runner(MistralLarge5NanoRunner):
         min_p: float = 0.005,
         eos_id: int = 2,
         seed: int = 2000,
+        row_domains: list[str] | None = None,
     ) -> list[np.ndarray]:
         """Exact zero-padding batched decode capture.
 
@@ -219,16 +168,24 @@ class PrunableML5Runner(MistralLarge5NanoRunner):
         gen.manual_seed(seed)
 
         # 1. Exact individual prefill -> gather per-sequence states cleanly (0.5s total for 16 prompts!)
-        per_seq_caches: list[dict[int, Any]] = []
-        first_logits = []
-        prompt_lens = []
-        for pids in prompt_list:
-            c: dict[int, Any] = {}
-            inp = torch.tensor([pids], dtype=torch.long, device=self.device)
-            _, lg = self.forward(inp, state_cache=c, is_decode=False, return_logits=True, last_logit_only=True)
-            per_seq_caches.append(c)
-            first_logits.append(lg[0, 0])  # [V]
-            prompt_lens.append(len(pids))
+        # Prompt prefill is EXCLUDED from decode collector stats.
+        collector = self.moe_collector
+        if collector is not None:
+            collector.pause()
+        try:
+            per_seq_caches: list[dict[int, Any]] = []
+            first_logits = []
+            prompt_lens = []
+            for pids in prompt_list:
+                c: dict[int, Any] = {}
+                inp = torch.tensor([pids], dtype=torch.long, device=self.device)
+                _, lg = self.forward(inp, state_cache=c, is_decode=False, return_logits=True, last_logit_only=True)
+                per_seq_caches.append(c)
+                first_logits.append(lg[0, 0])  # [V]
+                prompt_lens.append(len(pids))
+        finally:
+            if collector is not None:
+                collector.resume()
 
         max_plen = max(prompt_lens)
         # Build unified batched cache
@@ -277,6 +234,8 @@ class PrunableML5Runner(MistralLarge5NanoRunner):
             if bool(finished.all().item()):
                 break
             active_mask = (~finished).cpu().numpy()
+            if collector is not None and row_domains is not None:
+                collector.set_batch_context("decode", row_domains, valid_mask=active_mask)
             # Append True to kv_valid for new step
             kv_valid = torch.cat([kv_valid, torch.ones((bsz, 1), dtype=torch.bool, device=self.device)], dim=1)
             attn_mask = kv_valid[:, None, None, :]  # [B, 1, 1, kv_len]

@@ -1,0 +1,105 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "completed_units_count": 241,
+  "sets_files_verified": 241,
+  "total_observed_positions": 501696,
+  "buckets": {
+    "decode:code": {
+      "positions": 4080,
+      "routing_visits": 1142400,
+      "zero_hit_slots": 1829,
+      "razor_invalid_total": 0,
+      "passed": true
+    },
+    "decode:en_math": {
+      "positions": 4080,
+      "routing_visits": 1142400,
+      "zero_hit_slots": 2087,
+      "razor_invalid_total": 0,
+      "passed": true
+    },
+    "decode:ja": {
+      "positions": 4080,
+      "routing_visits": 1142400,
+      "zero_hit_slots": 2228,
+      "razor_invalid_total": 0,
+      "passed": true
+    },
+    "decode:tools_reasoning": {
+      "positions": 4080,
+      "routing_visits": 1142400,
+      "zero_hit_slots": 1409,
+      "razor_invalid_total": 0,
+      "passed": true
+    },
+    "prefill:code": {
+      "positions": 151552,
+      "routing_visits": 42434560,
+      "zero_hit_slots": 237,
+      "razor_invalid_total": 0,
+      "passed": true
+    },
+    "prefill:en_math": {
+      "positions": 114688,
+      "routing_visits": 32112640,
+      "zero_hit_slots": 453,
+      "razor_invalid_total": 0,
+      "passed": true
+    },
+    "prefill:ja": {
+      "positions": 133120,
+      "routing_visits": 37273600,
+      "zero_hit_slots": 953,
+      "razor_invalid_total": 0,
+      "passed": true
+    },
+    "prefill:tools_reasoning": {
+      "positions": 63488,
+      "routing_visits": 17776640,
+      "zero_hit_slots": 58,
+      "razor_invalid_total": 0,
+      "passed": true
+    },
+    "prefill:zh_multi": {
+      "positions": 22528,
+      "routing_visits": 6307840,
+      "zero_hit_slots": 2003,
+      "razor_invalid_total": 0,
+      "passed": true
+    }
+  },
+  "route_map_ref_comparison": {
+    "prefill:code": {
+      "ref_tokens": 151552,
+      "cur_tokens": 151552,
+      "max_abs_hit_diff": 491,
+      "total_l1_hit_diff": 275116
+    },
+    "prefill:en_math": {
+      "ref_tokens": 114688,
+      "cur_tokens": 114688,
+      "max_abs_hit_diff": 221,
+      "total_l1_hit_diff": 196710
+    },
+    "prefill:ja": {
+      "ref_tokens": 133120,
+      "cur_tokens": 133120,
+      "max_abs_hit_diff": 278,
+      "total_l1_hit_diff": 163728
+    },
+    "prefill:tools_reasoning": {
+      "ref_tokens": 63488,
+      "cur_tokens": 63488,
+      "max_abs_hit_diff": 239,
+      "total_l1_hit_diff": 196970
+    },
+    "prefill:zh_multi": {
+      "ref_tokens": 22528,
+      "cur_tokens": 22528,
+      "max_abs_hit_diff": 175,
+      "total_l1_hit_diff": 74460
+    }
+  }
+}

@@ -424,7 +424,11 @@ class MistralLarge5NanoRunner:
         self.final_read_logit: torch.Tensor
         self.lm_head: torch.Tensor
         self.blocks: list[BlockWeights] = []
+        self.moe_collector: Any | None = None
         self._load_weights()
+
+    def set_moe_collector(self, collector: Any | None) -> None:
+        self.moe_collector = collector
 
     def _load_weights(self) -> None:
         from safetensors import safe_open
@@ -574,8 +578,13 @@ class MistralLarge5NanoRunner:
         self,
         blk: BlockWeights,
         shortcut_in: torch.Tensor,
+        keep_mask: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, torch.Tensor]:
-        """Compute routed MoE output and return `(routed_out, topk_ids)`."""
+        """Compute routed MoE output and return `(routed_out, topk_ids)`.
+
+        When `self.moe_collector` is None or disabled (and `keep_mask` is None),
+        executes the exact original compute path with zero overhead.
+        """
         # shortcut_in: [B, L, D] -> flatten to [N, D]
         orig_shape = shortcut_in.shape
         x_flat = shortcut_in.reshape(-1, orig_shape[-1])
@@ -583,13 +592,27 @@ class MistralLarge5NanoRunner:
         t = blk.tensors
 
         router_logits = F.linear(x_flat.float(), t["gate.weight"])
-        topk_weights, topk_ids = sigmoid_bias_routing(
-            router_logits,
-            t["router_biases"],
-            top_k=self.top_k,
-            routed_scale=self.routed_scale,
-            bias_space=self.router_bias_space,
-        )
+        collector = self.moe_collector
+        collect_on = collector is not None and collector.enabled
+
+        if keep_mask is None and not collect_on:
+            topk_weights, topk_ids = sigmoid_bias_routing(
+                router_logits,
+                t["router_biases"],
+                top_k=self.top_k,
+                routed_scale=self.routed_scale,
+                bias_space=self.router_bias_space,
+            )
+        else:
+            scores = torch.sigmoid(router_logits)
+            bias = t["router_biases"].float()
+            keys = router_logits + bias if self.router_bias_space == "logit" else scores + bias
+            if keep_mask is not None:
+                layer_keep = keep_mask[blk.moe_index]
+                keys = keys.masked_fill(~layer_keep.unsqueeze(0), float("-inf"))
+            topk_ids = torch.topk(keys, k=self.top_k, dim=-1).indices
+            s_sel = scores.gather(-1, topk_ids)
+            topk_weights = (s_sel / s_sel.sum(dim=-1, keepdim=True)) * self.routed_scale
 
         # Project to latent space [N, 768]
         routed_in = F.linear(x_flat, t["routed_expert_down_proj.weight"])
@@ -610,20 +633,77 @@ class MistralLarge5NanoRunner:
         w2_q = t["experts_w2_q"]
         w2_s = t["experts_w2_s"]
 
-        offset = 0
-        for eid, cnt in enumerate(counts):
-            if cnt == 0:
-                continue
-            tok_slice = sorted_tok_idx[offset : offset + cnt]
-            w_slice = sorted_weights[offset : offset + cnt]
-            offset += cnt
+        if not collect_on:
+            offset = 0
+            for eid, cnt in enumerate(counts):
+                if cnt == 0:
+                    continue
+                tok_slice = sorted_tok_idx[offset : offset + cnt]
+                w_slice = sorted_weights[offset : offset + cnt]
+                offset += cnt
 
-            xe = routed_in[tok_slice]  # [cnt, 768] bf16
-            w1_bf16 = dequantize_mxfp4_2d(w1_q[eid], w1_s[eid], self._buf_w1)
-            h = clamped_relu2(F.linear(xe, w1_bf16), self.clamp_scale)
-            w2_bf16 = dequantize_mxfp4_2d(w2_q[eid], w2_s[eid], self._buf_w2)
-            ye = F.linear(h, w2_bf16).float() * w_slice.unsqueeze(-1)
-            routed_accum.index_add_(0, tok_slice, ye)
+                xe = routed_in[tok_slice]  # [cnt, 768] bf16
+                w1_bf16 = dequantize_mxfp4_2d(w1_q[eid], w1_s[eid], self._buf_w1)
+                h = clamped_relu2(F.linear(xe, w1_bf16), self.clamp_scale)
+                w2_bf16 = dequantize_mxfp4_2d(w2_q[eid], w2_s[eid], self._buf_w2)
+                ye = F.linear(h, w2_bf16).float() * w_slice.unsqueeze(-1)
+                routed_accum.index_add_(0, tok_slice, ye)
+        else:
+            from overnight_collector import select_runner_up_ids
+
+            # Runner-up r strictly excluded from S and NEVER added to routed_accum
+            runner_up_ids = select_runner_up_ids(keys, topk_ids)  # [N]
+            s_r = scores.gather(-1, runner_up_ids.unsqueeze(-1)).squeeze(-1)  # [N]
+            flat_k_idx = torch.arange(self.top_k, device=self.device).repeat(n_tok)
+            sorted_k_idx = flat_k_idx[order]
+
+            r_order = torch.argsort(runner_up_ids, stable=True)
+            r_sorted_eids = runner_up_ids[r_order]
+            r_counts = torch.bincount(r_sorted_eids, minlength=self.num_experts).tolist()
+
+            y_pos = torch.empty((n_tok, self.top_k, self.expert_latent_dim), dtype=torch.float32, device=self.device)
+            f_r = torch.empty((n_tok, self.expert_latent_dim), dtype=torch.float32, device=self.device)
+
+            offset = 0
+            r_offset = 0
+            for eid in range(self.num_experts):
+                cnt = counts[eid]
+                rcnt = r_counts[eid]
+                if cnt == 0 and rcnt == 0:
+                    continue
+                # Dequantize expert `eid` ONCE and reuse buffers for runner-up if also needed
+                w1_bf16 = dequantize_mxfp4_2d(w1_q[eid], w1_s[eid], self._buf_w1)
+                w2_bf16 = dequantize_mxfp4_2d(w2_q[eid], w2_s[eid], self._buf_w2)
+                if cnt > 0:
+                    tok_slice = sorted_tok_idx[offset : offset + cnt]
+                    k_slice = sorted_k_idx[offset : offset + cnt]
+                    w_slice = sorted_weights[offset : offset + cnt]
+                    offset += cnt
+
+                    xe = routed_in[tok_slice]
+                    h = clamped_relu2(F.linear(xe, w1_bf16), self.clamp_scale)
+                    ye = F.linear(h, w2_bf16).float() * w_slice.unsqueeze(-1)
+                    routed_accum.index_add_(0, tok_slice, ye)
+                    y_pos[tok_slice, k_slice] = ye
+                if rcnt > 0:
+                    r_tok_slice = r_order[r_offset : r_offset + rcnt]
+                    r_offset += rcnt
+                    xr = routed_in[r_tok_slice]
+                    hr = clamped_relu2(F.linear(xr, w1_bf16), self.clamp_scale)
+                    f_r[r_tok_slice] = F.linear(hr, w2_bf16).float()
+
+            collector.observe_layer(
+                moe_index=blk.moe_index,
+                topk_ids=topk_ids,
+                topk_weights=topk_weights,
+                s_sel=s_sel,
+                s_r=s_r,
+                y_pos=y_pos,
+                f_r=f_r,
+                routed_norm_weight=t["routed_expert_norm.weight"],
+                up_proj_weight=t["routed_expert_up_proj.weight"],
+                norm_eps=self.norm_eps,
+            )
 
         routed_normed = rms_norm(routed_accum, t["routed_expert_norm.weight"], self.norm_eps)
         routed_out = F.linear(routed_normed, t["routed_expert_up_proj.weight"])

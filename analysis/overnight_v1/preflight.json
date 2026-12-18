@@ -1,0 +1,158 @@
+{
+  "schema": "nemochonk-overnight-preflight/v1",
+  "timestamp_utc": "2026-12-18T00:17:40Z",
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "git": {
+    "git_sha": "unknown",
+    "git_dirty": null
+  },
+  "model": {
+    "model_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "pinned_revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+    "tekken_sha256": "27aeaa4a09f008272de4fb4636d39e11822ac0fe6b6c7431344a191d8f1bb70c",
+    "router_config": {
+      "num_experts": 512,
+      "top_k": 10,
+      "latent_dim": 768,
+      "expert_hidden_dim": 4096,
+      "routed_scale": 3.16,
+      "router_bias_space": "score",
+      "renorm_strategy": "NORMALIZED_SIGMOID",
+      "use_load_balancing_bias": true,
+      "shortcut_moe_pos1": true,
+      "hybrid_layer_pattern": "M-M-M*EMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEMEM*EMEMEM*EMEM-M-"
+    },
+    "shards": {
+      "consolidated-00001-of-00004.safetensors": {
+        "present": true,
+        "size_bytes": 19998636842,
+        "sha256_checked": false
+      },
+      "consolidated-00002-of-00004.safetensors": {
+        "present": true,
+        "size_bytes": 19978548978,
+        "sha256_checked": false
+      },
+      "consolidated-00003-of-00004.safetensors": {
+        "present": true,
+        "size_bytes": 19998712196,
+        "sha256_checked": false
+      },
+      "consolidated-00004-of-00004.safetensors": {
+        "present": true,
+        "size_bytes": 3314684526,
+        "sha256_checked": false
+      }
+    }
+  },
+  "layer_ids": [
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23,
+    24,
+    25,
+    27,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34,
+    36,
+    37
+  ],
+  "corpus": {
+    "manifest_sha256": "1679725fbc2ca7f3f0d5bbab39a2e86c8c7516e124f3356c87ebb87162449063",
+    "domains": {
+      "ja": {
+        "present": true,
+        "sha256_ok": true,
+        "shape": [
+          72,
+          2048
+        ],
+        "dev_chunks": 65,
+        "holdout_chunks": 7,
+        "dev_tokens": 133120
+      },
+      "code": {
+        "present": true,
+        "sha256_ok": true,
+        "shape": [
+          82,
+          2048
+        ],
+        "dev_chunks": 74,
+        "holdout_chunks": 8,
+        "dev_tokens": 151552
+      },
+      "en_math": {
+        "present": true,
+        "sha256_ok": true,
+        "shape": [
+          62,
+          2048
+        ],
+        "dev_chunks": 56,
+        "holdout_chunks": 6,
+        "dev_tokens": 114688
+      },
+      "tools_reasoning": {
+        "present": true,
+        "sha256_ok": true,
+        "shape": [
+          34,
+          2048
+        ],
+        "dev_chunks": 31,
+        "holdout_chunks": 3,
+        "dev_tokens": 63488
+      },
+      "zh_multi": {
+        "present": true,
+        "sha256_ok": true,
+        "shape": [
+          12,
+          2048
+        ],
+        "dev_chunks": 11,
+        "holdout_chunks": 1,
+        "dev_tokens": 22528
+      },
+      "_totals": {
+        "prefill_dev_tokens": 485376,
+        "prefill_holdout_tokens_sealed": 51200,
+        "expected_decode_dev_max_tokens": 16320,
+        "expected_standard_dev_positions": 501696
+      }
+    },
+    "sealed_decode_holdout_prompts": 32
+  },
+  "system": {
+    "platform": "Linux-6.17.0-1029-nvidia-aarch64-with-glibc2.39",
+    "python": "3.12.16",
+    "disk_free_gib": 1225.84,
+    "disk_total_gib": 3665.96,
+    "os_mem_available_gib": 117.14,
+    "os_mem_total_gib": 121.69,
+    "swap_used_gib": 0.91,
+    "swap_total_gib": 16.0
+  },
+  "restoration_hint": null
+}

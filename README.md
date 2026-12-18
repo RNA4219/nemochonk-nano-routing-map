@@ -97,6 +97,82 @@ Dev 90%（485,376 prefill トークン）の **ドメイン均等スコア** の
 
 ---
 
+## 一晩単一走査・複合 Expert 剪定パイプライン（`overnight.py`）
+
+DGX Spark 1 台（GB10 / 128 GB Unified Memory）に公式 MXFP4 原版を 1 回ロードし、**Dev 全 501,696 位置（Prefill Dev 237×2,048 = 485,376 ＋ Decode Dev 64×255 = 16,320）の単一走査**で複数剪定指標を同時集計し、翌朝に**モデル再ロードなし・CPU のみ**で候補マップ・差分・保護理由・検証レポートを再生成できるパイプラインです。
+
+### 収集指標と手法の明示的区別
+- **頻度・重み（現行互換）**: `hits`, `Σg`, `Σg²`, `positions`（`route_map.py` 互換サマリ同時出力）
+- **寄与ノルム（REAP 系）**: 重み適用済み出力 $y_i = g_i f_i$ の `Σ‖y‖₂`, `Σ‖y‖₂²`
+- **二次相互作用（HOPE 系, `signed_gram_no_renorm_proxy`）**: 符号付き内積行列 `Σ〈y_i, y_j〉` と共起回数行列 `cooccur`（繰り上げ・再正規化を含まない逐次リスク `F_ii + 2Σ_{j∈D} F_ij` 近似と明記）
+- **単一削除代替性（RAZOR 系, `latent_proxy`）**: 原版 top-10 を変えずに次点 $r \notin S$ を観測専用で取得し、768 次元 `routed_accum` 空間での 10 通り繰り上げ誤差 `‖m'_i − m‖₂²` と有効観測数を集計（小標本で RMSNorm + `routed_expert_up_proj` 後の 3072 次元誤差とも較正）
+- **同時選択集合（`cooccurrence_9subset_heuristic`）**: 各位置の昇順 `uint16` top-10 ID を `sets/*.npy` にチャンク保存し、オフラインで 9 要素部分集合の共有度を集計（論文 SHAPE の完全 Shapley 帰属ではないことを明記）
+- **欠測・Holdout 保護**: `decode:zh_multi` は欠測として明示（ゼロ埋めしない）。Prefill Holdout 25 チャンクおよび封印済み `decode_prompts.json` 32 件の混入は起動時に拒否。
+
+### 前提環境・データ配置・依存関係
+- **CPU のみ（テスト・`preflight`・`verify`・`maps`）**: Python 3.10+ / `numpy`（GPU・PyTorch 不要。遅延 import 設計）
+- **GPU（`collect`・`evaluate`）**: PyTorch + CUDA + Triton + `safetensors` + `mistral_common` + sglang FLA（DGX Spark GB10 では `lmsysorg/sglang:qwen4-arm64` コンテナで検証済み）
+- **環境変数とデータ配置**:
+  - `MODEL_DIR`: 公式 MXFP4 原版（`params.json`, `tekken.json`, `consolidated.safetensors.index.json`, 4 シャード）
+  - `WORK_DIR`: `corpus/corpus_manifest.json`、各ドメイン `.npy`、`corpus/decode_prompts.json`（任意で照合用 `results_dev/expert_map.json`）を含む作業ディレクトリ。コーパス不足時は `python build_corpus.py` → `python enrich_tools.py` で再生成し、ハッシュが異なる場合は別 `RUN_DIR` を指定する。
+  - `RUN_DIR`: 1 ラン分の出力先（例: `"$WORK_DIR/overnight_v1"`）。
+
+### 実行コマンド契約（リポジトリ直下から実行）
+
+```bash
+export MODEL_DIR="/models/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+export WORK_DIR="/work"
+export RUN_DIR="$WORK_DIR/overnight_v1"
+
+# 1. 事前検査（モデル・tekken・コーパス SHA256・層 ID・ディスク余裕・Holdout 封印確認）
+python overnight.py preflight --model-dir "$MODEL_DIR" --work-dir "$WORK_DIR" --out "$RUN_DIR"
+
+# 2. スモーク試走（各ドメイン 1 Prefill チャンク + 1 Decode バッチ + ON/OFF 同値検証）
+python overnight.py collect --model-dir "$MODEL_DIR" --work-dir "$WORK_DIR" --out "$WORK_DIR/overnight_smoke" \
+  --smoke --verify-equivalence --decode-batch-size 16
+
+# 3. 本番一晩計測（8h 予算・末尾 30m 確保・自動 verify & maps 生成込み）
+python overnight.py collect --model-dir "$MODEL_DIR" --work-dir "$WORK_DIR" --out "$RUN_DIR" \
+  --budget-seconds 28800 --reserve-seconds 1800 --decode-batch-size 16 --verify-equivalence --resume
+
+# 3b. PARTIAL 終了後の再開（同夜の残予算 vs 翌日の追加予算を明示区別）
+python overnight.py collect --model-dir "$MODEL_DIR" --work-dir "$WORK_DIR" --out "$RUN_DIR" \
+  --budget-seconds 7200 --reserve-seconds 600 --decode-batch-size 16 --resume --resume-mode same-night
+python overnight.py collect --model-dir "$MODEL_DIR" --work-dir "$WORK_DIR" --out "$RUN_DIR" \
+  --budget-seconds 14400 --reserve-seconds 1800 --decode-batch-size 16 --resume --resume-mode next-day
+
+# 4. 翌朝の独立検証・候補マップ再生成（CPU のみ・モデル再ロード不要）
+python overnight.py verify --run "$RUN_DIR"
+python overnight.py maps --run "$RUN_DIR" --keep 480 448 416 384
+# 部分データ（PARTIAL）から探索用マップを作る場合のみ明示指定:
+# python overnight.py maps --run "$RUN_DIR" --keep 480 448 416 384 --allow-partial
+
+# 5. 独立した選定/評価データでの別枠 KL 実測（GPU）
+python overnight.py evaluate --model-dir "$MODEL_DIR" --work-dir "$WORK_DIR" --run "$RUN_DIR" \
+  --eval-chunks-json "$WORK_DIR/eval_selection_manifest.json" --out "$RUN_DIR/eval_selection.json"
+```
+
+- **終了コード**: `0` = `COMPLETE` / `PASS`、`2` = `PARTIAL`（予算締切または SIGINT/SIGTERM により確定区画まで原子的保存済み・再開可能）、`1` = `FAILED`。
+
+### DGX Spark GB10 1 台での実測結果（[`analysis/overnight_v1/`](analysis/overnight_v1/)）
+
+- **完了状態**: `COMPLETE`（exit `0`）、全 **501,696 位置**（237 Prefill チャンク + 4 Decode バッチ）、総壁時計 **`1,907.0 秒`（31.8 分 / 8 時間予算の 6.6%）**
+  - モデルロード `394.7 s`、GPU forward `1,446.9 s`、GPU 常駐 `54.08 GiB` / ピーク `58.24 GiB`（OS 空き `52.39 GiB` / `121.69 GiB`、Swap `0.94 GiB`）、保存サイズ `1.3 GiB`
+  - 翌朝想定の **CPU 単独再実行（モデル非ロード）**: `verify` **`3.66 秒`**（全不変条件・全 241 `sets/*.npy` SHA256 合格）、`maps --keep 480 448 416 384` **`28.90 秒`**（全 24 マップ＋9-subset 索引＋レポート再生成）
+- **実機 ON/OFF 同値検証**: 固定プローブで `prefill_routes_exact_match = true`, `prefill_max_abs_logit_diff = 0.0`, `fixed_seed_decode_exact_match = true`（完全ビット一致）
+- **指標間の構造的差異（実測 Spearman 相関）**:
+  - **Freq vs REAP**: `0.907–0.942`（高相関）
+  - **Freq vs RAZOR (`latent_proxy`)**: **`0.077–0.264`**（ほぼ直交：`prefill:zh_multi` `0.0768`, `decode:ja` `0.1094`）
+  - **REAP vs RAZOR (`latent_proxy`)**: `0.432–0.663`（中程度の相関）
+  - **768 次元 `latent_proxy` vs post-RMSNorm+`up_proj` 3072 次元の較正**（全 28 層 × 640 標本 = `17,920` 標本）: 層平均 Spearman **`0.8210`** (`0.618–0.923`)、Pearson `0.7282`
+- **9-subset オフライン索引（`cooccurrence_9subset_heuristic`）**: 全 28 層平均で一意 10-set 比率 **`0.91154`**（中間層は最大 `0.9788`）、共有 9-subset 比率 **`0.03199`** と希薄であり、単体での主指標には識別力が不足することを確認。
+- **複合剪定ポリシーの実測挙動（[`analysis/overnight_v1/report.md`](analysis/overnight_v1/report.md)）**:
+  - 既定ポリシー（9 区分 × 3 指標のいずれかで上位 10% なら保護、RAZOR 支持数 `<32` は棄権、指標間スプレッド `>0.35` は境界候補へ分離、未検証の強制埋め禁止）では、全 `14,336` 枠が **保護 `9,376` / 棄権 `60` / 境界対立 `4,761` / 非対立安全削除 `139`（全会一致下位25%: `2` + 合意: `137`）** に分割され、複合マップは `BUDGET_UNREACHED`（達成保持 `14,197` / 削減 `-0.43 GiB`）を正直に報告。単一指標（`hybrid_freq`, `reap_only`, `razor_only`）は全 4 予算で `REACHED`（`K=448` で `razor_only` と `hybrid_freq_layerwise` は 1,792 削除枠のうち `1,169` 枠が不一致）。
+  - 単一走査で確定したのは原版での統計であり、剪定後の実タスク品質は `quality_status: NOT_EVALUATED`（独立データでの `evaluate`・タスクベンチマーク実測が別途必要）。
+  - なお、旧 `results_dev/expert_map.json`（`batch_size=4` 採取）と本 `overnight_v1`（`batch_size=1` 採取）のカウント照合では、トークン数は完全一致しつつ BF16 バッチ丸め差に起因する境界タイの微差（総訪問数の約 0.3%）が観測されました。
+
+---
+
 ## 同梱ファイル一覧
 
 ### 実測ルーティング地図データ
@@ -107,13 +183,15 @@ Dev 90%（485,376 prefill トークン）の **ドメイン均等スコア** の
 - [`analysis/holdout_coverage_report.json`](analysis/holdout_coverage_report.json) — Holdout 10% ＆ Decode に対するカバー率曲線・MXFP4 VRAM 削減見積もり・コーパス概要
 - [`analysis/keep_{480,448,416,384,320}_balanced.json`](analysis/) / [`analysis/unused_{32,64,96,128,192}_per_layer.json`](analysis/) — Dev 90% Prefill ドメイン均等ランキングに基づく候補一覧
 - [`analysis/pruning_kl_report.json`](analysis/pruning_kl_report.json) / [`analysis/hybrid_maps/`](analysis/hybrid_maps/) — Prefill+Decode 合成（一律・層別）マップ 8 種および全 18,423 位置 Held-out KL / Top-1 / Top-5 / NLL 実測レポート
+- [`analysis/overnight_v1/`](analysis/overnight_v1/) — 一晩単一走査（全 501,696 位置・DGX Spark 実測）の軽量サマリ一式（`preflight.json`, `run.json`, `verify.json`, `report.json`, `report.md`, `policy.json`；本文・トークン ID・絶対パスなし）
 - [`metadata/layer_id_mapping.json`](metadata/layer_id_mapping.json) — MoE 配列軸 (0–27) ↔ vLLM デコーダブロック番号 (3–37) ↔ チェックポイント副層番号 (5–66) ↔ ミキサ種別 (`full_attention` / `linear_attention`) 対応表
 - [`metadata/corpus_manifest.json`](metadata/corpus_manifest.json) — コーパス出典・トークン数・全 262 チャンクの SHA256 ハッシュ（本文なし）
 
 ### 採取・集計・検証ツール
 - [`route_map.py`](route_map.py) / [`unpack_vllm.py`](unpack_vllm.py) / [`test_route_map.py`](test_route_map.py) — 同梱のルーティング集計キット本体とテスト
-- [`ml5_capture.py`](ml5_capture.py) / [`test_ml5_capture.py`](test_ml5_capture.py) — Mistral 5 Nano MXFP4 忠実 PyTorch/Triton 採取エンジン（GB10 SM121 等で動作）と数学的一致性テスト
+- [`ml5_capture.py`](ml5_capture.py) / [`test_ml5_capture.py`](test_ml5_capture.py) — Mistral 5 Nano MXFP4 忠実 PyTorch/Triton 採取エンジン（GB10 SM121 等で動作・任意 collector 接続対応）と数学的一致性テスト
 - [`eval_pruning_kl.py`](eval_pruning_kl.py) — バッチ化 `decode_dev` 採取＋Prefill/Decode 合成・層別マップ生成＋物理剪定等価 Held-out KL/NLL 実測ランナー
+- [`overnight.py`](overnight.py) / [`overnight_collector.py`](overnight_collector.py) / [`overnight_store.py`](overnight_store.py) / [`overnight_verify.py`](overnight_verify.py) / [`overnight_maps.py`](overnight_maps.py) / [`test_overnight.py`](test_overnight.py) — 一晩単一走査・多指標（Freq/REAP/HOPE-Gram/RAZOR-latent_proxy/9-subset）採取・原子的保存/再開・CPU 検証・CPU 複合剪定マップ生成 CLI および CPU 合成テストスイート
 - [`analyze_routing_map.py`](analyze_routing_map.py) — `route_map.py` 出力から holdout カバレッジ曲線・VRAM 見積もり・候補 JSON を生成
 - [`build_corpus.py`](build_corpus.py) / [`enrich_tools.py`](enrich_tools.py) — 公開データセットからの 536K トークン多ドメインコーパス構築スクリプト
 - [`CAPTURE_JA.md`](CAPTURE_JA.md) / [`KIT_README.md`](KIT_README.md) — 採取仕様書・キット原仕様
@@ -123,8 +201,8 @@ Dev 90%（485,376 prefill トークン）の **ドメイン均等スコア** の
 ## 検証・再集計コマンド
 
 ```bash
-# キット＆採取エンジンの単体テスト
-python -m unittest -v test_route_map.py test_ml5_capture.py
+# キット・採取エンジン・一晩パイプラインの単体テスト（CPU のみで実行可能）
+python -m unittest -v test_route_map.py test_ml5_capture.py test_overnight.py
 
 # 採取済みマニフェストからの再集計例
 python route_map.py manifest_all.jsonl results_new --experts 512 --top-k 10 --low-hits 100
