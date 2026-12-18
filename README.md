@@ -171,17 +171,24 @@ python overnight.py evaluate --model-dir "$MODEL_DIR" --work-dir "$WORK_DIR" --r
   - 同予算比較用ポリシー [`policies/same_budget_v1.json`](policies/same_budget_v1.json) を用いた CPU 再生成（14.5 秒・モデル再ロード不要）により、全 6 手法を同一削減枠（`480/448/416/384`）で揃えて検証。
   - なお、旧 `results_dev/expert_map.json`（`batch_size=4` 採取）と本 `overnight_v1`（`batch_size=1` 採取）のカウント照合では、トークン数は完全一致しつつ BF16 バッチ丸め差に起因する境界タイの微差（総訪問数の約 0.3%）が観測されました。
 
-### P2 選定・境界入れ替え探索・新規未見 KL（正規ツール形式分離）・128 問実生成（[`analysis/p2_eval_v1/`](analysis/p2_eval_v1/)）
+### P2 選定・境界入れ替え探索・新規未見 KL（正規ツール形式分離）・128 問実生成・物理圧縮実測（[`analysis/p2_eval_v1/`](analysis/p2_eval_v1/)）
 
-既存 Dev / 公開 Holdout 全 262 チャンク（8,380 箇所の 64-token 窓）と **重複 0 件** を検証した新規データセット（[`build_fresh_eval.py`](build_fresh_eval.py) / [`eval_p2_and_tasks.py`](eval_p2_and_tasks.py)）上で、DGX Spark GB10 による実測を実施しました（詳細: [`analysis/p2_eval_v1/interim_report_stage_ab_and_baseline_c.md`](analysis/p2_eval_v1/interim_report_stage_ab_and_baseline_c.md)）：
+既存 Dev / 公開 Holdout 全 262 チャンク（8,380 箇所の 64-token 窓）と **重複 0 件** を検証した新規データセット（[`build_fresh_eval.py`](build_fresh_eval.py) / [`eval_p2_and_tasks.py`](eval_p2_and_tasks.py)）上で、DGX Spark GB10 による全 4 段階の最終実測を完了しました（詳細: [`analysis/p2_eval_v1/p2_and_eval_report.md`](analysis/p2_eval_v1/p2_and_eval_report.md)）：
 
 - **Stage A（P2 選定 Split 20,470 位置＋境界スワップ探索）**: [`stage_a.json`](analysis/p2_eval_v1/stage_a.json)。境界候補 32 枠×6 試行の入れ替え探索により `composite_gram_layerwise_k448` の Official-5 KL が `0.29797 → 0.28788` へ改善（4 採択 / 2 ロールバック）。
 - **Stage B（封印済み新規未見 Fresh KL 36,846 位置、`tools_official` vs `tools_legacy` 分離）**: [`stage_b.json`](analysis/p2_eval_v1/stage_b.json)。
   - **`K=448` (-5.58 GiB)**: 自然 4 分野（`ja/code/en_math/zh_multi`）最良は **`reap_only_layerwise` (`KL 0.06938`)**、`tools_official`（公式 `mistral_common` v15 形式）最良は **`hybrid_freq_layerwise` (`1.07625`, 旧簡易テンプレート `tools_legacy` は `1.41180`)**。`composite_gram` (`0.08005`) は `composite_no_gram` (`0.08400`) を上回り、`boundary_refined_k448` も未見データで汎化改善（Off-5 KL `0.32284 → 0.31587`）。無重み RAZOR RMS 単体は `0.14555`（2 倍悪化）。
   - **`K=416` (-8.37 GiB)**: **`composite_gram_layerwise` が自然 4 分野最良（`KL 0.11939`, `Freq` 比 `-9.4%`）**。
   - **`K=384` (-11.16 GiB, 25% 剪定)**: **`composite_gram_layerwise` が自然 4 分野最良（`KL 0.17890`, `Freq` 比 `-8.4%`, `REAP` 比 `-9.6%`）** — 高削減率ほど HOPE 符号付き Gram 相互作用の優位が拡大。
-- **Stage C（公式 Mistral v15 実生成 128 問 = 32×4 分野）`baseline_512` 実測**:
-  - **Overall `87.5%` (112/128)**：`tools_official` **`100.0%` (32/32)** / `en_math` (GSM8K test) **`93.8%`** / `ja` (Belebele) **`87.5%`** / `code` (MBPP) **`68.8%`**（`843.2 s`、打ち切り率 `11.7%`）。剪定各構成の 128 問実測・非劣性 CI・インメモリ物理圧縮実測（Stage D）は完了後に追記予定。
+- **Stage C（公式 Mistral v15 実生成 128 問 = 32×4 分野、貪欲）**:
+  - `baseline_512`（無剪定）: **87.5% (112/128)** — `ja 87.5%`, `code 68.8%`, `en_math 93.8%`, `tools_official 100.0%/100.0%`（trunc `11.7%`）
+  - **`composite_gram_layerwise_k448`** (-5.58 GiB): **89.1% (114/128, `+1.6 pt`)** — `ja 90.6%`, `code 71.9%`, `en_math 93.8%`, **`tools_official 100.0%/100.0%`**, trunc `10.2%`
+  - **`hybrid_freq_layerwise_k448`** (-5.58 GiB): **89.1% (114/128, `+1.6 pt`)** — `ja 90.6%`, `code 71.9%`, `en_math 93.8%`, `tools_official 100.0%/100.0%`, trunc `11.7%`
+  - **`reap_only_layerwise_k448`** (-5.58 GiB): **88.3% (113/128, `+0.8 pt`)** — `ja 87.5%`, `code 71.9%`, `en_math 93.8%`, `tools_official 100.0%/100.0%`, trunc `10.2%`
+  - ※いずれも 4 分野すべて劣化 0 だが、`N=32`/分野では 1 問 = `3.125 pt` と 1 pt 非劣性マージンに対し検出力不足のため、統計判定は誠実に `INCONCLUSIVE_UNDERPOWERED` と明記。
+- **Stage D（非破壊インメモリ物理圧縮実測 `K=448`, 1,792 枠削除）**:
+  - **実測 GPU VRAM**: `54.08 GiB → 48.492 GiB`（**実測削減 `-5.588 GiB`** vs 重み見積 `-5.578 GiB`）、**マスク推論 vs 物理圧縮の最大ロジット差 `0.000000e+00`（完全ビット一致）**
+  - **実測速度（`top-10` 固定）**: Prefill `810.8 → 831.1 tok/s`（`+2.5%`）、Decode `21.11 → 21.73 tok/s`（`+2.9%`）。
 
 ---
 
