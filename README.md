@@ -215,22 +215,24 @@ python overnight.py evaluate --model-dir "$MODEL_DIR" --work-dir "$WORK_DIR" --r
 - [`metadata/corpus_manifest.json`](metadata/corpus_manifest.json) — コーパス出典・トークン数・全 262 チャンクの SHA256 ハッシュ（本文なし）
 
 ### 採取・集計・検証ツール
-- [`route_map.py`](route_map.py) / [`unpack_vllm.py`](unpack_vllm.py) / [`test_route_map.py`](test_route_map.py) — 同梱のルーティング集計キット本体とテスト
-- [`ml5_capture.py`](ml5_capture.py) / [`test_ml5_capture.py`](test_ml5_capture.py) — Mistral 5 Nano MXFP4 忠実 PyTorch/Triton 採取エンジン（GB10 SM121 等で動作・任意 collector 接続対応）と数学的一致性テスト
+- [`route_map.py`](route_map.py) / [`unpack_vllm.py`](unpack_vllm.py) / [`test_route_map.py`](tests/test_route_map.py) — 同梱のルーティング集計キット本体とテスト
+- [`ml5_capture.py`](ml5_capture.py) / [`test_ml5_capture.py`](tests/test_ml5_capture.py) — Mistral 5 Nano MXFP4 忠実 PyTorch/Triton 採取エンジン（GB10 SM121 等で動作・任意 collector 接続対応）と数学的一致性テスト
 - [`eval_pruning_kl.py`](eval_pruning_kl.py) — バッチ化 `decode_dev` 採取＋Prefill/Decode 合成・層別マップ生成＋物理剪定等価 Held-out KL/NLL 実測ランナー
-- [`overnight.py`](overnight.py) / [`overnight_collector.py`](overnight_collector.py) / [`overnight_store.py`](overnight_store.py) / [`overnight_verify.py`](overnight_verify.py) / [`overnight_maps.py`](overnight_maps.py) / [`test_overnight.py`](test_overnight.py) — 一晩単一走査・多指標（Freq/REAP/HOPE-Gram/RAZOR-latent_proxy/9-subset）採取・原子的保存/再開・CPU 検証・CPU 複合剪定マップ生成 CLI および CPU 合成テストスイート
+- [`overnight.py`](overnight.py) / [`overnight_collector.py`](overnight_collector.py) / [`overnight_store.py`](overnight_store.py) / [`overnight_verify.py`](overnight_verify.py) / [`overnight_maps.py`](overnight_maps.py) / [`test_overnight.py`](tests/test_overnight.py) — 一晩単一走査・多指標（Freq/REAP/HOPE-Gram/RAZOR-latent_proxy/9-subset）採取・原子的保存/再開・CPU 検証・CPU 複合剪定マップ生成 CLI および CPU 合成テストスイート
 - [`analyze_routing_map.py`](analyze_routing_map.py) — `route_map.py` 出力から holdout カバレッジ曲線・VRAM 見積もり・候補 JSON を生成
-- [`analyze_domain_localization.py`](analyze_domain_localization.py) / [`test_domain_localization.py`](test_domain_localization.py) — 全 MoE 層のドメイン局在解析（JSON・SVG ヒートマップ・日英レポート自動生成）と単体テスト
+- [`analyze_domain_localization.py`](analyze_domain_localization.py) / [`test_domain_localization.py`](tests/test_domain_localization.py) — 全 MoE 層のドメイン局在解析（JSON・SVG ヒートマップ・日英レポート自動生成）と単体テスト
 - [`build_corpus.py`](build_corpus.py) / [`enrich_tools.py`](enrich_tools.py) — 公開データセットからの 536K トークン多ドメインコーパス構築スクリプト
-- [`CAPTURE_JA.md`](CAPTURE_JA.md) / [`KIT_README.md`](KIT_README.md) — 採取仕様書・キット原仕様
+- [`CAPTURE_JA.md`](docs/CAPTURE_JA.md) / [`KIT_README.md`](docs/KIT_README.md) — 採取仕様書・キット原仕様
 
 ---
 
 ## 検証・再集計コマンド
 
+[単体テスト一覧](tests/)には、[P2 評価とタスク処理のテスト](tests/test_p2_and_tasks.py)も含みます。
+
 ```bash
-# キット・採取エンジン・一晩パイプラインの単体テスト（CPU のみで実行可能）
-python -m unittest -v test_route_map.py test_ml5_capture.py test_overnight.py test_domain_localization.py
+# リポジトリ直下から tests/ の全単体テストを実行（CPU のみで実行可能）
+python -m unittest -v
 
 # 採取済みマニフェストからの再集計例
 python route_map.py manifest_all.jsonl results_new --experts 512 --top-k 10 --low-hits 100

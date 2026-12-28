@@ -12,7 +12,7 @@ Strictly separates:
   - Stage D: Non-destructive in-memory physical expert compaction (actual VRAM & tok/s vs estimate)
 
 All pure-Python graders, parsers, boundary-swap helpers, and physical compaction helpers
-are importable without GPU so they are unit-tested on CPU in `test_p2_and_tasks.py`.
+are importable without GPU so they are unit-tested on CPU in `tests/test_p2_and_tasks.py`.
 """
 
 from __future__ import annotations

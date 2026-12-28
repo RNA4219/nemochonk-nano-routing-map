@@ -64,7 +64,7 @@ class TestDomainLocalization(unittest.TestCase):
         self.assertGreater(fv["mean_diff_bits"], 1.5)
 
     def test_svg_and_markdown_render_and_cli(self):
-        repo_root = Path(__file__).resolve().parent
+        repo_root = Path(__file__).resolve().parents[1]
         em_path = repo_root / "results" / "expert_map.json"
         lm_path = repo_root / "metadata" / "layer_id_mapping.json"
         if not em_path.exists():
