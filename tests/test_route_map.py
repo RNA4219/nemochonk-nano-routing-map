@@ -34,7 +34,7 @@ class MapTest(unittest.TestCase):
         self.assertEqual(a["layers"][0]["low_observed"], list(range(502,512)))
         self.assertEqual([r["total_tokens"] for r in x["cumulative_coverage"]], [1,2])
         o = self.root / "out"
-        r = subprocess.run([sys.executable, str(Path(__file__).with_name("route_map.py")), str(self.p), str(o)], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / "route_map.py"), str(self.p), str(o)], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("synthetic:", r.stdout)
         self.assertTrue((o / "expert_counts.tsv").read_text().startswith("scope\tphase"))
